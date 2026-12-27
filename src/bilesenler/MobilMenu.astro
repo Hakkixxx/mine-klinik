@@ -39,7 +39,7 @@ const baglar = [['ana', m.menu.ana], ['tedavi', m.menu.tedavi], ['randevu', m.me
 </dialog>
 
 <style>
-  dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #152b26; color: #f7f3ec; overflow-y: auto; overscroll-behavior: contain; }
+  dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--koyu-zemin); color: var(--koyuda-metin); overflow-y: auto; overscroll-behavior: contain; }
   dialog[open] { animation: menu-in 0.42s var(--yumusak); }
   @keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
   .ic { display: flex; flex-direction: column; min-height: 100%; max-width: 560px; padding-bottom: 32px; }
@@ -47,7 +47,7 @@ const baglar = [['ana', m.menu.ana], ['tedavi', m.menu.tedavi], ['randevu', m.me
   .dugmeler { display: flex; gap: 10px; }
   .kare-dugme { width: 48px; height: 48px; }
   nav { margin-top: 22px; }
-  nav a { display: flex; align-items: center; justify-content: space-between; min-height: 86px; border-bottom: 1px solid #3b554e; font: 400 32px/38px var(--serif); text-decoration: none; }
+  nav a { display: flex; align-items: center; justify-content: space-between; min-height: 86px; border-bottom: 1px solid var(--koyuda-ince); font: 400 var(--menu-yazi) / var(--menu-satir) var(--serif); text-decoration: none; }
   nav a[aria-current] span { text-decoration: underline 2px var(--bronz); text-underline-offset: 8px; }
   nav a :global(svg) { color: var(--bronz); transition: translate 0.3s var(--yumusak); }
   nav a:hover :global(svg) { translate: 6px 0; }
@@ -57,10 +57,10 @@ const baglar = [['ana', m.menu.ana], ['tedavi', m.menu.tedavi], ['randevu', m.me
   @keyframes satir { from { opacity: 0; translate: 0 18px; } }
   .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 22px; }
   nav + .ikili { margin-top: 44px; }
-  .ikili .etiket { grid-column: 1 / -1; color: #c9d3cc; }
-  .sec { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 12px; background: none; color: inherit; border: 1.5px solid #f7f3ec; border-radius: var(--kose); font-size: 17px; font-weight: 500; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
-  .sec:hover { background: rgb(247 243 236 / 0.12); }
-  .sec.secili, .sec[aria-pressed='true'] { background: #f7f3ec; color: #1f3d36; font-weight: 600; }
+  .ikili .etiket { grid-column: 1 / -1; color: var(--koyuda-soluk); }
+  .sec { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 12px; background: none; color: inherit; border: 1.5px solid var(--koyuda-metin); border-radius: var(--kose); font-size: var(--dugme); font-weight: 500; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+  .sec:hover { background: var(--koyuda-ustu); }
+  .sec.secili, .sec[aria-pressed='true'] { background: var(--koyuda-metin); color: var(--yesil); font-weight: 600; }
   .iletisim { display: grid; margin: 16px 0 24px; }
   .iletisim > * { display: flex; align-items: center; gap: 14px; min-height: 44px; text-decoration: none; }
   .iletisim :global(svg) { color: var(--bronz); flex: none; }

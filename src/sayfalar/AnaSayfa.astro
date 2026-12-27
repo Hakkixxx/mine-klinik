@@ -112,7 +112,7 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   .implant:global(.tutuldu) { cursor: grabbing; }
   @keyframes salin { from { translate: 0 5px; } to { translate: 0 -7px; } }
   .parcalar li { position: absolute; left: 0; top: var(--y); display: flex; align-items: center; gap: 8px; }
-  .parcalar .h3 { font-size: 24px; line-height: 30px; }
+  .parcalar .h3 { font-size: var(--h4); line-height: var(--h4-satir); }
   .parcalar .not, .parcalar .p1 { display: none; }
   .parcalar li::after { content: ''; width: var(--w); height: 1.5px; background: var(--bronz); transform-origin: left; scale: calc(1 - var(--birles, 0)) 1; animation: cizgi 0.9s 0.5s var(--yumusak) backwards; }
   @keyframes cizgi { from { scale: 0 1; } }
@@ -135,9 +135,9 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   .surgu-adlari { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; }
   .adimlar { order: 3; display: grid; grid-template-columns: auto auto auto auto; gap: 8px; }
   .adimlar button { width: 100%; min-height: 48px; padding: 0 4px; background: var(--alan); border: 1.5px solid var(--kenar); border-radius: var(--kose); transition: background-color 0.25s, color 0.25s; }
-  .adimlar .h4 { font: 500 16px/24px var(--sans); }
+  .adimlar .h4 { font: 500 var(--dugme) / var(--dugme-satir) var(--sans); }
   .adimlar .sira, .adimlar .kisa { display: none; }
-  .adimlar [aria-current] { background: var(--birincil); color: #f7f3ec; border-color: var(--birincil); }
+  .adimlar [aria-current] { background: var(--birincil); color: var(--koyuda-metin); border-color: var(--birincil); }
   :global([data-tema='koyu']) .adimlar [aria-current] { border-color: var(--baslik); }
   .surgu-adlari { display: none; }
   .bilgi { order: 4; min-height: 92px; margin-top: 8px; }
@@ -191,7 +191,7 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
     .implant { left: calc(var(--not-yeri) - 380px); right: auto; top: 112px; width: 372px; }
     .parcalar .p1, .parcalar .not { display: block; }
     .parcalar li { display: block; left: var(--not-yeri); width: 150px; }
-    .parcalar .h3 { font-size: 30px; line-height: 36px; }
+    .parcalar .h3 { font-size: var(--h3); line-height: var(--h3-satir); }
     .parcalar .not { max-width: 150px; margin-top: 6px; color: var(--koyuda-soluk); }
     .parcalar li::after { position: absolute; right: calc(100% + 12px); top: 17px; transform-origin: right; }
     .p1 { --y: 178px; --w: 60px; }
@@ -212,11 +212,11 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
     .adimlar button { display: grid; grid-template-columns: 42px 1fr; min-height: 96px; padding: 12px 14px 16px 22px; align-content: center; text-align: left; background: var(--zemin); border: 0; }
     .adimlar button:hover { background: color-mix(in srgb, var(--zemin) 55%, var(--yuzey)); }
     .adimlar [aria-current], .adimlar [aria-current]:hover { background: var(--birincil); }
-    .adimlar .sira { display: block; grid-row: span 2; align-self: center; font-size: 30px; line-height: 36px; color: var(--vurgu); }
+    .adimlar .sira { display: block; grid-row: span 2; align-self: center; font-size: var(--h3); line-height: var(--h3-satir); color: var(--vurgu); }
     .adimlar .kisa { display: block; margin-top: 5px; color: var(--metin-soluk); }
-    .adimlar .h4 { font: 400 24px/30px var(--serif); color: var(--baslik); }
-    .adimlar [aria-current] .h4 { color: #f7f3ec; }
-    .adimlar [aria-current] .kisa { color: #c9d3cc; }
+    .adimlar .h4 { font: 400 var(--h4) / var(--h4-satir) var(--serif); color: var(--baslik); }
+    .adimlar [aria-current] .h4 { color: var(--koyuda-metin); }
+    .adimlar [aria-current] .kisa { color: var(--koyuda-soluk); }
     .adimlar [aria-current] .sira { color: var(--bronz); }
     .cerceve { grid-area: 1 / 2 / span 2 / 2; margin: 0; padding: 0; }
     .cerceve :global(.sahne) { --ust: 80px; --alt: 40px; --tas-y: 40px; position: absolute; inset: 0 0 96px; height: auto; }
@@ -262,8 +262,7 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   @media (hover: hover) { .hekim:hover :global(img) { scale: 1.045; } }
   @media (prefers-reduced-motion: no-preference) {
     @supports (animation-timeline: view()) {
-      .soz h2 { view-timeline: --soz; --sonuk: #8a867a; }
-      :global([data-tema='koyu']) .soz h2 { --sonuk: #74837c; }
+      .soz h2 { view-timeline: --soz; }
       .soz h2 span { animation: aydinlan linear both; --zaman: --soz; animation-timeline: var(--zaman); animation-range: cover calc(17% + var(--i) * 2.3%) cover calc(24% + var(--i) * 2.3%); }
       .nasil li::before { animation: uza linear both; animation-timeline: var(--zaman); animation-range: entry 0% cover 34%; }
       .nasil-foto { animation: perde linear both; animation-timeline: var(--zaman); animation-range: entry 4% entry 72%; }
@@ -272,7 +271,7 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
       .hekim :global(img) { animation: yaklas linear both; animation-timeline: var(--zaman); animation-range: entry 0% cover 46%; }
     }
   }
-  @keyframes aydinlan { from { color: var(--sonuk); } }
+  @keyframes aydinlan { from { color: var(--soz-sonuk); } }
   @keyframes uza { from { scale: 0 1; } }
   @keyframes perde { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
   @keyframes perde-alt { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }

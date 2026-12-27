@@ -1,5 +1,6 @@
 /* STIL REHBERI: butun renk, yazi, bosluk ve kose degerleri yalnizca burada tanimlanir.
-   Degerler stil_rehberi.psd ile aynidir. */
+   Degerler stil_rehberi.psd ile aynidir. 3D malzemelerin renkleri (titanyum, porselen, kemik)
+   betik/parcalar.js dosyasinda durur. */
 :root {
   /* renkler (acik tema) */
   --birincil: #1f3d36;        /* koyu yesil: yuzey, secili durum */
@@ -25,6 +26,17 @@
   --pasif: #d8d1c5;
   --pasif-metin: #7a7669;
   --odak: #a34a2a;
+  --beyaz: #ffffff;           /* kil dugmenin yazisi, surgu tutamaci */
+  --yesil: #1f3d36;           /* temayla degismeyen koyu yesil: acik dugmenin yazisi */
+  --koyuda-ince: #3b554e;     /* telefon menusundeki ayirma cizgisi */
+  --koyuda-ustu: rgb(247 243 236 / 0.12);
+  --arac-zemini: rgb(31 61 54 / 0.72);
+  --perde: rgb(21 43 38 / 0.62);        /* acik pencerenin arkasi */
+  --golge-rengi: rgb(21 43 38 / 0.28);
+  --model-golgesi: rgb(34 38 31 / 0.3);
+  --deniz: #c9d3cc;           /* cizim haritadaki deniz */
+  --soz-sonuk: #8a867a;       /* kaydirinca aydinlanan sozun ilk rengi */
+  --tarayici: #1f3d36;        /* telefonda tarayici cubugu */
 
   /* yazi tipleri */
   --serif: 'Hedvig Letters Serif', Georgia, serif;
@@ -46,6 +58,11 @@
   --kucuk: 15px;
   --kucuk-satir: 22px;
   --dugme: 17px;
+  --dugme-satir: 24px;
+  --logo: 30px;
+  --logo-satir: 36px;
+  --menu-yazi: 32px;          /* telefon menusu, mobil H2 */
+  --menu-satir: 38px;
   --ana-dugme: 350px;         /* birincil dugmenin genisligi (stil_rehberi.psd: 350 x 56) */
 
   /* bosluk ve kose */
@@ -77,7 +94,6 @@
 :root[data-tema='koyu'] {
   color-scheme: dark;
   --birincil: #24483f;
-  --koyu-zemin: #0d1916;
   --zemin: #12211d;
   --yuzey: #1c322c;
   --alan: #0d1916;
@@ -91,4 +107,7 @@
   --odak: #e39a7b;
   --pasif: #2b423b;
   --pasif-metin: #93a19a;
+  --deniz: #2c4a43;
+  --soz-sonuk: #74837c;
+  --tarayici: #12211d;
 }

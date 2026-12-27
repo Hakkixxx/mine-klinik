@@ -72,14 +72,14 @@ const diller = ['tr', 'en'].map((d) => ({ d, href: d === dil ? undefined : diger
 
 <style>
   .ust { position: absolute; inset: 0 0 auto; z-index: 20; color: var(--baslik); }
-  .koyu-ustunde { color: #f7f3ec; }
+  .koyu-ustunde { color: var(--koyuda-metin); }
   .ust-ic { display: flex; align-items: center; justify-content: space-between; height: var(--ust-yukseklik); }
   .genis { display: none; }
   .ust-nav { display: none; }
   .mobil-dugmeler { display: flex; gap: 10px; }
   .mobil-dugmeler .kare-dugme { width: 48px; height: 48px; }
   .koyu-ustunde .kare-dugme { color: inherit; }
-  .koyu-ustunde .kare-dugme:hover { background: #f7f3ec; color: #1f3d36; }
+  .koyu-ustunde .kare-dugme:hover { background: var(--koyuda-metin); color: var(--yesil); }
 
   /* serit */
   .serit {
@@ -93,7 +93,7 @@ const diller = ['tr', 'en'].map((d) => ({ d, href: d === dil ? undefined : diger
   @media (max-width: 479px) { .serit-ic :global(.logo span) { display: none; } }
   .serit-nav li { display: none; }
   .serit-nav li:has([aria-current]) { display: block; }
-  .serit-nav a { display: inline-flex; align-items: center; height: 63px; font-weight: 500; font-size: 17px; line-height: 24px; text-decoration: none; border-bottom: 4px solid transparent; color: var(--metin-soluk); white-space: nowrap; transition: color 0.2s, border-color 0.3s; }
+  .serit-nav a { display: inline-flex; align-items: center; height: 63px; font-weight: 500; font-size: var(--dugme); line-height: var(--dugme-satir); text-decoration: none; border-bottom: 4px solid transparent; color: var(--metin-soluk); white-space: nowrap; transition: color 0.2s, border-color 0.3s; }
   .serit-nav a:hover { color: var(--baslik); }
   .serit-nav a[aria-current] { color: var(--baslik); border-color: var(--vurgu); }
   .serit-nav :global(ul.kayar)::before { top: auto; bottom: 0; height: 4px; translate: var(--kx) 0; background: var(--vurgu); border-radius: 0; }
@@ -115,7 +115,7 @@ const diller = ['tr', 'en'].map((d) => ({ d, href: d === dil ? undefined : diger
     .ust-nav { display: block; margin-left: clamp(24px, 10.1vw, 146px); margin-right: auto; }
     .ust-nav ul { display: flex; gap: 36px; }
     .ust-nav li { position: relative; display: flex; align-items: center; }
-    .ust-nav a { position: relative; display: inline-flex; align-items: center; height: 48px; font-weight: 500; font-size: 17px; line-height: 24px; text-decoration: none; white-space: nowrap; }
+    .ust-nav a { position: relative; display: inline-flex; align-items: center; height: 48px; font-weight: 500; font-size: var(--dugme); line-height: var(--dugme-satir); text-decoration: none; white-space: nowrap; }
     .ust-nav a::after { content: ''; position: absolute; inset: auto 0 4px; height: 2.5px; background: var(--vurgu); scale: 0 1; transform-origin: left; transition: scale 0.35s var(--yumusak); }
     .koyu-ustunde .ust-nav a::after { background: var(--bronz); }
     .ust-nav a:hover::after, .ust-nav a[aria-current]::after { scale: 1 1; }
@@ -123,18 +123,18 @@ const diller = ['tr', 'en'].map((d) => ({ d, href: d === dil ? undefined : diger
     .panel-ac :global(svg) { transition: rotate 0.3s var(--yumusak); }
     .panel-ac[aria-expanded='true'] :global(svg) { rotate: 180deg; }
 
-    .ara-kutu { display: flex; align-items: center; gap: 10px; flex: none; width: 46px; height: 46px; padding: 0 12px; background: none; border: 1.5px solid var(--kenar); border-radius: var(--kose); font-size: 15px; line-height: 22px; text-align: left; transition: border-color 0.2s; }
+    .ara-kutu { display: flex; align-items: center; gap: 10px; flex: none; width: 46px; height: 46px; padding: 0 12px; background: none; border: 1.5px solid var(--kenar); border-radius: var(--kose); font-size: var(--kucuk); line-height: var(--kucuk-satir); text-align: left; transition: border-color 0.2s; }
     .ara-kutu span { color: var(--metin-soluk); white-space: nowrap; }
     .ara-kutu :global(svg) { flex: none; }
     @media (max-width: 1279px) { .ara-kutu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
     @media (min-width: 1280px) { .ara-kutu { width: 212px; padding: 0 14px 0 13px; } }
     .ara-kutu:hover { border-color: currentColor; }
-    .koyu-ustunde .ara-kutu { border-color: #8fa39b; }
-    .koyu-ustunde .ara-kutu span { color: #c9d3cc; }
+    .koyu-ustunde .ara-kutu { border-color: var(--koyuda-kenar); }
+    .koyu-ustunde .ara-kutu span { color: var(--koyuda-soluk); }
     .kare-dugme.genis { display: inline-grid; flex: none; margin-left: 12px; border-color: var(--kenar); }
-    .koyu-ustunde .kare-dugme.genis { border-color: #8fa39b; }
+    .koyu-ustunde .kare-dugme.genis { border-color: var(--koyuda-kenar); }
     .diller { display: flex; margin: 0 clamp(8px, 1.95vw, 28px) 0 6px; }
-    .diller > * { display: grid; place-items: center; min-width: 44px; height: 46px; font-size: 17px; font-weight: 500; text-decoration: none; }
+    .diller > * { display: grid; place-items: center; min-width: 44px; height: 46px; font-size: var(--dugme); font-weight: 500; text-decoration: none; }
     .diller [aria-current] { font-weight: 600; text-decoration: underline 2px; text-underline-offset: 6px; }
     .diller a:hover { text-decoration: underline; text-underline-offset: 6px; }
     .ust-dugme { flex: none; display: inline-flex; width: 180px; min-height: 54px; padding: 0 12px; }
@@ -148,7 +148,7 @@ const diller = ['tr', 'en'].map((d) => ({ d, href: d === dil ? undefined : diger
     .serit-dugmeler .ust-dugme { margin-left: 16px; }
 
     /* acilan panel: tedavinin dort adimi */
-    .panel { display: block; position: absolute; inset: 96px 0 auto; padding: 48px 0; background: var(--zemin); color: var(--metin); box-shadow: 0 100vh 0 100vh rgb(21 43 38 / 0.62); clip-path: inset(0 0 -200vh); animation: panel-in 0.4s var(--yumusak); }
+    .panel { display: block; position: absolute; inset: 96px 0 auto; padding: 48px 0; background: var(--zemin); color: var(--metin); box-shadow: 0 100vh 0 100vh var(--perde); clip-path: inset(0 0 -200vh); animation: panel-in 0.4s var(--yumusak); }
     .panel-ic { display: grid; grid-template-columns: 282px 1fr; gap: 126px; }
     .panel-baslik { font: 400 var(--h2) / var(--h2-satir) var(--serif); color: var(--baslik); max-width: 5em; margin-bottom: 18px; }
     .panel-yazi .dugme { margin-top: 28px; width: 150px; }

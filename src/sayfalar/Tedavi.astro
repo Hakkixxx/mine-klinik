@@ -91,7 +91,7 @@ const sema = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sorular.map((
 
 <style>
   .karsilama { padding-top: 112px; padding-bottom: 14px; }
-  .karsilama h1 { font-size: 26px; line-height: 32px; letter-spacing: 0; }
+  .karsilama h1 { font-size: var(--h3); line-height: var(--h3-satir); letter-spacing: 0; }
   .alt, .kaldi { display: none; }
 
   .plan { display: grid; grid-template-columns: minmax(0, 1fr); }
@@ -101,19 +101,19 @@ const sema = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sorular.map((
   .sahne-kap :global(.posterler img) { width: 310px; }
   .sahne-kap :global(.ipucu) { position: absolute; left: 20px; top: 6px; min-height: 46px; max-width: calc(100% - 132px); color: var(--koyuda-soluk); }
   .sahne-kap :global(.araclar) { position: absolute; right: 12px; top: 6px; z-index: 3; }
-  .sahne-kap :global(.araclar .kare-dugme) { background: rgb(31 61 54 / 0.72); }
+  .sahne-kap :global(.araclar .kare-dugme) { background: var(--arac-zemini); }
   .surgu-kap { display: none; }
   .ayir { position: absolute; right: 0; top: 242px; width: 46px; justify-content: center; }
   .ayir span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ayir { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 13px; background: rgb(31 61 54 / 0.72); color: #f7f3ec; border: 1.5px solid currentColor; border-radius: var(--kose); font-weight: 500; font-size: 17px; line-height: 24px; transition: background-color 0.2s, color 0.2s; }
-  .ayir:hover, .ayir[aria-pressed='true'] { background: #f7f3ec; color: #1f3d36; }
+  .ayir { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 13px; background: var(--arac-zemini); color: var(--koyuda-metin); border: 1.5px solid currentColor; border-radius: var(--kose); font-weight: 500; font-size: var(--dugme); line-height: var(--dugme-satir); transition: background-color 0.2s, color 0.2s; }
+  .ayir:hover, .ayir[aria-pressed='true'] { background: var(--koyuda-metin); color: var(--yesil); }
 
   .adimlar { display: flex; gap: 8px; margin-top: 16px; }
   .adimlar li { flex: 1 1 auto; }
   .adimlar button { width: 100%; min-height: 48px; padding: 0 6px; background: var(--alan); border: 1.5px solid var(--kenar); border-radius: var(--kose); transition: background-color 0.25s, color 0.25s; }
-  .adimlar .h4 { font: 500 17px/24px var(--sans); }
+  .adimlar .h4 { font: 500 var(--dugme) / var(--dugme-satir) var(--sans); }
   .adimlar .tarih { display: none; }
-  .adimlar [aria-current] { background: var(--birincil); border-color: var(--birincil); color: #f7f3ec; }
+  .adimlar [aria-current] { background: var(--birincil); border-color: var(--birincil); color: var(--koyuda-metin); }
   :global([data-tema='koyu']) .adimlar [aria-current] { border-color: var(--baslik); }
   .sag { display: contents; }
   .sag > div { margin-top: 18px; min-height: 116px; }
@@ -139,7 +139,7 @@ const sema = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sorular.map((
   .takvim .gecti::before, .takvim .sirada::before { border-color: var(--vurgu); }
   .takvim .gecti::after { background: var(--vurgu); width: 6px; left: 11px; }
   .takvim li p { margin-top: 4px; }
-  .baglanti { min-height: 48px; padding: 0; background: none; border: 0; color: var(--vurgu); font-weight: 600; font-size: 17px; line-height: 24px; text-decoration: underline 2px; text-underline-offset: 6px; }
+  .baglanti { min-height: 48px; padding: 0; background: none; border: 0; color: var(--vurgu); font-weight: 600; font-size: var(--dugme); line-height: var(--dugme-satir); text-decoration: underline 2px; text-underline-offset: 6px; }
   .baglanti:hover { text-decoration-thickness: 3px; }
 
   /* ---------- sorular ---------- */
@@ -184,10 +184,10 @@ const sema = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sorular.map((
     .adimlar button { min-height: 112px; padding: 18px 20px 20px; display: grid; gap: 10px; align-content: start; text-align: left; background: var(--yuzey); border: 0; }
     .adimlar button:hover { background: color-mix(in srgb, var(--yuzey) 60%, var(--cizgi)); }
     .adimlar [aria-current], .adimlar [aria-current]:hover { background: var(--birincil); }
-    .adimlar .h4 { font: 400 24px/30px var(--serif); color: var(--baslik); }
-    .adimlar [aria-current] .h4 { color: #f7f3ec; }
+    .adimlar .h4 { font: 400 var(--h4) / var(--h4-satir) var(--serif); color: var(--baslik); }
+    .adimlar [aria-current] .h4 { color: var(--koyuda-metin); }
     .adimlar .tarih { display: flex; align-items: center; gap: 6px; }
-    .adimlar [aria-current] .tarih { color: #c9d3cc; }
+    .adimlar [aria-current] .tarih { color: var(--koyuda-soluk); }
     .not { display: block; margin-top: 28px; padding-right: 14px; }
     .sag > div { margin: 0; min-height: 212px; }
     .uzun { margin-top: 12px; }
@@ -232,8 +232,8 @@ const sema = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sorular.map((
   /* hekime giden soru: formdan kalkip parcanin ustune konar */
   :global(.ucan-not) {
     position: fixed; left: 0; top: 0; z-index: 25; padding: 12px 16px; overflow: hidden; pointer-events: none;
-    background: color-mix(in srgb, var(--ikincil) calc(var(--e) * 100%), var(--alan)); color: color-mix(in srgb, #fff calc(var(--e) * 100%), var(--metin));
-    border: 1.5px solid color-mix(in srgb, var(--ikincil) calc(var(--e) * 100%), var(--kenar)); border-radius: var(--kose); box-shadow: 0 18px 40px rgb(21 43 38 / 0.28);
-    font-size: 16px; line-height: 24px; white-space: nowrap; text-overflow: ellipsis;
+    background: color-mix(in srgb, var(--ikincil) calc(var(--e) * 100%), var(--alan)); color: color-mix(in srgb, var(--beyaz) calc(var(--e) * 100%), var(--metin));
+    border: 1.5px solid color-mix(in srgb, var(--ikincil) calc(var(--e) * 100%), var(--kenar)); border-radius: var(--kose); box-shadow: 0 18px 40px var(--golge-rengi);
+    font-size: var(--dugme); line-height: var(--dugme-satir); white-space: nowrap; text-overflow: ellipsis;
   }
 </style>

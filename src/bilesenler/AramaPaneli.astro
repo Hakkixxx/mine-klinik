@@ -22,7 +22,7 @@ const m = metin[dil].ara;
   dialog { position: fixed; inset: var(--ust-alt, 96px) 0 0; width: 100%; max-width: none; height: auto; max-height: none; margin: 0; padding: 20px 0 32px; border: 0; background: var(--zemin); color: var(--metin); overflow-y: auto; overscroll-behavior: contain; }
   dialog[open] { animation: ara-in 0.35s var(--yumusak); }
   @keyframes ara-in { from { opacity: 0; translate: 0 -12px; } }
-  dialog::backdrop { inset: var(--ust-alt, 96px) 0 0; background: rgb(21 43 38 / 0.62); }
+  dialog::backdrop { inset: var(--ust-alt, 96px) 0 0; background: var(--perde); }
   .kutu { display: flex; align-items: center; gap: 14px; height: 60px; padding-left: 16px; background: var(--alan); border: 2.5px solid var(--baslik); border-radius: var(--kose); color: var(--baslik); }
   .kutu:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--vurgu) 45%, transparent); }
   .kutu > :global(svg) { flex: none; width: 24px; }
@@ -37,9 +37,9 @@ const m = metin[dil].ara;
   .sonuclar :global(li) { animation: ara-in 0.4s var(--yumusak) backwards; animation-delay: calc(var(--i) * 50ms); }
   .sonuclar :global(strong) { font: 400 var(--h4) / var(--h4-satir) var(--serif); color: var(--baslik); margin-bottom: 6px; }
   .sonuclar :global(small) { margin-top: auto; padding-top: 8px; font-size: var(--kucuk); line-height: var(--kucuk-satir); color: var(--metin-soluk); }
-  .sonuclar :global(a.en-yakin) { background: var(--birincil); color: #f7f3ec; }
-  .sonuclar :global(a.en-yakin strong) { color: #f7f3ec; }
-  .sonuclar :global(a.en-yakin small) { color: #c9d3cc; }
+  .sonuclar :global(a.en-yakin) { background: var(--birincil); color: var(--koyuda-metin); }
+  .sonuclar :global(a.en-yakin strong) { color: var(--koyuda-metin); }
+  .sonuclar :global(a.en-yakin small) { color: var(--koyuda-soluk); }
   .ipucu { margin-top: 24px; }
   @media (min-width: 768px) {
     dialog { inset: var(--ust-alt, 96px) 0 auto; padding: 44px 0 32px; max-height: calc(100dvh - var(--ust-alt, 96px)); }

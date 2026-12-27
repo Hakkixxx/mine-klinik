@@ -29,15 +29,15 @@ const digerAdres = varlik(dil === 'tr' ? '/en/404/' : '/404.html');
 
 <style is:global>
   /* 404 sayfasinda ust menu koyu zeminin ustunde durur */
-  body:has(.yok) .ust { color: #f7f3ec; }
-  body:has(.yok) .ust :is(.ara-kutu, .kare-dugme) { border-color: #8fa39b; color: #f7f3ec; }
-  body:has(.yok) .ust .ara-kutu span { color: #c9d3cc; }
+  body:has(.yok) .ust { color: var(--koyuda-metin); }
+  body:has(.yok) .ust :is(.ara-kutu, .kare-dugme) { border-color: var(--koyuda-kenar); color: var(--koyuda-metin); }
+  body:has(.yok) .ust .ara-kutu span { color: var(--koyuda-soluk); }
   body:has(.yok) .ust .panel { color: var(--metin); }
 </style>
 <style>
   .yok { position: relative; padding: 120px 0 80px; }
   .ic { row-gap: 40px; }
-  .kod { font: 400 24px/30px var(--serif); color: var(--bronz); margin-bottom: 12px; }
+  .kod { font: 400 var(--h4) / var(--h4-satir) var(--serif); color: var(--bronz); margin-bottom: 12px; }
   .yazi .buyuk { margin-top: 24px; max-width: 486px; color: var(--koyuda-soluk); }
   .dugmeler { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
   .gorsel { position: relative; animation: gel 1s var(--yumusak) backwards; }

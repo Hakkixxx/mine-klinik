@@ -7,7 +7,8 @@ function temaIsaretle() {
   const koyu = kok.dataset.tema === 'koyu';
   $$('[data-tema]').forEach((b) => b !== kok && b.setAttribute('aria-label', koyu ? b.dataset.acik : b.dataset.koyu));
   $$('[data-tema-sec]').forEach((b) => b.setAttribute('aria-pressed', (b.dataset.temaSec === 'koyu') === koyu));
-  $('meta[name=theme-color]').content = koyu ? '#12211D' : '#1F3D36';
+  const cubuk = $('meta[name=theme-color]'); cubuk.dataset.acik ??= cubuk.content;
+  cubuk.content = koyu ? getComputedStyle(kok).getPropertyValue('--tarayici').trim() : cubuk.dataset.acik;
 }
 function temaSec(t, e) {
   const uygula = () => { kok.dataset.tema = t; yaz('mine-tema', t); temaIsaretle(); };

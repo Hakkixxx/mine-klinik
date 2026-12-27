@@ -1,6 +1,7 @@
 ---
 // Ortak sayfa duzeni: baslik bilgileri, ust menu, icerik, alt bilgi
 import '../styles/genel.css';
+import degiskenler from '../styles/degiskenler.css?raw';
 import AltBilgi from '../bilesenler/AltBilgi.astro';
 import AramaPaneli from '../bilesenler/AramaPaneli.astro';
 import MobilMenu from '../bilesenler/MobilMenu.astro';
@@ -10,6 +11,7 @@ import { adres, adresler, metin, varlik } from '../veri/metin.js';
 
 const { dil, sayfa, title, desc, bolumler = [], sema = [], digerAdres: ozelAdres, dizinDisi = false } = Astro.props;
 const m = metin[dil], diger = dil === 'tr' ? 'en' : 'tr';
+const tarayici = degiskenler.match(/--tarayici: (#\w+)/)[1]; // tarayici cubugunun rengi de stil rehberinden gelir
 const digerAdres = ozelAdres ?? adres(sayfa, diger);
 const tam = (yol) => new URL(yol, Astro.site).href;
 const buAdres = tam(Astro.url.pathname), og = tam(varlik(`/og-${dil}.jpg`));
@@ -28,7 +30,7 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [klinik, sayfaSemas
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={desc} />
-    <meta name="theme-color" content="#1F3D36" />
+    <meta name="theme-color" content={tarayici} />
     {dizinDisi ? <meta name="robots" content="noindex" /> : <Fragment>
       <link rel="canonical" href={buAdres} />
       {sayfa in adresler && ['tr', 'en'].map((d) => <link rel="alternate" hreflang={d} href={tam(adres(sayfa, d))} />)}

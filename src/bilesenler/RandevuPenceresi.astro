@@ -12,7 +12,7 @@ const { dil } = Astro.props;
 <style>
   dialog { width: min(486px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; background: none; margin: auto; border-radius: var(--kose-buyuk); }
   dialog[open] { animation: pencere 0.4s var(--yumusak); }
-  dialog::backdrop { background: rgb(21 43 38 / 0.66); }
+  dialog::backdrop { background: var(--perde); }
   .kapat { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 48px; height: 48px; background: none; border: 0; border-radius: var(--kose); color: var(--baslik); }
   .kapat:hover { background: var(--yuzey); }
   dialog :global(.kart h2.h3) { font-size: var(--h3); line-height: var(--h3-satir); letter-spacing: 0; padding-right: 48px; }

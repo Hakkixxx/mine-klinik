@@ -33,7 +33,7 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
   const ara = araParcaYap(mat), kron = kronAl(mat.porselen);
   icerik.add(cene, vida, ara, kron); await nefes();
   const malzeme = { vida: mat.titanyum, ara: mat.altin, kron: mat.porselen };
-  for (const m of Object.values(malzeme)) m.emissive = new THREE.Color('#c08a4a'), (m.emissiveIntensity = 0);
+  for (const m of Object.values(malzeme)) m.emissive = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--bronz').trim()), (m.emissiveIntensity = 0);
 
   // simdiki durum ve hedef; her karede hedefe yumusakca yaklasir
   const d = { t: adim, ayrik: 0, ...ILK }, h = { ...d };
