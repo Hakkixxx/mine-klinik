@@ -49,7 +49,7 @@ const sema = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sorular.map((
           </div>
           <Dugme type="submit" class="tam">{t.gonder}</Dugme>
           <p class="hata" id="soru-durumu" role="status" data-bos={t.sorBos} data-tamam={t.sorTamam('%')}></p>
-          <p class="kucuk soluk" id="soru-notu">{t.sorNot}</p>
+          <p class="kucuk soluk" id="soru-notu" data-notlar={JSON.stringify(t.sorNot)}>{t.sorNot[1]}</p>
         </form>
       </div>
     </section>

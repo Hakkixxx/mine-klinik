@@ -4,7 +4,7 @@ import Ikon from './Ikon.astro';
 const { dil } = Astro.props;
 const m = metin[dil].ara;
 ---
-<dialog id="arama" aria-label={m.etiket} data-dil={dil} data-yakin={m.yakin} data-sik={m.sik} data-yok={m.yok}>
+<dialog id="arama" aria-label={m.etiket} data-dil={dil} data-yakin={JSON.stringify(m.yakin)} data-sik={m.sik} data-yok={m.yok}>
   <div class="kap ic">
     <form class="kutu" role="search" method="dialog">
       <Ikon ad="ara" boy={28} />

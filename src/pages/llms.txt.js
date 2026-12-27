@@ -19,10 +19,10 @@ ${sayfalar('en')}
 ## Tedavinin adımları
 ${m.adimlar.map((a, i) => `${i + 1}. ${a.ad}: ${a.uzun}`).join('\n')}
 
-## Sık sorulanlar
+## ${m.tedavi.sss}
 ${sorular('tr')}
 
-## Common questions
+## ${e.tedavi.sss}
 ${sorular('en')}
 
 ## İletişim

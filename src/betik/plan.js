@@ -2,14 +2,14 @@
 import { az, oku, yaz } from './ortak.js';
 const kok = document.querySelector('[data-sahne=plan]'), $ = (s) => kok.querySelector(s);
 const kaldi = $('[data-kaldi]'), kaldiMetin = JSON.parse(kaldi.dataset.kaldi), gun = $('[data-gun]'), gunler = JSON.parse(gun.dataset.gun);
-const form = $('#soru-formu'), soru = $('#soru'), durum = $('#soru-durumu'), acan = $('.sor-ac');
+const form = $('#soru-formu'), soru = $('#soru'), durum = $('#soru-durumu'), acan = $('.sor-ac'), soruNotu = $('#soru-notu'), soruNotlari = JSON.parse(soruNotu.dataset.notlar);
 const metin = JSON.parse($('[data-metin]').textContent).adimlar;
 let secili = 1, elleYazildi = false;
 
 const saatler = () => { const k = document.querySelector('[data-randevu-karti]'), s = oku('mine-saat'); return s === null ? gunler[1] : JSON.parse(k.dataset.saatler)[s][1]; };
 const gunYaz = () => (gun.textContent = secili === 1 ? saatler() : gunler[secili]);
 kok.addEventListener('parca', ({ detail: { i, p } }) => {
-  secili = i; $('[data-not]').textContent = p.not; gunYaz();
+  secili = i; $('[data-not]').textContent = p.not; soruNotu.textContent = soruNotlari[i]; gunYaz();
   if (!elleYazildi) soru.value = p.soru;
   temizle();
 });
@@ -49,4 +49,4 @@ function ucur(yazi, i) {
 }
 kok.addEventListener('motor-hazir', () => { const s = oku('mine-soru'); if (s !== null) kok.motor.igne(+s); });
 // betik sirasi: sahne.js once calisir, ilk durumu burada esitle
-{ const i = [...kok.querySelectorAll('[data-adim]')].findIndex((b) => b.hasAttribute('aria-current')); secili = i; kaldi.textContent = kaldiMetin[i]; $('[data-not]').textContent = metin[i].not; soru.value = metin[i].soru; gunYaz(); }
+{ const i = [...kok.querySelectorAll('[data-adim]')].findIndex((b) => b.hasAttribute('aria-current')); secili = i; kaldi.textContent = kaldiMetin[i]; $('[data-not]').textContent = metin[i].not; soruNotu.textContent = soruNotlari[i]; soru.value = metin[i].soru; gunYaz(); }

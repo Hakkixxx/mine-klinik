@@ -3,7 +3,7 @@ import { kayitlar } from '../veri/arama.js';
 import { adres } from '../veri/metin.js';
 
 const pencere = document.getElementById('arama'), girdi = pencere.querySelector('input'), liste = pencere.querySelector('.sonuclar'), durum = pencere.querySelector('[role=status]');
-const dil = pencere.dataset.dil;
+const dil = pencere.dataset.dil, yakin = JSON.parse(pencere.dataset.yakin); // bir, iki ve uc yanitin basligi
 const HARF = { ı: 'i', ğ: 'g', ü: 'u', ş: 's', ö: 'o', ç: 'c', â: 'a', î: 'i' };
 export const duz = (s) => s.toLocaleLowerCase(dil).replace(/[ığüşöçâî]/g, (h) => HARF[h]).replace(/[’'`]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
 const BOS = new Set(['mi', 'mu', 'bir', 've', 'ne', 'bu', 'da', 'de', 'ile', 'icin', 'var', 'the', 'a', 'is', 'it', 'i', 'to', 'do', 'will', 'can', 'my', 'of', 'be']);
@@ -33,7 +33,7 @@ export function bul(soz) {
 
 function goster() {
   const soz = girdi.value.trim(), sonuc = soz.length > 1 ? bul(soz) : kayitlar[dil].slice(0, 3);
-  durum.textContent = soz.length > 1 ? (sonuc.length ? pencere.dataset.yakin : pencere.dataset.yok) : pencere.dataset.sik;
+  durum.textContent = soz.length > 1 ? (yakin[sonuc.length - 1] ?? pencere.dataset.yok) : pencere.dataset.sik;
   liste.replaceChildren(...sonuc.map(([b, m, yer, sayfa, ek], i) => {
     const li = document.createElement('li'), a = document.createElement('a');
     li.style.setProperty('--i', i); a.href = adres(sayfa, dil) + ek; if (!i && soz.length > 1) a.className = 'en-yakin';
