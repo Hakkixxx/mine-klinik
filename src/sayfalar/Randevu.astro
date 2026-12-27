@@ -23,7 +23,7 @@ const m = metin[dil], r = m.randevu;
           <input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder={r.telOrnek} required aria-describedby="tel-hata" />
           <p class="hata" id="tel-hata" data-hata={r.hata.tel}></p>
         </div>
-        <div class="alan genis">
+        <div class="alan genis konu">
           <label for="konu">{r.konu}</label>
           <select id="konu" name="konu">{r.konular.map((k) => <option>{k}</option>)}</select>
         </div>
@@ -93,13 +93,13 @@ const m = metin[dil], r = m.randevu;
   .iki { padding-top: 108px; }
   .form-yani { width: calc(100% - 2 * var(--kenar-payi)); margin-inline: auto; }
   h1 { font-size: var(--h2); line-height: var(--h2-satir); letter-spacing: -0.008em; }
-  .alt { display: none; }
+  /* telefonda form kisa kalir: konu ilk muayene olarak gider, aciklama satirlari gizlenir */
+  .alt, .konu, .cekinceler p { display: none; }
   form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 24px; margin-top: 14px; }
   .hata:empty { display: none; }
   legend { margin-bottom: 6px; }
   .cekinceler { gap: 10px; }
   .cekinceler .secenek { flex: 1; min-width: 74px; }
-  .cekinceler p { flex-basis: 100%; }
   .serit-secim { display: flex; gap: 10px; margin-inline: calc(-1 * var(--kenar-payi)); padding: 4px var(--kenar-payi); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--kenar-payi); scrollbar-width: none; }
   .serit-secim .secenek { flex: 0 0 110px; scroll-snap-align: start; }
   .serit-secim span { min-height: 52px; padding: 0 6px; }
@@ -135,10 +135,11 @@ const m = metin[dil], r = m.randevu;
     form { grid-template-columns: 1fr 1fr; }
     .genis { grid-column: 1 / -1; }
     .alt { display: block; margin-top: 14px; }
+    .konu { display: grid; }
     form { margin-top: 40px; }
     .cekinceler { gap: 12px; align-items: center; }
     .cekinceler .secenek { flex: 0 0 114px; }
-    .cekinceler p { flex: 1 1 160px; }
+    .cekinceler p { display: block; flex: 1 1 160px; }
     .serit-secim { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 0; padding: 0; overflow: visible; }
     .gunler span { min-height: 60px; }
     .gonder { grid-template-columns: var(--ana-dugme) 160px; gap: 24px; }
