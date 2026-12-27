@@ -66,10 +66,11 @@ $$('[data-ara-ac]').forEach((b) => b.addEventListener('click', async () => {
 document.addEventListener('keydown', (e) => { if (e.key === '/' && !e.target.closest('input, textarea, select, dialog')) { e.preventDefault(); $('[data-ara-ac]').click(); } });
 
 // ---------- dil degisince ayni yerde kal ----------
-$$('[data-dil]').forEach((a) => a.addEventListener('click', () => { a.hash = location.hash; try { sessionStorage.setItem('mine-yer', scrollY / (document.body.scrollHeight - innerHeight || 1)); } catch { /* yok */ } }));
+// adresteki # tasinmaz: tarayicinin kendi kaydirmasi burada verilen konumla yarisirdi
+$$('[data-dil]').forEach((a) => a.addEventListener('click', () => { try { sessionStorage.setItem('mine-yer', JSON.stringify({ oran: scrollY / (document.body.scrollHeight - innerHeight || 1), acik: $$('main details').map((s) => s.open) })); } catch { /* yok */ } }));
 try {
-  const yer = sessionStorage.getItem('mine-yer');
-  if (yer !== null) { sessionStorage.removeItem('mine-yer'); scrollTo({ top: yer * (document.body.scrollHeight - innerHeight), behavior: 'instant' }); }
+  const yer = JSON.parse(sessionStorage.getItem('mine-yer')); sessionStorage.removeItem('mine-yer');
+  if (yer) { $$('main details').forEach((s, i) => (s.open = !!yer.acik[i])); scrollTo({ top: yer.oran * (document.body.scrollHeight - innerHeight), behavior: 'instant' }); }
 } catch { /* yok */ }
 
 // ---------- gelemiyorum ----------

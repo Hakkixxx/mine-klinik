@@ -51,16 +51,23 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
     kamera.setViewOffset(en, boy, kayX - d.x, kayY - d.y, en, boy);
   }
 
-  let en = 1, boy = 1, kayX = 0, kayY = 0;
+  let en = 1, boy = 1, kayX = 0, kayY = 0, posterEn = 1;
   function olcule() {
     const k = kap.getBoundingClientRect(), r = poster.querySelector('img').getBoundingClientRect();
     if (!k.width || !r.width) return;
-    en = k.width; boy = k.height; cizici.setSize(en, boy, false);
+    en = k.width; boy = k.height; posterEn = r.width; cizici.setSize(en, boy, false);
     const mmPiksel = POSTER_EN / r.width;
     kamera.aspect = en / boy; kamera.fov = THREE.MathUtils.radToDeg(2 * Math.atan((boy * mmPiksel) / 2 / UZAKLIK));
     // posterin ortasi ile sahnenin ortasi cakissin
     kayX = k.left + en / 2 - (r.left + r.width / 2); kayY = k.top + boy / 2 - (r.top + r.height / 2) + r.height * KAY_Y; kayX += r.width * KAY_X;
+    if (h.ayrik) Object.assign(h, ayrikBakis());
     iste();
+  }
+  // parcalar ayrilinca hepsi, ustteki dugmelerle alttaki surgunun arasina sigsin
+  function ayrikBakis() {
+    const st = getComputedStyle(kap), ust = parseFloat(st.getPropertyValue('--ust')) || 0, alt = parseFloat(st.getPropertyValue('--alt')) || 0;
+    const zum = Math.min(0.92, (boy - ust - alt - 16) / (posterEn * 0.985));
+    return { zum, x: 0, y: kayY + (ust - alt) / 2 - posterEn * zum * 0.0424 };
   }
 
   const igne = kap.querySelector('[data-igne]'), nokta = new THREE.Vector3();
@@ -89,7 +96,7 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
 
   // ---------- el ve fare ----------
   const parmak = new Map(); let bas = null, yol = 0, aralik = 0;
-  const sinirla = () => { h.egim = sinir(h.egim, -0.25, 1.25); h.zum = sinir(h.zum, 0.8, 4.5); const s = Math.max(0, h.zum - 0.75) * 0.42; h.x = sinir(h.x, -en * s, en * s); h.y = sinir(h.y, -boy * s, boy * s); };
+  const sinirla = () => { h.egim = sinir(h.egim, -0.25, 1.25); h.zum = sinir(h.zum, 0.65, 4.5); const s = Math.max(0, h.zum - 0.75) * 0.42; h.x = sinir(h.x, -en * s, en * s); h.y = sinir(h.y, -boy * s, boy * s); };
   const uygula = () => { sinirla(); iste(); };
   kap.addEventListener('pointerdown', (e) => {
     if (e.target.closest('button')) return;
@@ -117,7 +124,7 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
   // teker yalnizca sahneye tiklandiktan sonra (veya Ctrl ile) yakinlastirir; sayfa kaydirma bozulmaz
   kap.addEventListener('wheel', (e) => {
     if (!e.ctrlKey && document.activeElement !== kap) return;
-    const yeni = sinir(h.zum * Math.exp(-e.deltaY * 0.0014), 0.8, 4.5);
+    const yeni = sinir(h.zum * Math.exp(-e.deltaY * 0.0014), 0.65, 4.5);
     if (!e.ctrlKey && yeni === h.zum) return;
     e.preventDefault(); h.zum = yeni; uygula();
   }, { passive: false });
@@ -144,7 +151,7 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
 
   return {
     ilerle(t, hemen) { h.t = t; if (hemen) d.t = t; iste(); },
-    ayir(v) { h.ayrik = v ? 1 : 0; Object.assign(h, v ? { zum: boy > 650 ? 0.92 : 0.78, x: 0, y: kayY + boy * (boy > 650 ? -0.02 : 0.02) } : { zum: 1, x: 0, y: 0 }); iste(); }, // ayrilinca hepsi sigsin
+    ayir(v) { h.ayrik = v ? 1 : 0; Object.assign(h, v ? ayrikBakis() : { zum: 1, x: 0, y: 0 }); iste(); },
     cevir(x, y) { if (x || y) { h.yaw += x * 0.0075; h.egim += y * 0.006; uygula(); } },
     yakinlas(k) { h.zum *= k; uygula(); },
     parlat(i) { const ad = PARCA[i]; if (!malzeme[ad] || sade) return; for (const m of Object.values(malzeme)) m.emissiveIntensity = 0; parla = ad; parlaGuc = 1; iste(); },

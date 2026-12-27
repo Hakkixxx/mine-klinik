@@ -25,7 +25,7 @@ const diller = ['tr', 'en'].map((d) => ({ d, href: d === dil ? undefined : diger
     <button type="button" class="kare-dugme genis tema" data-tema data-koyu={m.menu.temaKoyu} data-acik={m.menu.temaAcik} aria-label={m.menu.temaKoyu}><Ikon ad="ay" /><Ikon ad="gunes" /></button>
     <div class="diller genis" role="group" aria-label={m.menu.dil}>
       {diller.map(({ d, href }) => href
-        ? <a href={href} hreflang={d} lang={d} data-dil aria-label={metin[d].dilAdi}>{d.toUpperCase()}</a>
+        ? <a href={href} hreflang={d} lang={d} data-dil aria-label={`${d.toUpperCase()}, ${metin[d].dilAdi}`}>{d.toUpperCase()}</a>
         : <span aria-current="true">{d.toUpperCase()}</span>)}
     </div>
     <Dugme href={adres('randevu', dil)} class="genis ust-dugme">{m.menu.al}</Dugme>
@@ -90,6 +90,7 @@ const diller = ['tr', 'en'].map((d) => ({ d, href: d === dil ? undefined : diger
   .serit.acik { translate: 0 0; visibility: visible; }
   .serit-ic { display: flex; align-items: center; height: 100%; gap: 16px; }
   .serit-nav { flex: 1; overflow: hidden; }
+  @media (max-width: 479px) { .serit-ic :global(.logo span) { display: none; } }
   .serit-nav li { display: none; }
   .serit-nav li:has([aria-current]) { display: block; }
   .serit-nav a { display: inline-flex; align-items: center; height: 63px; font-weight: 500; font-size: 17px; line-height: 24px; text-decoration: none; border-bottom: 4px solid transparent; color: var(--metin-soluk); white-space: nowrap; transition: color 0.2s, border-color 0.3s; }
