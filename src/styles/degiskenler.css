@@ -1,0 +1,92 @@
+/* STIL REHBERI: butun renk, yazi, bosluk ve kose degerleri yalnizca burada tanimlanir.
+   Degerler stil_rehberi.psd ile aynidir. */
+:root {
+  /* renkler (acik tema) */
+  --birincil: #1f3d36;        /* koyu yesil: yuzey, secili durum */
+  --koyu-zemin: #152b26;
+  --ikincil: #a34a2a;         /* kil: ana dugme, vurgu bandi */
+  --ikincil-ustu: #82381e;    /* kil dugmenin ustune gelince */
+  --bronz: #c08a4a;
+  --zemin: #f7f3ec;
+  --yuzey: #e9e1d4;           /* kum: kart ve bolum zemini */
+  --alan: #ffffff;            /* form alani */
+  --metin: #22261f;
+  --metin-soluk: #5f645b;
+  --baslik: #1f3d36;
+  --vurgu: #a34a2a;           /* vurgu rengindeki yazi ve cizgi */
+  --cizgi: #cfc5b4;
+  --kenar: #8c8878;           /* form ve secenek kenari */
+  --surgu-yolu: #cdbfa8;
+  --koyuda-metin: #f7f3ec;    /* koyu yuzey ustundeki yazi */
+  --koyuda-soluk: #c9d3cc;
+  --koyuda-kenar: #8fa39b;
+  --koyuda-cizgi: #4b655e;
+  --kilde-metin: #fbe9e1;
+  --pasif: #d8d1c5;
+  --pasif-metin: #7a7669;
+  --odak: #a34a2a;
+
+  /* yazi tipleri */
+  --serif: 'Hedvig Letters Serif', Georgia, serif;
+  --sans: 'Hanken Grotesk', system-ui, sans-serif;
+
+  /* yazi olcegi: punto / satir araligi. 390 px ile 1440 px arasinda akici buyur */
+  --h1: clamp(40px, 23.66px + 4.19vw, 84px);
+  --h1-satir: clamp(44px, 27.66px + 4.19vw, 88px);
+  --h2: clamp(32px, 24.57px + 1.905vw, 52px);
+  --h2-satir: clamp(38px, 30.57px + 1.905vw, 58px);
+  --h3: clamp(26px, 24.51px + 0.381vw, 30px);
+  --h3-satir: clamp(32px, 30.51px + 0.381vw, 36px);
+  --h4: 24px;
+  --h4-satir: 30px;
+  --buyuk: clamp(18px, 16.51px + 0.381vw, 22px);
+  --buyuk-satir: clamp(28px, 25.77px + 0.571vw, 34px);
+  --govde: clamp(17px, 16.63px + 0.095vw, 18px);
+  --govde-satir: clamp(26px, 25.26px + 0.19vw, 28px);
+  --kucuk: 15px;
+  --kucuk-satir: 22px;
+  --dugme: 17px;
+
+  /* bosluk ve kose */
+  --b1: 8px;
+  --b2: 16px;
+  --b3: 24px;
+  --b4: 48px;
+  --b5: 96px;
+  --kose: 8px;
+  --kose-buyuk: 12px;
+
+  /* izgara: 12 kolon x 78 px, 24 px aralik, 120 px kenar */
+  --icerik: 1200px;
+  --aralik: 24px;
+  --kenar-payi: 20px;
+  --ust-yukseklik: 96px;
+
+  /* hareket */
+  --yumusak: cubic-bezier(0.22, 1, 0.36, 1);
+  --sure: 0.45s;
+}
+
+@media (min-width: 768px) {
+  :root { --kenar-payi: 40px; }
+}
+
+/* koyu tema: yalnizca degerler degisir, bilesenler ayni kalir */
+:root[data-tema='koyu'] {
+  color-scheme: dark;
+  --birincil: #24483f;
+  --koyu-zemin: #0d1916;
+  --zemin: #12211d;
+  --yuzey: #1c322c;
+  --alan: #0d1916;
+  --metin: #e4dfd4;
+  --metin-soluk: #a9b3ac;
+  --baslik: #f1ebdf;
+  --vurgu: #e39a7b;
+  --cizgi: #3a544d;
+  --kenar: #7f9089;
+  --surgu-yolu: #3a544d;
+  --odak: #e39a7b;
+  --pasif: #2b423b;
+  --pasif-metin: #93a19a;
+}
