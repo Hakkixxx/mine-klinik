@@ -1,0 +1,52 @@
+---
+import { metin } from '../veri/metin.js';
+import Ikon from './Ikon.astro';
+const { dil } = Astro.props;
+const m = metin[dil].ara;
+---
+<dialog id="arama" aria-label={m.etiket} data-dil={dil} data-yakin={m.yakin} data-sik={m.sik} data-yok={m.yok}>
+  <div class="kap ic">
+    <form class="kutu" role="search" method="dialog">
+      <Ikon ad="ara" boy={28} />
+      <label class="gizli-metin" for="arama-sozu">{m.etiket}</label>
+      <input id="arama-sozu" type="search" autocomplete="off" enterkeyhint="search" placeholder={m.kutu} aria-describedby="arama-ipucu" />
+      <button type="button" data-ara-kapat aria-label={m.temizle}><Ikon ad="kapat" /></button>
+    </form>
+    <p class="etiket baslik" id="arama-durum" role="status">{m.sik}</p>
+    <ul class="sonuclar"></ul>
+    <p class="ipucu soluk" id="arama-ipucu">{m.ipucu}</p>
+  </div>
+</dialog>
+
+<style>
+  dialog { position: fixed; inset: var(--ust-alt, 96px) 0 0; width: 100%; max-width: none; height: auto; max-height: none; margin: 0; padding: 20px 0 32px; border: 0; background: var(--zemin); color: var(--metin); overflow-y: auto; overscroll-behavior: contain; }
+  dialog[open] { animation: ara-in 0.35s var(--yumusak); }
+  @keyframes ara-in { from { opacity: 0; translate: 0 -12px; } }
+  dialog::backdrop { inset: var(--ust-alt, 96px) 0 0; background: rgb(21 43 38 / 0.62); }
+  .kutu { display: flex; align-items: center; gap: 14px; height: 60px; padding-left: 16px; background: var(--alan); border: 2.5px solid var(--baslik); border-radius: var(--kose); color: var(--baslik); }
+  .kutu:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--vurgu) 45%, transparent); }
+  .kutu > :global(svg) { flex: none; width: 24px; }
+  input { flex: 1; min-width: 0; height: 100%; padding: 0; background: none; border: 0; outline: none; color: var(--metin); font-size: var(--buyuk); }
+  input::-webkit-search-cancel-button { display: none; }
+  input::placeholder { color: var(--metin-soluk); opacity: 1; }
+  .kutu button { flex: none; display: grid; place-items: center; width: 52px; height: 100%; background: none; border: 0; color: var(--metin-soluk); }
+  .baslik { margin: 20px 0 12px; color: var(--metin-soluk); }
+  .sonuclar { display: grid; gap: 12px; }
+  .sonuclar :global(a) { display: flex; flex-direction: column; min-height: 150px; padding: 14px 18px; background: var(--yuzey); border-radius: var(--kose); text-decoration: none; transition: background-color 0.2s, translate 0.3s var(--yumusak); }
+  .sonuclar :global(a:hover) { translate: 0 -3px; }
+  .sonuclar :global(li) { animation: ara-in 0.4s var(--yumusak) backwards; animation-delay: calc(var(--i) * 50ms); }
+  .sonuclar :global(strong) { font: 400 var(--h4) / var(--h4-satir) var(--serif); color: var(--baslik); margin-bottom: 6px; }
+  .sonuclar :global(small) { margin-top: auto; padding-top: 8px; font-size: var(--kucuk); line-height: var(--kucuk-satir); color: var(--metin-soluk); }
+  .sonuclar :global(a.en-yakin) { background: var(--birincil); color: #f7f3ec; }
+  .sonuclar :global(a.en-yakin strong) { color: #f7f3ec; }
+  .sonuclar :global(a.en-yakin small) { color: #c9d3cc; }
+  .ipucu { margin-top: 24px; }
+  @media (min-width: 768px) {
+    dialog { inset: var(--ust-alt, 96px) 0 auto; padding: 44px 0 32px; max-height: calc(100dvh - var(--ust-alt, 96px)); }
+    .kutu { height: 72px; padding-left: 20px; }
+    .kutu > :global(svg) { width: 28px; }
+    .baslik { margin: 28px 0 12px; }
+    .sonuclar { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .sonuclar :global(a) { min-height: 176px; padding: 20px 24px 18px; }
+  }
+</style>
