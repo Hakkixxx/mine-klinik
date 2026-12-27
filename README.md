@@ -5,7 +5,7 @@ Kurgusal bir diş ve implant kliniğinin web sitesi. Hasta, implant tedavisini t
 Akdeniz Üniversitesi Teknik Bilimler MYO, Bilgisayar Programcılığı, Web Tasarımının Temelleri dersi final projesi.
 Hazırlayan: Hakkı Kaan Yeşil
 
-**Canlı site:** yayınlandığında buraya eklenecek
+**Canlı site:** https://hakkixxx.github.io/mine-klinik/
 
 ![Ana sayfa](belgeler/ana-sayfa.jpg)
 
@@ -49,6 +49,10 @@ Site `http://localhost:4321` adresinde açılır. Yayın dosyaları `npm run bui
 | --- | --- | --- |
 | `SITE_URL` | `https://ornek.github.io` | Site haritası ve paylaşım adresleri |
 | `BASE_PATH` | `/mine-klinik` | Site alt klasörde yayınlanıyorsa |
+
+## Yayın
+
+Site GitHub Pages'te durur. `main` dalına gönderilen her değişiklik `.github/workflows/yayin.yml` ile derlenir ve kendiliğinden yayınlanır.
 
 ## Klasörler
 
