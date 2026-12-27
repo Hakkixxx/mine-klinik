@@ -12,9 +12,9 @@ document.querySelectorAll('.adimlar, .serit-nav ul').forEach((liste) => {
 });
 
 if (!az()) {
-  // ---------- acilistaki implant canlanir ----------
+  // ---------- acilistaki implant canlanir (once ziyaretcinin istedigi is: menu, dugme) ----------
   const implant = document.querySelector('[data-implant]');
-  if (implant && !navigator.connection?.saveData) Promise.all([yakin(implant, '0px'), ilgi()]).then(() => new Promise((t) => (window.requestIdleCallback ? requestIdleCallback(t, { timeout: 1500 }) : setTimeout(t, 200)))).then(() => import('./acilis3d.js')).then((m) => m.acilisKur(implant)).catch(() => { /* gorsel kalir */ });
+  if (implant && !navigator.connection?.saveData) Promise.all([yakin(implant, '0px'), ilgi()]).then(() => new Promise((t) => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(t, { timeout: 1500 }) : t()), 450))).then(() => import('./acilis3d.js')).then((m) => m.acilisKur(implant)).catch(() => { /* gorsel kalir */ });
 
   // ---------- dis eti kenari kaydirma hiziyla esner ----------
   const kenarlar = [...document.querySelectorAll('[data-dalga]')].map((p) => ({ p, n: +p.dataset.dalga, ilk: p.getAttribute('d') }));
