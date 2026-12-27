@@ -34,7 +34,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 dialog { color: inherit; }
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; color: var(--baslik); }
-@media (min-width: 768px) and (max-width: 1099px) { h2 { text-wrap: balance; } }
+/* tasarim olculerinin arasindaki genisliklerde son satirda tek kelime kalmasin */
+@media (min-width: 768px) and (max-width: 1439px) { h2 { text-wrap: balance; } p { text-wrap: pretty; } }
 h1 { font-size: var(--h1); line-height: var(--h1-satir); letter-spacing: -0.012em; }
 h2 { font-size: var(--h2); line-height: var(--h2-satir); letter-spacing: -0.008em; }
 h3, .h3 { font: 400 var(--h3) / var(--h3-satir) var(--serif); }
