@@ -20,6 +20,7 @@ Hazırlayan: Hakkı Kaan Yeşil
 - **Gelemiyorum:** üç boş saatten biri seçilir, randevu her yerde güncellenir.
 - **Günlük dili anlayan arama:** "acıyor mu", "igneden korkuyorum" gibi yazımları ve bir harflik hataları tanır.
 - **Türkçe ve İngilizce:** dil değişince aynı sayfada, aynı yerde kalırsınız.
+- **Hareket:** açılıştaki implant fareyi izler ve elle çevrilir; sayfa kaydıkça parçalar birleşir, tedavi adım adım kurulur. Gönderilen soru formdan uçup parçaya konar. Bilgisayarında hareketi azaltmayı seçen ziyaretçide bunlar durur, içerik aynı kalır.
 - **Koyu tema**, kaydırınca bölümü gösteren menü, telefonda hamburger menü, tasarlanmış 404 sayfası.
 
 Klinik kurgusaldır. Formlar doğrulama yapar ama hiçbir bilgiyi dışarı göndermez.
