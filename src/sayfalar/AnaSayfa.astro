@@ -120,7 +120,7 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   .kesfet { padding-block: 56px 48px; }
   .kesfet-ic { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 16px; }
   .cerceve { position: relative; margin-inline: calc(-1 * var(--kenar-payi)); padding: 48px var(--kenar-payi) 0; }
-  .cerceve :global(.sahne) { height: min(74vw, 420px); }
+  .cerceve :global(.sahne) { --tas-x: var(--kenar-payi); --tas-y: 16px; height: min(74vw, 420px); }
   .cerceve :global(.posterler img) { width: min(100%, 690px); }
   .cerceve :global(.ipucu) { position: absolute; left: var(--kenar-payi); top: 0; min-height: 46px; max-width: calc(100% - 134px); color: var(--metin-soluk); }
   .cerceve :global(.araclar) { position: absolute; right: 12px; top: 0; z-index: 3; }
@@ -211,7 +211,7 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
     .adimlar [aria-current] .kisa { color: #c9d3cc; }
     .adimlar [aria-current] .sira { color: var(--bronz); }
     .cerceve { grid-area: 1 / 2 / span 2 / 2; margin: 0; padding: 0; }
-    .cerceve :global(.sahne) { --ust: 80px; --alt: 40px; position: absolute; inset: 0 0 96px; height: auto; }
+    .cerceve :global(.sahne) { --ust: 80px; --alt: 40px; --tas-y: 40px; position: absolute; inset: 0 0 96px; height: auto; }
     .cerceve :global(.posterler) { place-items: end center; padding-bottom: 20px; }
     .cerceve :global(.ipucu) { left: auto; right: 0; top: 3px; min-height: 0; }
     .cerceve :global(.araclar) { right: 0; top: 40px; }

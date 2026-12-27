@@ -45,27 +45,62 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
     ara.position.y = (1 - p[1]) * 8 + d.ayrik * 4.6; ara.rotation.y = (1 - p[1]) * -1.6;
     kron.position.y = 1.35 + (1 - p[2]) * 8 + d.ayrik * 9.6;
     [vida, ara, kron].forEach((o, i) => { o.visible = p[i] > 0.015; o.scale.setScalar(0.7 + 0.3 * yumusat(0, 0.25, p[i])); });
+    const { olcek, x, y } = sigdir();
     mil.rotation.y = d.yaw;
     kamera.position.set(ORTA.x, ORTA.y + Math.sin(d.egim) * UZAKLIK, ORTA.z + Math.cos(d.egim) * UZAKLIK);
-    kamera.up.set(0, 1, 0); kamera.lookAt(ORTA); kamera.zoom = d.zum;
-    kamera.setViewOffset(en, boy, kayX - d.x, kayY - d.y, en, boy);
+    kamera.up.set(0, 1, 0); kamera.lookAt(ORTA); kamera.zoom = d.zum * olcek;
+    kamera.setViewOffset(en, boy, kayX - d.x - x - tasX, kayY - d.y - y - tasY, tuvalEn, tuvalBoy);
   }
 
-  let en = 1, boy = 1, kayX = 0, kayY = 0, posterEn = 1;
+  // ---------- sigdirma: cevrilen model sahneden tasmasin ----------
+  // Modelin dis noktalari bir kez secilir; her karede ekrandaki sinirlari bulunup gerekirse biraz kucultulur.
+  // Acilis durusunda hicbir sey degismez, model tasarimdaki yerinde kalir.
+  mil.updateMatrixWorld(true);
+  const uclar = [cene, kron].map((grup) => {
+    const yon = Array.from({ length: 60 }, (_, i) => { const y = 1 - (2 * i + 1) / 60, r = Math.sqrt(1 - y * y), a = i * 2.39996; return { x: Math.cos(a) * r, y, z: Math.sin(a) * r, uzak: -1e9, n: null }; });
+    const v = new THREE.Vector3(), ters = icerik.matrixWorld.clone().invert(), m = new THREE.Matrix4();
+    grup.traverse((o) => {
+      if (!o.isMesh) return; const p = o.geometry.attributes.position; m.multiplyMatrices(ters, o.matrixWorld);
+      for (let i = 0; i < p.count; i += 2) { v.fromBufferAttribute(p, i).applyMatrix4(m); for (const y of yon) { const u = v.x * y.x + v.y * y.y + v.z * y.z; if (u > y.uzak) { y.uzak = u; y.n = v.clone(); } } }
+    });
+    return yon.map((y) => y.n.sub(ORTA));
+  });
+  await nefes();
+  function sinirlar(yaw, egim, zum, kayma) {
+    const cy = Math.cos(yaw), sy = Math.sin(yaw), ce = Math.cos(egim), se = Math.sin(egim), b = [1e9, -1e9, 1e9, -1e9];
+    const isle = (n, ek) => {
+      const X = n.x * cy + n.z * sy, Z = n.z * cy - n.x * sy, Y = n.y + ek, k = (odak * zum) / (UZAKLIK - Y * se - Z * ce), px = X * k, py = -(Y * ce - Z * se) * k;
+      if (px < b[0]) b[0] = px; if (px > b[1]) b[1] = px; if (py < b[2]) b[2] = py; if (py > b[3]) b[3] = py;
+    };
+    uclar[0].forEach((n) => isle(n, 0)); if (d.ayrik > 0.01) uclar[1].forEach((n) => isle(n, 9.6 * d.ayrik));
+    b[0] += en / 2 - kayX; b[1] += en / 2 - kayX; b[2] += boy / 2 - kayY + kayma; b[3] += boy / 2 - kayY + kayma; return b;
+  }
+  function sigdir() {
+    const zum = 1 + (ayrikDurus.zum - 1) * d.ayrik, kayma = ayrikDurus.y * d.ayrik, ilk = sinirlar(ILK.yaw, ILK.egim, zum, kayma), b = sinirlar(d.yaw, d.egim, zum, kayma);
+    const A = [Math.min(8, ilk[0]), Math.max(en - 8, ilk[1]), Math.min(ustPay, ilk[2]), Math.max(boy - altPay, ilk[3])]; // izin verilen alan
+    const olcek = Math.min(1, (A[1] - A[0]) / (b[1] - b[0]), (A[3] - A[2]) / (b[3] - b[2])), mx = en / 2 - kayX, my = boy / 2 - kayY + kayma;
+    const c = [mx + (b[0] - mx) * olcek, mx + (b[1] - mx) * olcek, my + (b[2] - my) * olcek, my + (b[3] - my) * olcek];
+    const guc = 1 - yumusat(1, 1.7, d.zum / zum); // yakinlastirinca serbest birak
+    return { olcek, x: guc * (Math.max(0, A[0] - c[0]) - Math.max(0, c[1] - A[1])), y: guc * (Math.max(0, A[2] - c[2]) - Math.max(0, c[3] - A[3])) };
+  }
+
+  let en = 1, boy = 1, kayX = 0, kayY = 0, posterEn = 1, odak = 1, ustPay = 8, altPay = 8, tasX = 0, tasY = 0, tuvalEn = 1, tuvalBoy = 1, ayrikDurus = { zum: 1, x: 0, y: 0 };
   function olcule() {
     const k = kap.getBoundingClientRect(), r = poster.querySelector('img').getBoundingClientRect();
     if (!k.width || !r.width) return;
-    en = k.width; boy = k.height; posterEn = r.width; cizici.setSize(en, boy, false);
+    en = k.width; boy = k.height; posterEn = r.width;
+    const t = cizici.domElement; tasX = -t.offsetLeft; tasY = -t.offsetTop; tuvalEn = t.offsetWidth; tuvalBoy = t.offsetHeight; cizici.setSize(tuvalEn, tuvalBoy, false);
+    const st = getComputedStyle(kap), oku = (a) => parseFloat(st.getPropertyValue(a)) || 0; ustPay = Math.max(8, oku('--ust')); altPay = Math.max(8, oku('--alt'));
     const mmPiksel = POSTER_EN / r.width;
-    kamera.aspect = en / boy; kamera.fov = THREE.MathUtils.radToDeg(2 * Math.atan((boy * mmPiksel) / 2 / UZAKLIK));
+    odak = UZAKLIK / mmPiksel; kamera.aspect = en / boy; kamera.fov = THREE.MathUtils.radToDeg(2 * Math.atan((boy * mmPiksel) / 2 / UZAKLIK));
     // posterin ortasi ile sahnenin ortasi cakissin
     kayX = k.left + en / 2 - (r.left + r.width / 2); kayY = k.top + boy / 2 - (r.top + r.height / 2) + r.height * KAY_Y; kayX += r.width * KAY_X;
-    if (h.ayrik) Object.assign(h, ayrikBakis());
+    ayrikDurus = ayrikBakis(); if (h.ayrik) Object.assign(h, ayrikDurus);
     iste();
   }
   // parcalar ayrilinca hepsi, ustteki dugmelerle alttaki surgunun arasina sigsin
   function ayrikBakis() {
-    const st = getComputedStyle(kap), ust = parseFloat(st.getPropertyValue('--ust')) || 0, alt = parseFloat(st.getPropertyValue('--alt')) || 0;
+    const ust = ustPay > 8 ? ustPay : 0, alt = altPay > 8 ? altPay : 0;
     const zum = Math.min(0.92, (boy - ust - alt - 16) / (posterEn * 0.985));
     return { zum, x: 0, y: kayY + (ust - alt) / 2 - posterEn * zum * 0.0424 };
   }
@@ -76,7 +111,7 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
     igne.hidden = !o || !o.visible || !kap.classList.contains('hazir'); if (igne.hidden) return;
     nokta.set(igneli === 'cene' ? 0 : 1.9, { vida: -3, ara: 2.6, kron: 4.5, cene: 1.6 }[igneli], igneli === 'cene' ? 0 : 1);
     nokta.applyMatrix4(igneli === 'cene' ? cene.matrixWorld : new THREE.Matrix4().makeTranslation(0, o.position.y, 0).premultiply(icerik.matrixWorld)).project(kamera);
-    igne.style.translate = `${sinir((nokta.x + 1) / 2 * en + 26, 34, en - igne.offsetWidth - 8)}px ${sinir((1 - nokta.y) / 2 * boy - 16, 8, boy - 40)}px`;
+    igne.style.translate = `${sinir((nokta.x + 1) / 2 * tuvalEn - tasX + 26, 34, en - igne.offsetWidth - 8)}px ${sinir((1 - nokta.y) / 2 * tuvalBoy - tasY - 16, 8, boy - 40)}px`;
   }
 
   function ciz(simdi) {
@@ -136,7 +171,7 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
 
   const isin = new THREE.Raycaster(), f = new THREE.Vector2();
   function parcaBul(x, y) {
-    const k = kap.getBoundingClientRect(); f.set(((x - k.left) / en) * 2 - 1, 1 - ((y - k.top) / boy) * 2);
+    const k = kap.getBoundingClientRect(); f.set(((x - k.left + tasX) / tuvalEn) * 2 - 1, 1 - ((y - k.top + tasY) / tuvalBoy) * 2);
     isin.setFromCamera(f, kamera);
     let o = isin.intersectObjects([cene, vida, ara, kron].filter((n) => n.visible), true)[0]?.object;
     while (o && !PARCA.includes(o.name)) o = o.parent;
@@ -151,7 +186,7 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
 
   return {
     ilerle(t, hemen) { h.t = t; if (hemen) d.t = t; iste(); },
-    ayir(v) { h.ayrik = v ? 1 : 0; Object.assign(h, v ? ayrikBakis() : { zum: 1, x: 0, y: 0 }); iste(); },
+    ayir(v) { h.ayrik = v ? 1 : 0; Object.assign(h, v ? ayrikDurus : { zum: 1, x: 0, y: 0 }); iste(); },
     cevir(x, y) { if (x || y) { h.yaw += x * 0.0075; h.egim += y * 0.006; uygula(); } },
     yakinlas(k) { h.zum *= k; uygula(); },
     parlat(i) { const ad = PARCA[i]; if (!malzeme[ad] || sade) return; for (const m of Object.values(malzeme)) m.emissiveIntensity = 0; parla = ad; parlaGuc = 1; iste(); },

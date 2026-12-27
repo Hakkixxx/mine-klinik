@@ -26,7 +26,14 @@ const s = metin[dil].sahne;
 <style>
   .sahne { position: relative; isolation: isolate; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; border-radius: var(--kose-buyuk); }
   .sahne:active { cursor: grabbing; }
-  .sahne :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; }
+  /* tuval sahneden --tas-x / --tas-y kadar genistir; bu payda model keskin kesilmek yerine yumusakca biter */
+  .sahne :global(canvas) {
+    --mx: var(--tas-x, 0px); --my: var(--tas-y, 0px); --tepe: calc(var(--ust, 0px) + var(--my));
+    position: absolute; inset: calc(-1 * var(--my)) calc(-1 * var(--mx)); width: calc(100% + 2 * var(--mx)); height: calc(100% + 2 * var(--my)); max-width: none;
+    border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 0.5s;
+    mask-image: linear-gradient(to right, transparent, #000 var(--mx), #000 calc(100% - var(--mx)), transparent), linear-gradient(transparent calc(var(--tepe) * 0.35), #000 max(0.1px, var(--tepe) - 4px), #000 calc(100% - var(--my)), transparent);
+    mask-composite: intersect;
+  }
   .sahne:global(.hazir) :global(canvas) { opacity: 1; }
   .sahne:global(.hazir) .posterler { opacity: 0; }
   .posterler { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 0.4s 0.15s; pointer-events: none; }
