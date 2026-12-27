@@ -1,0 +1,20 @@
+---
+import { metin } from '../veri/metin.js';
+import Ikon from './Ikon.astro';
+import RandevuKarti from './RandevuKarti.astro';
+const { dil } = Astro.props;
+---
+<dialog id="randevu-penceresi" aria-label={metin[dil].gel.pencere} closedby="any">
+  <button type="button" class="kapat" data-pencere-kapat aria-label={metin[dil].menu.kapat}><Ikon ad="kapat" /></button>
+  <RandevuKarti dil={dil} ek="pencere" baslikEtiketi="h2" />
+</dialog>
+
+<style>
+  dialog { width: min(486px, calc(100% - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: 0; background: none; margin: auto; border-radius: var(--kose-buyuk); }
+  dialog[open] { animation: pencere 0.4s var(--yumusak); }
+  dialog::backdrop { background: rgb(21 43 38 / 0.66); }
+  .kapat { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 48px; height: 48px; background: none; border: 0; border-radius: var(--kose); color: var(--baslik); }
+  .kapat:hover { background: var(--yuzey); }
+  dialog :global(.kart h2.h3) { font-size: var(--h3); line-height: var(--h3-satir); letter-spacing: 0; padding-right: 48px; }
+  @keyframes pencere { from { opacity: 0; translate: 0 24px; } }
+</style>

@@ -1,0 +1,211 @@
+---
+import Dugme from '../bilesenler/Dugme.astro';
+import Ikon from '../bilesenler/Ikon.astro';
+import Sahne from '../bilesenler/Sahne.astro';
+import Sayfa from '../duzen/Sayfa.astro';
+import { metin } from '../veri/metin.js';
+const { dil } = Astro.props;
+const m = metin[dil], t = m.tedavi;
+const sema = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sorular.map(([, s, c]) => ({ '@type': 'Question', name: s, acceptedAnswer: { '@type': 'Answer', text: c } })) }];
+---
+<Sayfa dil={dil} sayfa="tedavi" title={t.title} desc={t.desc} bolumler={t.bolumler} sema={sema}>
+  <div data-sahne="plan" id="plan">
+    <div class="kap karsilama">
+      <h1 class="h2">{t.baslik}</h1>
+      <p class="soluk alt">{t.alt}</p>
+      <p class="kaldi kalin"><Ikon ad="saat" boy={22} /><span data-kaldi={JSON.stringify([1, 2, 3, 4].map(t.kaldi))}>{t.kaldi(2)}</span></p>
+    </div>
+
+    <section class="kap plan" aria-labelledby="parca-adi">
+      <div class="sahne-kap koyu-yuzey">
+        <Sahne dil={dil} oncelikli sizes="(min-width: 1100px) 556px, 90vw">
+          <button slot="arac" type="button" class="ayir" data-ayir data-ayir-metin={m.sahne.ayirKisa} data-birlestir={m.sahne.birKisa} aria-pressed="false"><Ikon ad="ayir" boy={20} /><span data-etiket>{m.sahne.ayirKisa}</span></button>
+        </Sahne>
+        <div class="surgu-kap"><input class="surgu" type="range" min="0" max="3" step="0.01" value="1" data-surgu aria-label={m.sahne.surgu} aria-valuetext={m.adimlar[1].ad} /></div>
+      </div>
+      <div class="sol">
+        <ol class="adimlar" aria-label={m.sahne.adimlar}>
+          {m.adimlar.map((a, i) => (
+            <li><button type="button" data-adim={i} aria-current={i === 1 ? 'step' : undefined}>
+              <span class="h4">{a.ad}</span>
+              <span class="tarih">{i === 0 && <Ikon ad="tik" boy={20} />}<span data-randevu-tarihi={i === 1 ? '' : undefined} data-kisa={i === 1 ? '' : undefined}>{a.tarih}</span></span>
+            </button></li>
+          ))}
+        </ol>
+        <p class="not soluk" data-not>{m.adimlar[1].not}</p>
+      </div>
+      <div class="sag">
+        <div aria-live="polite">
+          <h2 class="h3" id="parca-adi" data-parca-ad>{m.adimlar[1].ad}</h2>
+          <p class="uzun" data-parca-bilgi>{m.adimlar[1].uzun}</p>
+        </div>
+        <p class="gun kalin"><Ikon ad="takvim" boy={22} /><span data-gun={JSON.stringify(t.ziyaret.map((z) => z[1]))}>{t.ziyaret[1][1]}</span></p>
+        <Dugme class="sor-ac" aria-expanded="false" aria-controls="soru-formu">{t.sorMobil}</Dugme>
+        <form id="soru-formu" novalidate>
+          <h3 class="h4">{t.sorBaslik}</h3>
+          <div class="alan">
+            <label for="soru">{t.soru}</label>
+            <textarea id="soru" name="soru" rows="4" maxlength="300" aria-describedby="soru-notu soru-durumu">{m.adimlar[1].soru}</textarea>
+          </div>
+          <Dugme type="submit" class="tam">{t.gonder}</Dugme>
+          <p class="hata" id="soru-durumu" role="status" data-bos={t.sorBos} data-tamam={t.sorTamam('%')}></p>
+          <p class="kucuk soluk" id="soru-notu">{t.sorNot}</p>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <section class="takvim kum-yuzey" id="takvim" aria-labelledby="takvim-baslik">
+    <div class="kap">
+      <h2 id="takvim-baslik">{t.takvim}</h2>
+      <ol class="izgara">
+        {t.ziyaret.map(([ad, tarih, not], i) => (
+          <li class:list={{ gecti: i === 0, sirada: i === 1 }}>
+            <h3>{ad}</h3>
+            <p class="kalin" data-randevu-tarihi={i === 1 ? '' : undefined}>{tarih}</p>
+            <p>{not}</p>
+            {i === 1 && <button type="button" class="baglanti" data-gelemiyorum-ac aria-haspopup="dialog">{m.gel.dugme}</button>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="kap izgara sss" id="sorular" aria-labelledby="sss-baslik">
+    <h2 id="sss-baslik">{t.sss}</h2>
+    <div class="liste">
+      {t.sorular.map(([id, s, c], i) => (
+        <details id={id} name="sss" open={i === 0}>
+          <summary><h3>{s}</h3><span class="isaret" aria-hidden="true"></span></summary>
+          <p>{c}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Sayfa>
+
+<script>
+  import '../betik/sahne.js';
+  import '../betik/plan.js';
+</script>
+
+<style>
+  .karsilama { padding-top: 112px; padding-bottom: 14px; }
+  .karsilama h1 { font-size: 26px; line-height: 32px; letter-spacing: 0; }
+  .alt, .kaldi { display: none; }
+
+  .plan { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .sahne-kap { position: relative; margin-inline: calc(-1 * var(--kenar-payi)); height: 306px; --golge: 0; --surgu-dolu: var(--bronz); --surgu-bos: var(--koyuda-cizgi); }
+  .sahne-kap :global(.sahne) { position: absolute; inset: 0; border-radius: 0; }
+  .sahne-kap :global(.posterler) { place-items: center; padding-top: 28px; }
+  .sahne-kap :global(.posterler img) { width: 310px; }
+  .sahne-kap :global(.ipucu) { position: absolute; left: 20px; top: 6px; min-height: 46px; max-width: calc(100% - 132px); color: var(--koyuda-soluk); }
+  .sahne-kap :global(.araclar) { position: absolute; right: 12px; top: 6px; z-index: 3; }
+  .sahne-kap :global(.araclar .kare-dugme) { background: rgb(31 61 54 / 0.72); }
+  .surgu-kap { display: none; }
+  .ayir { position: absolute; right: 0; top: 242px; width: 46px; justify-content: center; }
+  .ayir span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .ayir { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 13px; background: rgb(31 61 54 / 0.72); color: #f7f3ec; border: 1.5px solid currentColor; border-radius: var(--kose); font-weight: 500; font-size: 17px; line-height: 24px; transition: background-color 0.2s, color 0.2s; }
+  .ayir:hover, .ayir[aria-pressed='true'] { background: #f7f3ec; color: #1f3d36; }
+
+  .adimlar { display: flex; gap: 8px; margin-top: 16px; }
+  .adimlar li { flex: 1 1 auto; }
+  .adimlar button { width: 100%; min-height: 48px; padding: 0 6px; background: var(--alan); border: 1.5px solid var(--kenar); border-radius: var(--kose); transition: background-color 0.25s, color 0.25s; }
+  .adimlar .h4 { font: 500 17px/24px var(--sans); }
+  .adimlar .tarih { display: none; }
+  .adimlar [aria-current] { background: var(--birincil); border-color: var(--birincil); color: #f7f3ec; }
+  :global([data-tema='koyu']) .adimlar [aria-current] { border-color: var(--baslik); }
+  .sag { display: contents; }
+  .sag > div { margin-top: 18px; min-height: 116px; }
+  .uzun { margin-top: 6px; }
+  .gun { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .gun :global(svg) { color: var(--vurgu); flex: none; }
+  .sor-ac { margin-top: 20px; width: 100%; }
+  .not { display: none; }
+  #soru-formu { display: grid; gap: 12px; margin-top: 24px; }
+  #soru-formu:not(.acik) { display: none; }
+  #soru-formu .hata:empty { display: none; }
+  #soru-formu .hata.tamam { color: var(--baslik); }
+  .tam { width: 100%; }
+
+  /* ---------- takvim ---------- */
+  .takvim { margin-top: 56px; padding-block: 56px 48px; }
+  .takvim ol { margin-top: 28px; }
+  .takvim li { position: relative; padding: 0 0 32px 48px; }
+  .takvim li::before { content: ''; position: absolute; left: 0; top: 4px; z-index: 1; width: 28px; height: 28px; border-radius: 50%; background: var(--zemin); border: 3px solid var(--baslik); }
+  .takvim li::after { content: ''; position: absolute; left: 13px; top: 20px; bottom: -4px; width: 2px; background: var(--baslik); }
+  .takvim li:last-child::after { display: none; }
+  .takvim .gecti::before { background: var(--vurgu); }
+  .takvim .gecti::before, .takvim .sirada::before { border-color: var(--vurgu); }
+  .takvim .gecti::after { background: var(--vurgu); width: 6px; left: 11px; }
+  .takvim li p { margin-top: 4px; }
+  .baglanti { min-height: 48px; padding: 0; background: none; border: 0; color: var(--vurgu); font-weight: 600; font-size: 17px; line-height: 24px; text-decoration: underline 2px; text-underline-offset: 6px; }
+  .baglanti:hover { text-decoration-thickness: 3px; }
+
+  /* ---------- sorular ---------- */
+  .sss { padding-block: 64px 72px; row-gap: 28px; }
+  details { border-top: 1.5px solid var(--baslik); interpolate-size: allow-keywords; }
+  details:last-child { border-bottom: 1.5px solid var(--baslik); }
+  summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px; padding-block: 16px; cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  .isaret { position: relative; flex: none; width: 26px; height: 26px; color: var(--vurgu); }
+  .isaret::before, .isaret::after { content: ''; position: absolute; left: 5px; right: 5px; top: 12px; height: 2px; background: currentColor; transition: rotate 0.35s var(--yumusak); }
+  .isaret::after { rotate: 90deg; }
+  details[open] .isaret::after { rotate: 0deg; }
+  details p { padding-bottom: 26px; max-width: 588px; }
+  details::details-content { height: 0; overflow: clip; transition: height 0.4s var(--yumusak), content-visibility 0.4s allow-discrete; }
+  details[open]::details-content { height: auto; }
+
+  @media (min-width: 768px) {
+    .sahne-kap { margin-inline: 0; height: 520px; border-radius: var(--kose-buyuk); }
+    .sahne-kap :global(.posterler img) { width: 556px; }
+  }
+
+  @media (min-width: 1100px) {
+    .karsilama { display: grid; grid-template-columns: 1fr 282px; column-gap: 24px; padding: 150px 0 50px; }
+    .karsilama h1 { grid-column: 1 / -1; font-size: var(--h2); line-height: var(--h2-satir); letter-spacing: -0.008em; margin-bottom: 14px; }
+    .alt { display: block; }
+    .kaldi { display: flex; align-items: center; gap: 8px; }
+    .kaldi :global(svg) { color: var(--vurgu); }
+
+    .plan { grid-template-columns: 276px minmax(0, 588px) minmax(0, 276px); justify-content: space-between; align-items: start; column-gap: 24px; }
+    .sol { grid-area: 1 / 1; }
+    .sahne-kap { grid-area: 1 / 2; height: 700px; margin: 0; }
+    .sag { grid-area: 1 / 3; display: block; }
+    .sahne-kap :global(.sahne) { border-radius: var(--kose-buyuk); }
+    .sahne-kap :global(.posterler) { padding: 130px 0 0; place-items: start center; }
+    .sahne-kap :global(.posterler img) { width: 556px; }
+    .sahne-kap :global(.ipucu) { left: 28px; top: 30px; min-height: 0; }
+    .ayir { position: static; width: auto; }
+    .ayir span { position: static; width: auto; height: auto; clip-path: none; }
+    .sahne-kap :global(.araclar) { right: 28px; top: 18px; bottom: auto; }
+    .surgu-kap { display: block; position: absolute; inset: auto 36px 45px; z-index: 3; }
+    .adimlar { display: grid; gap: 12px; margin: 0; }
+    .adimlar button { min-height: 112px; padding: 18px 20px 20px; display: grid; gap: 10px; align-content: start; text-align: left; background: var(--yuzey); border: 0; }
+    .adimlar button:hover { background: color-mix(in srgb, var(--yuzey) 60%, var(--cizgi)); }
+    .adimlar [aria-current], .adimlar [aria-current]:hover { background: var(--birincil); }
+    .adimlar .h4 { font: 400 24px/30px var(--serif); color: var(--baslik); }
+    .adimlar [aria-current] .h4 { color: #f7f3ec; }
+    .adimlar .tarih { display: flex; align-items: center; gap: 6px; }
+    .adimlar [aria-current] .tarih { color: #c9d3cc; }
+    .not { display: block; margin-top: 28px; padding-right: 14px; }
+    .sag > div { margin: 0; min-height: 212px; }
+    .uzun { margin-top: 12px; }
+    .gun, .sor-ac { display: none; }
+    #soru-formu, #soru-formu:not(.acik) { display: grid; gap: 16px; margin-top: 24px; padding-top: 25px; border-top: 1px solid var(--cizgi); }
+
+    .takvim { margin-top: 110px; padding-block: 80px 60px; min-height: 500px; }
+    .takvim ol { margin-top: 55px; }
+    .takvim li { grid-column: span 3; padding: 55px 20px 0 0; }
+    .takvim li::before { top: 0; }
+    .takvim li::after { display: block; left: 0; right: -24px; bottom: auto; top: 13px; width: auto; height: 2px; }
+    .takvim li:last-child::after { display: block; right: 0; }
+    .takvim .gecti::after { left: 0; width: auto; top: 11px; height: 6px; }
+
+    .sss { padding-block: 110px; }
+    .sss h2 { grid-column: 1 / span 4; }
+    .liste { grid-column: 6 / span 7; }
+    summary { min-height: 86px; }
+    details p { margin-top: -12px; padding-bottom: 54px; }
+  }
+</style>
