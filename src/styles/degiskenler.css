@@ -65,6 +65,7 @@
   /* hareket */
   --yumusak: cubic-bezier(0.22, 1, 0.36, 1);
   --sure: 0.45s;
+  --zaman: view();            /* kaydirmaya bagli hareketler; degisken olmazsa derleyici tarayicinin bilmedigi kisaltmaya cevirir */
 }
 
 @media (min-width: 768px) {

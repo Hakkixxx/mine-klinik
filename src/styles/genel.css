@@ -153,10 +153,19 @@ h4, .h4 { font: 400 var(--h4) / var(--h4-satir) var(--serif); }
 /* kaydirinca beliren bolumler: yalnizca hareket isteyen kullanicilarda */
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
-    .belir { animation: belir linear both; animation-timeline: view(); animation-range: entry 5% entry 55%; }
+    .belir { animation: belir linear both; animation-timeline: var(--zaman); animation-range: entry 5% entry 55%; }
   }
 }
 @keyframes belir { from { opacity: 0; translate: 0 42px; } }
+
+/* secili adimin zemini: hareket.js konumu verir, zemin eski secimden yenisine kayar */
+.kayar { position: relative; }
+.kayar::before { content: ''; position: absolute; left: 0; top: 0; width: var(--kw); height: var(--kh); translate: var(--kx) var(--ky); background: var(--birincil); border-radius: var(--kose); }
+.kaydi::before { transition: translate 0.55s var(--yumusak), width 0.55s var(--yumusak), height 0.55s var(--yumusak); }
+.kayar button { position: relative; }
+
+.secenek input:checked + span { animation: sec 0.35s var(--yumusak); }
+@keyframes sec { 35% { scale: 1.05; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

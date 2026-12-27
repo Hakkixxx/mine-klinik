@@ -16,9 +16,12 @@ const digerAdres = varlik(dil === 'tr' ? '/en/404/' : '/404.html');
         <p class="kod">{y.kod}</p>
         <h1 id="yok-baslik">{y.baslik}</h1>
         <p class="buyuk">{y.metin}</p>
-        <div class="dugmeler"><Dugme href={adres('ana', dil)}>{y.don}</Dugme><Dugme tip="ters" data-ara-ac>{m.ara.etiket}</Dugme></div>
+        <div class="dugmeler"><Dugme class="don" href={adres('ana', dil)}>{y.don}</Dugme><Dugme tip="ters" data-ara-ac>{m.ara.etiket}</Dugme></div>
       </div>
-      <Resim class="gorsel" ad="cene-1" boylar={[320, 700, 1244]} en={1244} boy={896} sizes="(min-width: 1100px) 588px, 90vw" alt={y.gorsel} oncelikli />
+      <div class="gorsel">
+        <Resim ad="cene-1" boylar={[320, 700, 1244]} en={1244} boy={896} sizes="(min-width: 1100px) 588px, 90vw" alt={y.gorsel} oncelikli />
+        <Resim class="dolu" ad="cene-4" boylar={[320, 700, 1244]} en={1244} boy={896} sizes="(min-width: 1100px) 588px, 90vw" alt="" />
+      </div>
     </div>
     <DisEti />
   </section>
@@ -37,7 +40,10 @@ const digerAdres = varlik(dil === 'tr' ? '/en/404/' : '/404.html');
   .kod { font: 400 24px/30px var(--serif); color: var(--bronz); margin-bottom: 12px; }
   .yazi .buyuk { margin-top: 24px; max-width: 486px; color: var(--koyuda-soluk); }
   .dugmeler { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
-  .gorsel { animation: gel 1s var(--yumusak) backwards; }
+  .gorsel { position: relative; animation: gel 1s var(--yumusak) backwards; }
+  /* "Ana sayfaya don" dugmesinin ustune gelince bosluk dolar */
+  .gorsel :global(.dolu) { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s; }
+  .ic:has(.don:is(:hover, :focus-visible)) .gorsel :global(.dolu) { opacity: 1; }
   @keyframes gel { from { translate: 0 30px; } }
   @media (min-width: 1100px) {
     .yok { min-height: 860px; padding-top: 190px; }

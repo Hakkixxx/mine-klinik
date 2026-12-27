@@ -5,7 +5,7 @@ import RandevuKarti from '../bilesenler/RandevuKarti.astro';
 import Resim from '../bilesenler/Resim.astro';
 import Sahne from '../bilesenler/Sahne.astro';
 import Sayfa from '../duzen/Sayfa.astro';
-import { adres, metin } from '../veri/metin.js';
+import { adres, metin, varlik } from '../veri/metin.js';
 const { dil } = Astro.props;
 const m = metin[dil], a = m.ana;
 const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil), Astro.site).href, inLanguage: dil }];
@@ -16,7 +16,7 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
       <div class="kap izgara giris-ic">
         <h1 id="giris-baslik">{a.baslik.map((s, i) => <Fragment><span style={`--i:${i}`}>{s}</span>{' '}</Fragment>)}</h1>
         <p class="giris-metin buyuk"><span class="genis">{a.metin}</span><span class="dar">{a.metinMobil}</span></p>
-        <Resim class="implant" ad="implant" boylar={[260, 480, 661]} en={661} boy={1368} sizes="(min-width: 1100px) 372px, (min-width: 768px) 280px, 184px" alt={a.gorsel} oncelikli />
+        <div class="implant" data-implant data-model={varlik('/model/kron.glb')}><Resim ad="implant" boylar={[260, 480, 661]} en={661} boy={1368} sizes="(min-width: 1100px) 372px, (min-width: 768px) 280px, 184px" alt={a.gorsel} oncelikli /></div>
         <ul class="parcalar">
           {a.parcalar.map(([ad, not], i) => <li class={`p${i + 1}`}><span class="h3">{ad}</span><span class="not kucuk">{not}</span></li>)}
         </ul>
@@ -31,7 +31,7 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   </section>
 
   <section class="kap izgara soz" aria-label={a.soz}>
-    <h2 class="belir">{a.soz}</h2>
+    <h2>{a.soz.split(' ').map((s, i) => <Fragment><span style={`--i:${i}`}>{s}</span>{' '}</Fragment>)}</h2>
     <p class="soluk belir">{a.sozNot}</p>
   </section>
 
@@ -61,28 +61,28 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   <section class="nasil" id="nasil" aria-labelledby="nasil-baslik">
     <div class="nasil-foto"><Resim ad="gorusme" boylar={[480, 800, 1280]} en={1280} boy={720} sizes="(min-width: 1100px) 1102px, 100vw" alt={a.nasilGorsel} /></div>
     <div class="nasil-yazi">
-      <h2 id="nasil-baslik">{a.nasil}</h2>
+      <h2 id="nasil-baslik" class="belir">{a.nasil}</h2>
       <ol>{a.nasilAdim.map(([b, t]) => <li class="belir"><h3 class="h4">{b}</h3><p>{t}</p></li>)}</ol>
     </div>
   </section>
 
   <section class="kap izgara hekimler" id="hekimler" aria-labelledby="hekim-baslik">
-    <div class="hekim-yazi">
+    <div class="hekim-yazi belir">
       <h2 id="hekim-baslik">{a.hekimler}</h2>
       <p>{a.hekimMetin}</p>
     </div>
     {a.hekim.map(([ad, gorev, alt], i) => (
-      <article class={`hekim h${i + 1} belir`}>
+      <article class={`hekim h${i + 1}`} style={`--i:${i}`}>
         <Resim ad={['selin-aras', 'murat-ilgaz'][i]} boylar={[400, [553, 552][i]]} en={384} boy={500} sizes="(min-width: 1100px) 384px, (min-width: 768px) 45vw, 90vw" alt={alt} />
-        <h3 class="h4">{ad}</h3>
-        <p class="soluk">{gorev}</p>
+        <h3 class="h4 belir">{ad}</h3>
+        <p class="soluk belir">{gorev}</p>
       </article>
     ))}
   </section>
 
   <section class="gel kil-yuzey" id="gelemiyorum" aria-labelledby="gel-baslik">
     <div class="kap izgara">
-      <div class="gel-yazi">
+      <div class="gel-yazi belir">
         <h2 id="gel-baslik">{a.gelBaslik}</h2>
         <p class="buyuk">{a.gelMetin}</p>
       </div>
@@ -102,12 +102,19 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   .giris h1 span { display: block; animation: yazi-gel 0.8s var(--yumusak) backwards; animation-delay: calc(var(--i) * 90ms); }
   @keyframes yazi-gel { from { translate: 0 0.35em; } }
   .giris-metin { width: min(166px, calc(100% - 178px)); margin-top: 28px; font-size: var(--govde); line-height: var(--govde-satir); color: var(--koyuda-soluk); }
-  .implant { position: absolute; right: -10px; top: 252px; width: 184px; animation: salin 7s ease-in-out infinite alternate; }
+  .implant { position: absolute; right: -10px; top: 252px; width: 184px; touch-action: pan-y; user-select: none; -webkit-user-select: none; animation: salin 7s ease-in-out infinite alternate; }
+  .implant :global(picture) { display: block; }
+  .implant :global(img) { width: 100%; transition: opacity 0.2s 0.35s; -webkit-user-drag: none; }
+  .implant :global(canvas) { position: absolute; inset: -14% -48%; width: 196%; height: 128%; max-width: none; pointer-events: none; opacity: 0; transition: opacity 0.35s; }
+  .implant:global(.canli) { cursor: grab; }
+  .implant:global(.canli) :global(canvas) { opacity: 1; }
+  .implant:global(.canli) :global(img) { opacity: 0; }
+  .implant:global(.tutuldu) { cursor: grabbing; }
   @keyframes salin { from { translate: 0 5px; } to { translate: 0 -7px; } }
   .parcalar li { position: absolute; left: 0; top: var(--y); display: flex; align-items: center; gap: 8px; }
   .parcalar .h3 { font-size: 24px; line-height: 30px; }
   .parcalar .not, .parcalar .p1 { display: none; }
-  .parcalar li::after { content: ''; width: var(--w); height: 1.5px; background: var(--bronz); transform-origin: left; animation: cizgi 0.9s 0.5s var(--yumusak) backwards; }
+  .parcalar li::after { content: ''; width: var(--w); height: 1.5px; background: var(--bronz); transform-origin: left; scale: calc(1 - var(--birles, 0)) 1; animation: cizgi 0.9s 0.5s var(--yumusak) backwards; }
   @keyframes cizgi { from { scale: 0 1; } }
   .p2 { --y: 437px; --w: 118px; }
   .p3 { --y: 518px; --w: 152px; }
@@ -141,7 +148,8 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   .nasil { padding-top: 72px; }
   .nasil-foto :global(img) { width: 100%; height: clamp(260px, 56vw, 460px); object-fit: cover; object-position: 52% 50%; }
   .nasil-yazi { width: calc(100% - 2 * var(--kenar-payi)); margin: 36px auto 0; }
-  .nasil li { padding-block: 22px 26px; border-top: 1px solid var(--cizgi); }
+  .nasil li { position: relative; padding-block: 22px 26px; border-top: 1px solid transparent; }
+  .nasil li::before { content: ''; position: absolute; inset: -1px 0 auto; height: 1px; background: var(--cizgi); transform-origin: left; }
   .nasil ol { margin-top: 28px; }
   .nasil li h3 { margin-bottom: 8px; }
 
@@ -239,4 +247,34 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
     .gel-kart { grid-column: 8 / span 5; }
   }
   @media (min-width: 1280px) { .nasil-yazi { margin-right: 0; } }
+
+  /* ---------- secili adimin kayan zemini ---------- */
+  .adimlar:global(.kayar) li { border-radius: var(--kose); background: var(--alan); transition: background-color 0.25s; }
+  .adimlar:global(.kayar) button, .adimlar:global(.kayar) button:hover { background: none; }
+  @media (min-width: 1100px) {
+    .adimlar:global(.kayar) li { background: var(--zemin); }
+    .adimlar:global(.kayar) li:hover { background: color-mix(in srgb, var(--zemin) 55%, var(--yuzey)); }
+  }
+
+  /* ---------- kaydirmaya bagli hareketler ---------- */
+  .hekim :global(picture), .nasil-foto { display: block; overflow: clip; }
+  .hekim :global(img) { transition: scale 0.8s var(--yumusak); }
+  @media (hover: hover) { .hekim:hover :global(img) { scale: 1.045; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .soz h2 { view-timeline: --soz; --sonuk: #8a867a; }
+      :global([data-tema='koyu']) .soz h2 { --sonuk: #74837c; }
+      .soz h2 span { animation: aydinlan linear both; --zaman: --soz; animation-timeline: var(--zaman); animation-range: cover calc(17% + var(--i) * 2.3%) cover calc(24% + var(--i) * 2.3%); }
+      .nasil li::before { animation: uza linear both; animation-timeline: var(--zaman); animation-range: entry 0% cover 34%; }
+      .nasil-foto { animation: perde linear both; animation-timeline: var(--zaman); animation-range: entry 4% entry 72%; }
+      .nasil-foto :global(img) { animation: yaklas linear both; animation-timeline: var(--zaman); animation-range: entry 0% cover 48%; }
+      .hekim :global(picture) { animation: perde-alt linear both; animation-timeline: var(--zaman); animation-range: entry calc(4% + var(--i) * 14%) entry calc(62% + var(--i) * 14%); }
+      .hekim :global(img) { animation: yaklas linear both; animation-timeline: var(--zaman); animation-range: entry 0% cover 46%; }
+    }
+  }
+  @keyframes aydinlan { from { color: var(--sonuk); } }
+  @keyframes uza { from { scale: 0 1; } }
+  @keyframes perde { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+  @keyframes perde-alt { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+  @keyframes yaklas { from { transform: scale(1.2); } to { transform: scale(1); } }
 </style>

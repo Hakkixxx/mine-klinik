@@ -84,7 +84,8 @@ function randevuGoster(hareketli) {
   const s = oku('mine-saat');
   kartlar.forEach((k) => {
     const saatler = JSON.parse(k.dataset.saatler), tarih = s === null ? k.dataset.ilk : saatler[s]?.[1] ?? k.dataset.ilk;
-    $('[data-tarih]', k).textContent = tarih;
+    const t = $('[data-tarih]', k); t.textContent = '';
+    t.append(...tarih.split(' ').flatMap((s, i) => { const e = document.createElement('span'); e.textContent = s; e.style.setProperty('--i', i); return i ? [' ', e] : [e]; }));
     $('.durum', k).textContent = s === null ? '' : $('.durum', k).dataset.tamam; $('.geri', k).hidden = s === null;
     if (hareketli) { k.classList.remove('degisti'); void k.offsetWidth; k.classList.add('degisti'); }
     $$('[data-randevu-tarihi]').forEach((e) => (e.textContent = e.hasAttribute('data-kisa') ? tarih.split(',')[0] : tarih));
