@@ -82,7 +82,7 @@ function kur(kok) {
     const ciz = (simdi) => {
       kare = 0; if (!kuran) return;
       const fark = hedef - kuran.t; if (Math.abs(fark) < 0.004) return isle(hedef);
-      isle(kuran.t + fark * (1 - Math.exp(-6 * Math.min(0.05, (simdi - son) / 1000 || 0.016)))); son = simdi; kare = requestAnimationFrame(ciz);
+      isle(kuran.t + fark * (1 - Math.exp(-6 * Math.min(0.05, Math.max(0, simdi - son) / 1000)))); son = simdi; kare = requestAnimationFrame(ciz);
     };
     const git = (t) => { hedef = t; if (!kare) { son = performance.now(); kare = requestAnimationFrame(ciz); } };
     const kaydi = () => {

@@ -116,7 +116,7 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
 
   function ciz(simdi) {
     kare = 0;
-    const dt = Math.min(0.05, (simdi - son) / 1000 || 0.016); son = simdi;
+    const dt = Math.min(0.05, Math.max(0, simdi - son) / 1000); son = simdi;
     let suruyor = false;
     for (const a of Object.keys(h)) {
       const hiz = a === 't' || a === 'ayrik' ? 4.2 : 11, fark = h[a] - d[a];

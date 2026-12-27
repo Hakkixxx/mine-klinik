@@ -20,7 +20,7 @@ if (!az()) {
   const kenarlar = [...document.querySelectorAll('[data-dalga]')].map((p) => ({ p, n: +p.dataset.dalga, ilk: p.getAttribute('d') }));
   let esneme = 0, hiz = 0, y = scrollY, son = 0, kare = 0; const iz = []; // iz: son karelerin esnemesi, dalga ortadan kenara yayilir
   const ciz = (simdi) => {
-    const dt = Math.min(0.032, (simdi - son) / 1000 || 0.016); son = simdi;
+    const dt = Math.min(0.032, Math.max(0, simdi - son) / 1000); son = simdi;
     hiz += (-210 * esneme - 11 * hiz) * dt; esneme = Math.max(-1.6, Math.min(1.2, esneme + hiz * dt)); iz.unshift(esneme); iz.length = Math.min(iz.length, 24);
     const bitti = Math.abs(esneme) < 0.004 && Math.abs(hiz) < 0.03 && iz.every((v) => Math.abs(v) < 0.01);
     for (const { p, n, ilk } of kenarlar) {
