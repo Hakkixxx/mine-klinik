@@ -1,0 +1,43 @@
+---
+// "Gelemiyorum" karti: ana sayfada bolum icinde, diger sayfalarda pencerede acilir
+import { metin } from '../veri/metin.js';
+import Dugme from './Dugme.astro';
+const { dil, ek = 'a', baslikEtiketi: Baslik = 'h3' } = Astro.props;
+const g = metin[dil].gel;
+---
+<div class="kart" data-randevu-karti data-ilk={g.tarih} data-saatler={JSON.stringify(g.saatler)}>
+  <p class="kucuk soluk">{g.etiket}</p>
+  <Baslik class="h3" data-tarih>{g.tarih}</Baslik>
+  <p>{g.konu}</p>
+  <Dugme tip="ikincil" class="tam gelemiyorum">{g.dugme}</Dugme>
+  <fieldset>
+    <legend class="etiket">{g.oneri}</legend>
+    <div class="saatler">
+      {g.saatler.map(([ad], i) => <label class="secenek"><input type="radio" name={`yeni-saat-${ek}`} value={i} checked={i === 1} /><span>{ad}</span></label>)}
+    </div>
+  </fieldset>
+  <Dugme class="tam onayla">{g.onayla}</Dugme>
+  <div class="sonuc">
+    <p class="durum" role="status" data-secin={g.secin} data-tamam={g.tamam}></p>
+    <button type="button" class="geri" hidden>{g.geriAl}</button>
+  </div>
+</div>
+
+<style>
+  .kart { padding: 24px 20px 6px; background: var(--zemin); color: var(--metin); border-radius: var(--kose-buyuk); }
+  .kart .h3 { color: var(--baslik); margin: 4px 0; }
+  .tam { width: 100%; }
+  .gelemiyorum { margin-top: 24px; }
+  fieldset { margin-top: 31px; padding-top: 22px; border-top: 1px solid var(--cizgi); }
+  legend { float: left; width: 100%; margin-bottom: 12px; }
+  .saatler { clear: both; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 26px; }
+  .saatler .secenek span { min-height: 52px; padding: 0 4px; }
+  .sonuc { display: flex; align-items: center; min-height: 48px; }
+  .durum { font-size: var(--kucuk); line-height: var(--kucuk-satir); }
+  .geri { min-height: 44px; margin-left: 10px; padding: 0 6px; background: none; border: 0; font-weight: 600; font-size: var(--kucuk); text-decoration: underline; text-underline-offset: 4px; color: var(--vurgu); }
+  .kart.degisti [data-tarih] { animation: tarih 0.6s var(--yumusak); }
+  .kart.bak .saatler { animation: bak 0.5s ease; }
+  @keyframes tarih { from { opacity: 0; translate: 0 14px; } }
+  @keyframes bak { 30% { translate: -6px 0; } 60% { translate: 5px 0; } }
+  @media (min-width: 768px) { .kart { padding: 24px 36px 12px; } .saatler { gap: 14px; } }
+</style>
