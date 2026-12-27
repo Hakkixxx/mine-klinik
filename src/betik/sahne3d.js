@@ -1,0 +1,148 @@
+// 3D sahnenin motoru: cizim, cevirme, tasima, yakinlastirma, adimlar ve parcalara ayirma.
+import * as THREE from 'three';
+import { malzemeler, vidaYap, araParcaYap, kronYukle, ceneYap, studyo, yumusat } from './parcalar.js';
+
+const sinir = (x, a, b) => Math.min(b, Math.max(a, x));
+const UZAKLIK = 112.7;      // kamera uzakligi (mm); posterlerle ayni bakis
+const POSTER_EN = 36.33;    // posterin genisligi kac milimetreye denk
+const KAY_X = -0.0305, KAY_Y = 0.24; // posterin kirpilmis kenari icin kaydirma
+const ORTA = new THREE.Vector3(0, 1.5, -2);
+const ILK = { yaw: 0.32, egim: 0.2, zum: 1, x: 0, y: 0 };
+const PARCA = ['cene', 'vida', 'ara', 'kron'];
+
+export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
+  const cizici = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  cizici.setPixelRatio(Math.min(devicePixelRatio, 2));
+  cizici.setClearColor(0, 0);
+  cizici.toneMapping = THREE.ACESFilmicToneMapping;
+  const sahne = new THREE.Scene(); sahne.environment = studyo(cizici);
+  const isik = new THREE.DirectionalLight('#fff1de', 1.5); isik.position.set(-8, 12, 9); sahne.add(isik);
+  const kamera = new THREE.PerspectiveCamera(22, 1, 10, 400);
+
+  const mat = malzemeler(), mil = new THREE.Group(), icerik = new THREE.Group();
+  icerik.position.copy(ORTA).negate(); mil.add(icerik); mil.position.copy(ORTA); sahne.add(mil);
+  const kronAl = await kronYukle(kap.dataset.model);
+  const komsu = mat.porselen.clone();
+  const cene = ceneYap();
+  for (const yon of [-1, 1]) { const k = kronAl(komsu); k.position.set(yon * 11.6, 1.2, 0); k.rotation.y = yon < 0 ? 2.6 : 0.4; k.scale.setScalar(0.98); cene.add(k); }
+  const vida = vidaYap(mat), ara = araParcaYap(mat), kron = kronAl(mat.porselen);
+  icerik.add(cene, vida, ara, kron);
+  const malzeme = { vida: mat.titanyum, ara: mat.altin, kron: mat.porselen };
+  for (const m of Object.values(malzeme)) m.emissive = new THREE.Color('#c08a4a'), (m.emissiveIntensity = 0);
+
+  // simdiki durum ve hedef; her karede hedefe yumusakca yaklasir
+  const d = { t: adim, ayrik: 0, ...ILK }, h = { ...d };
+  let parla = null, parlaGuc = 0, igneli = null, gorunur = true, kare = 0, son = 0;
+
+  function yerlestir() {
+    const p = [0, 1, 2].map((i) => yumusat(0, 1, Math.max(sinir(d.t - i, 0, 1), d.ayrik)));
+    vida.position.y = (1 - p[0]) * 13 + d.ayrik * 2.4; vida.rotation.y = -(1 - p[0]) * Math.PI * 6;
+    ara.position.y = (1 - p[1]) * 8 + d.ayrik * 4.6; ara.rotation.y = (1 - p[1]) * -1.6;
+    kron.position.y = 1.35 + (1 - p[2]) * 8 + d.ayrik * 9.6;
+    [vida, ara, kron].forEach((o, i) => { o.visible = p[i] > 0.015; o.scale.setScalar(0.7 + 0.3 * yumusat(0, 0.25, p[i])); });
+    mil.rotation.y = d.yaw;
+    kamera.position.set(ORTA.x, ORTA.y + Math.sin(d.egim) * UZAKLIK, ORTA.z + Math.cos(d.egim) * UZAKLIK);
+    kamera.up.set(0, 1, 0); kamera.lookAt(ORTA); kamera.zoom = d.zum;
+    kamera.setViewOffset(en, boy, kayX - d.x, kayY - d.y, en, boy);
+  }
+
+  let en = 1, boy = 1, kayX = 0, kayY = 0;
+  function olcule() {
+    const k = kap.getBoundingClientRect(), r = poster.querySelector('img').getBoundingClientRect();
+    if (!k.width || !r.width) return;
+    en = k.width; boy = k.height; cizici.setSize(en, boy, false);
+    const mmPiksel = POSTER_EN / r.width;
+    kamera.aspect = en / boy; kamera.fov = THREE.MathUtils.radToDeg(2 * Math.atan((boy * mmPiksel) / 2 / UZAKLIK));
+    // posterin ortasi ile sahnenin ortasi cakissin
+    kayX = k.left + en / 2 - (r.left + r.width / 2); kayY = k.top + boy / 2 - (r.top + r.height / 2) + r.height * KAY_Y; kayX += r.width * KAY_X;
+    iste();
+  }
+
+  const igne = kap.querySelector('[data-igne]'), nokta = new THREE.Vector3();
+  function igneYerlestir() {
+    const o = { vida, ara, kron, cene }[igneli];
+    igne.hidden = !o || !o.visible || !kap.classList.contains('hazir'); if (igne.hidden) return;
+    nokta.set(igneli === 'cene' ? 0 : 1.9, { vida: -3, ara: 2.6, kron: 4.5, cene: 1.6 }[igneli], igneli === 'cene' ? 0 : 1);
+    nokta.applyMatrix4(igneli === 'cene' ? cene.matrixWorld : new THREE.Matrix4().makeTranslation(0, o.position.y, 0).premultiply(icerik.matrixWorld)).project(kamera);
+    igne.style.translate = `${sinir((nokta.x + 1) / 2 * en + 26, 34, en - igne.offsetWidth - 8)}px ${sinir((1 - nokta.y) / 2 * boy - 16, 8, boy - 40)}px`;
+  }
+
+  function ciz(simdi) {
+    kare = 0;
+    const dt = Math.min(0.05, (simdi - son) / 1000 || 0.016); son = simdi;
+    let suruyor = false;
+    for (const a of Object.keys(h)) {
+      const hiz = a === 't' || a === 'ayrik' ? 4.2 : 11, fark = h[a] - d[a];
+      if (sade || Math.abs(fark) < 0.0008) d[a] = h[a];
+      else { d[a] += fark * (1 - Math.exp(-hiz * dt)); suruyor = true; }
+    }
+    if (parlaGuc > 0) { parlaGuc = Math.max(0, parlaGuc - dt * 1.3); malzeme[parla].emissiveIntensity = Math.sin(parlaGuc * Math.PI) * 0.55; suruyor = true; }
+    yerlestir(); cizici.render(sahne, kamera); igneYerlestir();
+    if (suruyor) iste();
+  }
+  const iste = () => { if (!kare && gorunur) { if (performance.now() - son > 100) son = performance.now(); kare = requestAnimationFrame(ciz); } };
+
+  // ---------- el ve fare ----------
+  const parmak = new Map(); let bas = null, yol = 0, aralik = 0;
+  const sinirla = () => { h.egim = sinir(h.egim, -0.25, 1.25); h.zum = sinir(h.zum, 0.8, 4.5); const s = Math.max(0, h.zum - 0.75) * 0.42; h.x = sinir(h.x, -en * s, en * s); h.y = sinir(h.y, -boy * s, boy * s); };
+  const uygula = () => { sinirla(); iste(); };
+  kap.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('button')) return;
+    parmak.set(e.pointerId, [e.clientX, e.clientY]);
+    if (parmak.size === 1) { bas = [e.clientX, e.clientY]; yol = 0; } else yol = 99;
+    kap.setPointerCapture(e.pointerId); aralik = 0;
+  });
+  kap.addEventListener('pointermove', (e) => {
+    const once = parmak.get(e.pointerId); if (!once) return;
+    const dx = e.clientX - once[0], dy = e.clientY - once[1]; parmak.set(e.pointerId, [e.clientX, e.clientY]); yol += Math.hypot(dx, dy);
+    if (parmak.size === 2) { // iki parmak: yakinlastir ve tasi
+      const [a, b] = [...parmak.values()], u = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (aralik) h.zum *= u / aralik; aralik = u; h.x += dx / 2; h.y += dy / 2; d.x = h.x; d.y = h.y;
+    } else if (e.buttons === 2 || e.shiftKey) { h.x += dx; h.y += dy; } // sag tus: tasi
+    else { h.yaw += dx * 0.0075; h.egim += dy * 0.006; }
+    uygula();
+  });
+  const birak = (e) => {
+    if (!parmak.delete(e.pointerId)) return; aralik = 0;
+    if (e.type === 'pointerup' && yol < 7 && bas) { const p = parcaBul(e.clientX, e.clientY); if (p) parcaSecildi(PARCA.indexOf(p)); }
+  };
+  kap.addEventListener('pointerup', birak); kap.addEventListener('pointercancel', birak);
+  kap.addEventListener('contextmenu', (e) => e.preventDefault());
+  kap.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+  // teker yalnizca sahneye tiklandiktan sonra (veya Ctrl ile) yakinlastirir; sayfa kaydirma bozulmaz
+  kap.addEventListener('wheel', (e) => {
+    if (!e.ctrlKey && document.activeElement !== kap) return;
+    const yeni = sinir(h.zum * Math.exp(-e.deltaY * 0.0014), 0.8, 4.5);
+    if (!e.ctrlKey && yeni === h.zum) return;
+    e.preventDefault(); h.zum = yeni; uygula();
+  }, { passive: false });
+  kap.addEventListener('dblclick', () => { Object.assign(h, ILK); iste(); });
+  kap.addEventListener('keydown', (e) => {
+    const is = { ArrowLeft: () => (h.yaw -= 0.22), ArrowRight: () => (h.yaw += 0.22), ArrowUp: () => (h.egim -= 0.14), ArrowDown: () => (h.egim += 0.14), '+': () => (h.zum *= 1.25), '=': () => (h.zum *= 1.25), '-': () => (h.zum /= 1.25), 0: () => Object.assign(h, ILK) }[e.key];
+    if (is && e.target === kap) { e.preventDefault(); is(); uygula(); }
+  });
+
+  const isin = new THREE.Raycaster(), f = new THREE.Vector2();
+  function parcaBul(x, y) {
+    const k = kap.getBoundingClientRect(); f.set(((x - k.left) / en) * 2 - 1, 1 - ((y - k.top) / boy) * 2);
+    isin.setFromCamera(f, kamera);
+    let o = isin.intersectObjects([cene, vida, ara, kron].filter((n) => n.visible), true)[0]?.object;
+    while (o && !PARCA.includes(o.name)) o = o.parent;
+    return o === kron ? 'kron' : o && (o.name === 'kron' ? 'cene' : o.name);
+  }
+
+  new IntersectionObserver(([e]) => { gorunur = e.isIntersecting; iste(); }).observe(kap);
+  kap.prepend(cizici.domElement); cizici.domElement.setAttribute('aria-hidden', 'true');
+  new ResizeObserver(olcule).observe(kap); olcule();
+  yerlestir(); await cizici.compileAsync(sahne, kamera);
+  cizici.render(sahne, kamera); kap.classList.add('hazir'); iste();
+
+  return {
+    ilerle(t, hemen) { h.t = t; if (hemen) d.t = t; iste(); },
+    ayir(v) { h.ayrik = v ? 1 : 0; Object.assign(h, v ? { zum: 0.8, x: 0, y: boy * 0.1 } : { zum: 1, x: 0, y: 0 }); iste(); }, // ayrilinca hepsi sigsin
+    yakinlas(k) { h.zum *= k; uygula(); },
+    parlat(i) { const ad = PARCA[i]; if (!malzeme[ad] || sade) return; for (const m of Object.values(malzeme)) m.emissiveIntensity = 0; parla = ad; parlaGuc = 1; iste(); },
+    igne(i) { igneli = i === null ? null : PARCA[i]; iste(); },
+    _ciz: () => { cizici.render(sahne, kamera); return cizici.domElement; }, durum: d,
+  };
+}

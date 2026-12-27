@@ -1,0 +1,43 @@
+---
+// 3D sahne: model yuklenene kadar (veya 3D desteklenmezse) ayni acidan cekilmis gorsel durur
+import { metin, varlik } from '../veri/metin.js';
+import Ikon from './Ikon.astro';
+import Resim from './Resim.astro';
+const { dil, oncelikli = false, baslangic = 1, sizes = '(min-width: 1100px) 690px, 100vw' } = Astro.props;
+const s = metin[dil].sahne;
+---
+<div class="sahne" data-kap data-model={varlik('/model/kron.glb')} data-baslangic={baslangic} tabindex="0" role="application" aria-label={s.etiket}>
+  <div class="golge" aria-hidden="true"></div>
+  <div class="posterler" data-poster>
+    {s.gorsel.map((alt, i) => (
+      <Resim ad={`cene-${i + 1}`} boylar={[320, 700, 1244]} en={1244} boy={896} sizes={sizes} alt={alt} oncelikli={oncelikli && i === baslangic} data-gorsel={i} data-acik={i === baslangic ? '' : undefined} />
+    ))}
+  </div>
+  <span class="igne" data-igne hidden>{metin[dil].tedavi.igne}</span>
+</div>
+<p class="ipucu kucuk"><Ikon ad="dondur" boy={22} /><span class="fare">{s.ipucu}</span><span class="parmak">{s.ipucuMobil}</span></p>
+<div class="araclar">
+  <button type="button" class="kare-dugme" data-uzak aria-label={s.uzak}><Ikon ad="eksi" boy={22} /></button>
+  <button type="button" class="kare-dugme" data-yakin aria-label={s.yakin}><Ikon ad="arti" boy={22} /></button>
+  <slot name="arac" />
+</div>
+<script type="application/json" data-metin set:html={JSON.stringify({ adimlar: metin[dil].adimlar.map(({ ad, bilgi, uzun, not, soru }) => ({ ad, bilgi, uzun, not, soru })), ayrikAd: s.ayrikAd, ayrikBilgi: s.ayrikBilgi })}></script>
+
+<style>
+  .sahne { position: relative; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; border-radius: var(--kose-buyuk); }
+  .sahne:active { cursor: grabbing; }
+  .sahne :global(canvas) { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.5s; }
+  .sahne:global(.hazir) :global(canvas) { opacity: 1; }
+  .sahne:global(.hazir) .posterler { opacity: 0; }
+  .posterler { position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 0.4s 0.15s; pointer-events: none; }
+  .posterler :global(picture) { grid-area: 1 / 1; opacity: 0; transition: opacity 0.4s; }
+  .posterler :global(picture[data-acik]) { opacity: 1; }
+  .golge { position: absolute; left: 4%; right: 4%; bottom: 2%; height: 16%; background: radial-gradient(closest-side, rgb(34 38 31 / 0.3), transparent); opacity: var(--golge, 1); }
+  .ipucu { display: flex; align-items: center; gap: 8px; pointer-events: none; }
+  .fare { display: none; }
+  @media (hover: hover) and (pointer: fine) { .fare { display: inline; } .parmak { display: none; } }
+  .araclar { display: flex; gap: 8px; }
+  .igne { position: absolute; left: 0; top: 0; z-index: 2; padding: 4px 12px; background: var(--ikincil); color: #fff; border-radius: var(--kose); font-size: var(--kucuk); line-height: 24px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+  .igne::before { content: ''; position: absolute; left: -26px; top: 50%; width: 26px; height: 2px; background: var(--bronz); }
+  .igne::after { content: ''; position: absolute; left: -32px; top: calc(50% - 5px); width: 12px; height: 12px; border-radius: 50%; background: var(--bronz); }
+</style>
