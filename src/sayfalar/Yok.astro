@@ -1,0 +1,47 @@
+---
+import DisEti from '../bilesenler/DisEti.astro';
+import Dugme from '../bilesenler/Dugme.astro';
+import Resim from '../bilesenler/Resim.astro';
+import Sayfa from '../duzen/Sayfa.astro';
+import { adres, metin, varlik } from '../veri/metin.js';
+const { dil } = Astro.props;
+const m = metin[dil], y = m.yok;
+const digerAdres = varlik(dil === 'tr' ? '/en/404/' : '/404.html');
+---
+<Sayfa dil={dil} sayfa="yok" title={y.title} desc={y.desc} digerAdres={digerAdres} dizinDisi>
+  {dil === 'tr' && <script is:inline define:vars={{ en: varlik('/en/'), en404: varlik('/en/404/') }}>if (location.pathname.startsWith(en) && location.pathname !== en404) location.replace(en404);</script>}
+  <section class="yok koyu-yuzey" aria-labelledby="yok-baslik">
+    <div class="kap izgara ic">
+      <div class="yazi">
+        <p class="kod">{y.kod}</p>
+        <h1 id="yok-baslik">{y.baslik}</h1>
+        <p class="buyuk">{y.metin}</p>
+        <div class="dugmeler"><Dugme href={adres('ana', dil)}>{y.don}</Dugme><Dugme tip="ters" data-ara-ac>{m.ara.etiket}</Dugme></div>
+      </div>
+      <Resim class="gorsel" ad="cene-1" boylar={[320, 700, 1244]} en={1244} boy={896} sizes="(min-width: 1100px) 588px, 90vw" alt={y.gorsel} oncelikli />
+    </div>
+    <DisEti />
+  </section>
+</Sayfa>
+
+<style is:global>
+  /* 404 sayfasinda ust menu koyu zeminin ustunde durur */
+  body:has(.yok) .ust { color: #f7f3ec; }
+  body:has(.yok) .ust :is(.ara-kutu, .kare-dugme) { border-color: #8fa39b; color: #f7f3ec; }
+  body:has(.yok) .ust .ara-kutu span { color: #c9d3cc; }
+  body:has(.yok) .ust .panel { color: var(--metin); }
+</style>
+<style>
+  .yok { position: relative; padding: 120px 0 80px; }
+  .ic { row-gap: 40px; }
+  .kod { font: 400 24px/30px var(--serif); color: var(--bronz); margin-bottom: 12px; }
+  .yazi .buyuk { margin-top: 24px; max-width: 486px; color: var(--koyuda-soluk); }
+  .dugmeler { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
+  .gorsel { animation: gel 1s var(--yumusak) backwards; }
+  @keyframes gel { from { translate: 0 30px; } }
+  @media (min-width: 1100px) {
+    .yok { min-height: 860px; padding-top: 190px; }
+    .yazi { grid-column: 1 / span 6; }
+    .gorsel { grid-column: 7 / span 6; align-self: center; }
+  }
+</style>
