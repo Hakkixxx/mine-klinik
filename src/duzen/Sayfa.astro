@@ -1,0 +1,68 @@
+---
+// Ortak sayfa duzeni: baslik bilgileri, ust menu, icerik, alt bilgi
+import '../styles/genel.css';
+import AltBilgi from '../bilesenler/AltBilgi.astro';
+import AramaPaneli from '../bilesenler/AramaPaneli.astro';
+import MobilMenu from '../bilesenler/MobilMenu.astro';
+import RandevuPenceresi from '../bilesenler/RandevuPenceresi.astro';
+import UstMenu from '../bilesenler/UstMenu.astro';
+import { adres, adresler, metin, varlik } from '../veri/metin.js';
+
+const { dil, sayfa, title, desc, bolumler = [], sema = [], digerAdres: ozelAdres, dizinDisi = false } = Astro.props;
+const m = metin[dil], diger = dil === 'tr' ? 'en' : 'tr';
+const digerAdres = ozelAdres ?? adres(sayfa, diger);
+const tam = (yol) => new URL(yol, Astro.site).href;
+const buAdres = tam(Astro.url.pathname), og = tam(varlik(`/og-${dil}.jpg`));
+const klinik = {
+  '@type': 'Dentist', '@id': tam(varlik('/#klinik')), name: 'Mine', url: tam(adres('ana', dil)), image: og, telephone: '+90 242 000 00 00', email: 'merhaba@mine.example',
+  description: m.alt.not, address: { '@type': 'PostalAddress', streetAddress: 'Örnek Sokak 12, Kaleiçi', addressLocality: 'Antalya', addressCountry: 'TR' },
+  openingHours: 'Mo-Fr 09:00-18:00', medicalSpecialty: 'Dentistry',
+};
+const sayfaSemasi = { '@type': 'WebPage', '@id': buAdres, url: buAdres, name: title, description: desc, inLanguage: dil, about: { '@id': klinik['@id'] } };
+const jsonld = { '@context': 'https://schema.org', '@graph': [klinik, sayfaSemasi, ...sema] };
+---
+<!doctype html>
+<html lang={dil} data-tema="acik">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={desc} />
+    <meta name="theme-color" content="#1F3D36" />
+    {dizinDisi ? <meta name="robots" content="noindex" /> : <Fragment>
+      <link rel="canonical" href={buAdres} />
+      {sayfa in adresler && ['tr', 'en'].map((d) => <link rel="alternate" hreflang={d} href={tam(adres(sayfa, d))} />)}
+      <link rel="alternate" hreflang="x-default" href={tam(adres(sayfa, 'tr'))} />
+    </Fragment>}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mine" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={buAdres} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={m.ana.gorsel} />
+    <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={varlik('/favicon.svg')} type="image/svg+xml" />
+    <link rel="preload" href={varlik('/fonts/hedvig.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={varlik('/fonts/hanken.woff2')} as="font" type="font/woff2" crossorigin />
+    <script is:inline>try{if(localStorage.getItem('mine-tema')==='koyu')document.documentElement.dataset.tema='koyu'}catch(e){}</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonld)}></script>
+  </head>
+  <body>
+    <a class="atla" href="#icerik">{m.atla}</a>
+    <UstMenu dil={dil} sayfa={sayfa} digerAdres={digerAdres} bolumler={bolumler} />
+    <main id="icerik" tabindex="-1"><slot /></main>
+    <AltBilgi dil={dil} digerAdres={digerAdres} />
+    <MobilMenu dil={dil} sayfa={sayfa} digerAdres={digerAdres} />
+    <AramaPaneli dil={dil} />
+    {(sayfa === 'tedavi' || sayfa === 'randevu') && <RandevuPenceresi dil={dil} />}
+    <script>import '../betik/genel.js';</script>
+  </body>
+</html>
+
+<style>
+  main { outline: none; }
+</style>

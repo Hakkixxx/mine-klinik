@@ -1,0 +1,68 @@
+---
+import { adres, metin } from '../veri/metin.js';
+import Dugme from './Dugme.astro';
+import Ikon from './Ikon.astro';
+import Logo from './Logo.astro';
+const { dil, sayfa, digerAdres } = Astro.props;
+const m = metin[dil];
+const baglar = [['ana', m.menu.ana], ['tedavi', m.menu.tedavi], ['randevu', m.menu.randevuUzun]];
+---
+<dialog id="mobil-menu" class="koyu-yuzey" aria-label={m.menu.site}>
+  <div class="kap ic">
+    <div class="bas">
+      <Logo dil={dil} />
+      <div class="dugmeler">
+        <button type="button" class="kare-dugme" data-ara-ac aria-label={m.ara.etiket}><Ikon ad="ara" /></button>
+        <button type="button" class="kare-dugme" data-menu-kapat aria-label={m.menu.kapat}><Ikon ad="kapat" /></button>
+      </div>
+    </div>
+    <nav aria-label={m.menu.site}>
+      <ul>{baglar.map(([s, ad]) => <li><a href={adres(s, dil)} aria-current={s === sayfa ? 'page' : undefined}><span>{ad}</span><Ikon ad="ok" /></a></li>)}</ul>
+    </nav>
+    <div class="ikili" role="group" aria-label={m.menu.dil}>
+      <p class="etiket">{m.menu.dil}</p>
+      {['tr', 'en'].map((d) => d === dil
+        ? <span class="sec secili" aria-current="true">{metin[d].dilAdi}</span>
+        : <a class="sec" href={digerAdres} hreflang={d} lang={d} data-dil>{metin[d].dilAdi}</a>)}
+    </div>
+    <div class="ikili" role="group" aria-label={m.menu.gorunum}>
+      <p class="etiket">{m.menu.gorunum}</p>
+      <button type="button" class="sec" data-tema-sec="acik" aria-pressed="true"><Ikon ad="gunes" boy={22} />{m.menu.acik}</button>
+      <button type="button" class="sec" data-tema-sec="koyu" aria-pressed="false"><Ikon ad="ay" boy={22} />{m.menu.koyu}</button>
+    </div>
+    <div class="iletisim">
+      <a href="tel:+902420000000"><Ikon ad="telefon" />0242 000 00 00</a>
+      <p><Ikon ad="konum" />{m.randevu.adres}</p>
+    </div>
+    <Dugme href={adres('randevu', dil)} class="tam">{m.menu.al}</Dugme>
+  </div>
+</dialog>
+
+<style>
+  dialog { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #152b26; color: #f7f3ec; overflow-y: auto; overscroll-behavior: contain; }
+  dialog[open] { animation: menu-in 0.42s var(--yumusak); }
+  @keyframes menu-in { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  .ic { display: flex; flex-direction: column; min-height: 100%; max-width: 560px; padding-bottom: 32px; }
+  .bas { display: flex; align-items: center; justify-content: space-between; height: var(--ust-yukseklik); flex: none; }
+  .dugmeler { display: flex; gap: 10px; }
+  .kare-dugme { width: 48px; height: 48px; }
+  nav { margin-top: 22px; }
+  nav a { display: flex; align-items: center; justify-content: space-between; min-height: 86px; border-bottom: 1px solid #3b554e; font: 400 32px/38px var(--serif); text-decoration: none; }
+  nav a[aria-current] span { text-decoration: underline 2px var(--bronz); text-underline-offset: 8px; }
+  nav a :global(svg) { color: var(--bronz); transition: translate 0.3s var(--yumusak); }
+  nav a:hover :global(svg) { translate: 6px 0; }
+  dialog[open] nav li { animation: satir 0.5s var(--yumusak) backwards; }
+  dialog[open] nav li:nth-child(2) { animation-delay: 0.06s; }
+  dialog[open] nav li:nth-child(3) { animation-delay: 0.12s; }
+  @keyframes satir { from { opacity: 0; translate: 0 18px; } }
+  .ikili { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; margin-top: 22px; }
+  nav + .ikili { margin-top: 44px; }
+  .ikili .etiket { grid-column: 1 / -1; color: #c9d3cc; }
+  .sec { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 12px; background: none; color: inherit; border: 1.5px solid #f7f3ec; border-radius: var(--kose); font-size: 17px; font-weight: 500; text-decoration: none; transition: background-color 0.2s, color 0.2s; }
+  .sec:hover { background: rgb(247 243 236 / 0.12); }
+  .sec.secili, .sec[aria-pressed='true'] { background: #f7f3ec; color: #1f3d36; font-weight: 600; }
+  .iletisim { display: grid; margin: 16px 0 24px; }
+  .iletisim > * { display: flex; align-items: center; gap: 14px; min-height: 44px; text-decoration: none; }
+  .iletisim :global(svg) { color: var(--bronz); flex: none; }
+  .tam { width: 100%; margin-top: auto; }
+</style>

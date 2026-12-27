@@ -1,0 +1,158 @@
+---
+import { adres, adresler, metin } from '../veri/metin.js';
+import Dugme from './Dugme.astro';
+import Ikon from './Ikon.astro';
+import Logo from './Logo.astro';
+import Resim from './Resim.astro';
+const { dil, sayfa, digerAdres, bolumler = [] } = Astro.props;
+const m = metin[dil];
+const diller = ['tr', 'en'].map((d) => ({ d, href: d === dil ? undefined : digerAdres }));
+---
+<header class:list={['ust', sayfa === 'ana' && 'koyu-ustunde']}>
+  <div class="kap ust-ic">
+    <Logo dil={dil} />
+    <nav class="ust-nav" aria-label={m.menu.site}>
+      <ul>
+        {Object.keys(adresler).map((s) => (
+          <li class={s === 'tedavi' ? 'panelli' : undefined}>
+            <a href={adres(s, dil)} aria-current={s === sayfa ? 'page' : undefined}>{m.menu[s]}</a>
+            {s === 'tedavi' && <button type="button" class="panel-ac" aria-expanded="false" aria-controls="adim-paneli" aria-label={m.menu.adimlar}><Ikon ad="asagi" boy={18} /></button>}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <button type="button" class="ara-kutu genis" data-ara-ac><Ikon ad="ara" boy={22} /><span>{m.ara.kutu}</span></button>
+    <button type="button" class="kare-dugme genis tema" data-tema data-koyu={m.menu.temaKoyu} data-acik={m.menu.temaAcik} aria-label={m.menu.temaKoyu}><Ikon ad="ay" /><Ikon ad="gunes" /></button>
+    <div class="diller genis" role="group" aria-label={m.menu.dil}>
+      {diller.map(({ d, href }) => href
+        ? <a href={href} hreflang={d} lang={d} data-dil aria-label={metin[d].dilAdi}>{d.toUpperCase()}</a>
+        : <span aria-current="true">{d.toUpperCase()}</span>)}
+    </div>
+    <Dugme href={adres('randevu', dil)} class="genis ust-dugme">{m.menu.al}</Dugme>
+    <div class="dar mobil-dugmeler">
+      <button type="button" class="kare-dugme" data-ara-ac aria-label={m.ara.etiket}><Ikon ad="ara" /></button>
+      <button type="button" class="kare-dugme" data-menu-ac aria-haspopup="dialog" aria-label={m.menu.ac}><Ikon ad="menu" /></button>
+    </div>
+  </div>
+
+  <div class="panel" id="adim-paneli" hidden>
+    <div class="kap panel-ic">
+      <div class="panel-yazi">
+        <p class="panel-baslik">{m.panel.baslik}</p>
+        <p>{m.panel.metin}</p>
+        <Dugme tip="ikincil" href={adres('tedavi', dil)}>{m.panel.dugme}</Dugme>
+      </div>
+      <ol>
+        {m.adimlar.map((a, i) => (
+          <li><a href={`${adres('tedavi', dil)}?adim=${i + 1}#plan`}>
+            <span class="kutu"><Resim ad={`cene-${i + 1}`} boylar={[320, 700, 1244]} en={1244} boy={896} sizes="156px" alt="" /></span>
+            <span class="h4">{i + 1}. {a.ad}</span>
+          </a></li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</header>
+
+<!-- kaydirinca inen serit: okunan bolum isaretli kalir -->
+<div class="serit" data-serit inert>
+  <div class="kap serit-ic">
+    <Logo dil={dil} />
+    <nav class="serit-nav" aria-label={m.menu.bolumler}>
+      <ul>{bolumler.map(([id, ad]) => <li><a href={`#${id}`}>{ad}</a></li>)}</ul>
+    </nav>
+    <div class="serit-dugmeler">
+      <button type="button" class="yalin" data-ara-ac aria-label={m.ara.etiket}><Ikon ad="ara" /></button>
+      <button type="button" class="yalin genis tema" data-tema data-koyu={m.menu.temaKoyu} data-acik={m.menu.temaAcik} aria-label={m.menu.temaKoyu}><Ikon ad="ay" /><Ikon ad="gunes" /></button>
+      <button type="button" class="yalin dar" data-menu-ac aria-haspopup="dialog" aria-label={m.menu.ac}><Ikon ad="menu" /></button>
+      <Dugme href={adres('randevu', dil)} class="genis ust-dugme">{m.menu.al}</Dugme>
+    </div>
+  </div>
+</div>
+
+<style>
+  .ust { position: absolute; inset: 0 0 auto; z-index: 20; color: var(--baslik); }
+  .koyu-ustunde { color: #f7f3ec; }
+  .ust-ic { display: flex; align-items: center; justify-content: space-between; height: var(--ust-yukseklik); }
+  .genis { display: none; }
+  .ust-nav { display: none; }
+  .mobil-dugmeler { display: flex; gap: 10px; }
+  .mobil-dugmeler .kare-dugme { width: 48px; height: 48px; }
+  .koyu-ustunde .kare-dugme { color: inherit; }
+  .koyu-ustunde .kare-dugme:hover { background: #f7f3ec; color: #1f3d36; }
+
+  /* serit */
+  .serit {
+    position: fixed; inset: 0 0 auto; z-index: 30; height: 64px; background: var(--zemin); color: var(--baslik);
+    border-bottom: 1px solid var(--cizgi); translate: 0 -110%; visibility: hidden;
+    transition: translate 0.4s var(--yumusak), visibility 0.4s;
+  }
+  .serit.acik { translate: 0 0; visibility: visible; }
+  .serit-ic { display: flex; align-items: center; height: 100%; gap: 16px; }
+  .serit-nav { flex: 1; overflow: hidden; }
+  .serit-nav li { display: none; }
+  .serit-nav li:has([aria-current]) { display: block; }
+  .serit-nav a { display: inline-flex; align-items: center; height: 63px; font-weight: 500; font-size: 17px; line-height: 24px; text-decoration: none; border-bottom: 4px solid transparent; color: var(--metin-soluk); white-space: nowrap; transition: color 0.2s, border-color 0.3s; }
+  .serit-nav a:hover { color: var(--baslik); }
+  .serit-nav a[aria-current] { color: var(--baslik); border-color: var(--vurgu); }
+  .serit-dugmeler { display: flex; align-items: center; gap: 2px; }
+  .yalin { place-items: center; width: 48px; height: 48px; padding: 0; background: none; border: 0; color: inherit; border-radius: var(--kose); transition: background-color 0.2s; display: grid; }
+  .yalin:hover { background: var(--yuzey); }
+  .yalin.genis { display: none; }
+
+  .tema :global(svg:last-child) { display: none; }
+  :global([data-tema='koyu']) .tema :global(svg:first-child) { display: none; }
+  :global([data-tema='koyu']) .tema :global(svg:last-child) { display: block; }
+
+  .panel { display: none; }
+
+  @media (min-width: 1100px) {
+    .dar, .yalin.dar { display: none; }
+    .ust-ic { justify-content: flex-start; }
+    .ust-nav { display: block; margin-left: clamp(24px, 10.1vw, 146px); margin-right: auto; }
+    .ust-nav ul { display: flex; gap: 36px; }
+    .ust-nav li { position: relative; display: flex; align-items: center; }
+    .ust-nav a { position: relative; display: inline-flex; align-items: center; height: 48px; font-weight: 500; font-size: 17px; line-height: 24px; text-decoration: none; white-space: nowrap; }
+    .ust-nav a::after { content: ''; position: absolute; inset: auto 0 4px; height: 2.5px; background: var(--vurgu); scale: 0 1; transform-origin: left; transition: scale 0.35s var(--yumusak); }
+    .koyu-ustunde .ust-nav a::after { background: var(--bronz); }
+    .ust-nav a:hover::after, .ust-nav a[aria-current]::after { scale: 1 1; }
+    .panel-ac { display: grid; place-items: center; width: 28px; height: 44px; margin-right: -14px; padding: 0; background: none; border: 0; }
+    .panel-ac :global(svg) { transition: rotate 0.3s var(--yumusak); }
+    .panel-ac[aria-expanded='true'] :global(svg) { rotate: 180deg; }
+
+    .ara-kutu { display: flex; align-items: center; gap: 10px; width: 212px; height: 46px; padding: 0 14px 0 13px; background: none; border: 1.5px solid var(--kenar); border-radius: var(--kose); font-size: 15px; line-height: 22px; text-align: left; transition: border-color 0.2s; }
+    .ara-kutu span { color: var(--metin-soluk); white-space: nowrap; }
+    .ara-kutu:hover { border-color: currentColor; }
+    .koyu-ustunde .ara-kutu { border-color: #8fa39b; }
+    .koyu-ustunde .ara-kutu span { color: #c9d3cc; }
+    .kare-dugme.genis { display: inline-grid; margin-left: 12px; border-color: var(--kenar); }
+    .koyu-ustunde .kare-dugme.genis { border-color: #8fa39b; }
+    .diller { display: flex; margin: 0 clamp(12px, 2.5vw, 36px) 0 14px; }
+    .diller > * { display: grid; place-items: center; min-width: 36px; height: 46px; font-size: 17px; font-weight: 500; text-decoration: none; }
+    .diller [aria-current] { font-weight: 600; text-decoration: underline 2px; text-underline-offset: 6px; }
+    .diller a:hover { text-decoration: underline; text-underline-offset: 6px; }
+    .ust-dugme { display: inline-flex; width: 180px; min-height: 54px; padding: 0 12px; }
+
+    .serit { height: 76px; }
+    .serit-nav { margin-left: 72px; }
+    .serit-nav ul { display: flex; gap: clamp(20px, 2.6vw, 38px); }
+    .serit-nav li, .serit-nav li:has([aria-current]) { display: block; }
+    .serit-nav a { height: 75px; }
+    .yalin.genis { display: grid; }
+    .serit-dugmeler .ust-dugme { margin-left: 16px; }
+
+    /* acilan panel: tedavinin dort adimi */
+    .panel { display: block; position: absolute; inset: 96px 0 auto; padding: 48px 0; background: var(--zemin); color: var(--metin); box-shadow: 0 100vh 0 100vh rgb(21 43 38 / 0.62); clip-path: inset(0 0 -200vh); animation: panel-in 0.4s var(--yumusak); }
+    .panel-ic { display: grid; grid-template-columns: 282px 1fr; gap: 126px; }
+    .panel-baslik { font: 400 var(--h2) / var(--h2-satir) var(--serif); color: var(--baslik); max-width: 5em; margin-bottom: 18px; }
+    .panel-yazi .dugme { margin-top: 28px; width: 150px; }
+    .panel ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .panel li a { display: grid; gap: 14px; text-decoration: none; }
+    .panel li .h4 { color: var(--baslik); }
+    .kutu { display: grid; place-items: center; height: 196px; padding: 12px; background: var(--yuzey); border-radius: var(--kose); overflow: hidden; transition: background-color 0.25s; }
+    .kutu :global(img) { transition: scale 0.5s var(--yumusak); }
+    .panel li a:hover .kutu { background: var(--cizgi); }
+    .panel li a:hover :global(img) { scale: 1.07; }
+  }
+  @keyframes panel-in { from { opacity: 0; translate: 0 -14px; } }
+</style>
