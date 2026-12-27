@@ -1,0 +1,6 @@
+---
+// Tek dugme bileseni: href verilirse baglanti, verilmezse dugme olur
+const { tip = 'birincil', href, class: sinif, ...kalan } = Astro.props;
+const Etiket = href ? 'a' : 'button';
+---
+<Etiket class:list={['dugme', `dugme-${tip}`, sinif]} href={href} type={href ? undefined : (kalan.type ?? 'button')} {...kalan}><slot /></Etiket>

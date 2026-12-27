@@ -1,0 +1,115 @@
+// Sitedeki butun yazilar. Her metnin Turkcesi ve Ingilizcesi ayni anahtarda durur.
+const taban = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Sayfa adresleri: dil degistirme ayni sayfanin karsiligina gider
+export const adresler = {
+  ana: { tr: '/', en: '/en/' },
+  tedavi: { tr: '/tedavini-gor/', en: '/en/your-treatment/' },
+  randevu: { tr: '/randevu/', en: '/en/appointment/' },
+};
+export const adres = (sayfa, dil) => taban + adresler[sayfa][dil];
+export const varlik = (yol) => taban + yol;
+
+export const metin = {
+  tr: {
+    dilAdi: 'Türkçe', digerDil: 'English', atla: 'İçeriğe geç',
+    menu: { ana: 'Ana sayfa', tedavi: 'Tedavini Gör', randevu: 'Randevu', randevuUzun: 'Randevu ve iletişim', al: 'Randevu al', ac: 'Menüyü aç', kapat: 'Kapat', adimlar: 'Tedavi adımlarını göster', site: 'Site menüsü', bolumler: 'Sayfa bölümleri', dil: 'Dil', gorunum: 'Görünüm', acik: 'Açık', koyu: 'Koyu', temaKoyu: 'Koyu temaya geç', temaAcik: 'Açık temaya geç', logo: 'Mine, ana sayfa' },
+    panel: { baslik: 'Tedavini Gör', metin: 'Örnek bir hastanın planını dört adımda gezin.', dugme: 'Planı aç' },
+    ara: { kutu: 'Neyi merak ettiniz?', etiket: 'Sitede ara', yakin: 'En yakın yanıtlar', sik: 'Sık aranan konular', yok: 'Buna yakın bir yanıt bulamadık. Bize telefonla sorabilirsiniz: 0242 000 00 00', ipucu: 'Günlük sözlerle yazın: “ne kadar sürer”, “gelemiyorum”, “ne yiyebilirim”.', temizle: 'Aramayı kapat', sayi: (n) => `${n} yanıt bulundu` },
+    adimlar: [
+      { ad: 'Boşluk', kisa: 'Diş yerine kemik ve diş eti kalır.', bilgi: 'Dişin çekildiği yer iyileşti.', uzun: 'Diş çekildikten sonra yerinde kemik ve diş eti kalır. İmplant bu boşluğa, komşu dişlere dokunmadan yerleşir.', not: 'Muayenede röntgeniniz çekildi ve kemiğinizin yeterli olduğu görüldü. Bu adım tamamlandı.', tarih: 'Tamamlandı', soru: 'Kemiğim yeterli mi?' },
+      { ad: 'Vida', kisa: 'Kemiğe yerleşir, üç ay dinlenir.', bilgi: 'Titanyum. Boyu yaklaşık 10 mm.', uzun: 'Titanyumdan yapılır. Kemiğin içinde diş kökünün yerini tutar. Yerleştirme sırasında bölge uyuşturulur.', not: 'Vida ile ara parça arasında üç ay var. Bu sürede kemik vidaya tutunur, siz normal hayatınıza devam edersiniz.', tarih: '12 Ocak Salı', soru: 'Vida dışarıdan belli olur mu?' },
+      { ad: 'Ara parça', kisa: 'Vidanın üstüne takılır.', bilgi: 'Vida ile kronu birbirine bağlar.', uzun: 'Vidanın üstüne takılan küçük bağlantıdır. Diş etinin hemen üstünde kalır ve kronu taşır.', not: 'Aynı gün ölçünüz alınır. Kron, komşu dişlerinizin biçimine göre hazırlanır.', tarih: '13 Nisan Salı', soru: 'Bu parça takılırken acır mı?' },
+      { ad: 'Kron', kisa: 'Son diş takılır, tedavi biter.', bilgi: 'Porselen. Rengi yan dişe göre seçilir.', uzun: 'Görünen diştir, porselenden yapılır. Rengi ve biçimi yanındaki dişe göre seçilir.', not: 'Isırışınız kontrol edilir ve tedaviniz biter. Altı ay sonra kısa bir kontrole gelirsiniz.', tarih: '27 Nisan Salı', soru: 'Kronun rengi zamanla değişir mi?' },
+    ],
+    sahne: { ipucu: 'Sürükleyip çevirin', ipucuMobil: 'Çevirin, iki parmakla yakınlaştırın', yakin: 'Yakınlaştır', uzak: 'Uzaklaştır', ayir: 'Parçalara ayır', birlestir: 'Birleştir', ayirKisa: 'Ayır', birKisa: 'Topla', ayrikAd: 'Üç parça', ayrikBilgi: 'Kron, ara parça ve vida ayrı ayrı.', surgu: 'Tedavi adımı', adimlar: 'Tedavi adımları', etiket: 'Üç boyutlu implant modeli. Ok tuşlarıyla çevirin, artı ve eksi ile yakınlaştırın, sıfır ile başa dönün.', gorsel: ['Çene kesiti: dişin yeri boş', 'Çene kesiti: titanyum vida kemiğe yerleşmiş', 'Çene kesiti: vidanın üstünde ara parça', 'Çene kesiti: kron takılmış, tedavi bitmiş'] },
+    ana: {
+      title: 'Mine | İmplant tedavinizi önce görün', desc: 'Mine diş kliniğinde implantınızı telefonunuzda üç boyutlu çevirin, parçalarını inceleyin, sorunuzu hekiminize yazın ve randevunuzu yönetin.',
+      baslik: ['Tedavinizi önce', 'görün, sonra', 'karar verin.'],
+      metin: 'Muayeneden sonra size özel bir bağlantı gönderiyoruz. İmplantınızı evde, telefonunuzda çevirip parça parça inceliyorsunuz.', metinMobil: 'Muayeneden sonra implantınızı telefonunuzda çevirip parça parça inceleyin.',
+      kesfet: 'İmplantı keşfet', plan: 'Örnek planı aç', gorsel: 'Üç parçalı diş implantı: porselen kron, bronz renkli ara parça ve titanyum vida',
+      parcalar: [['Kron', 'Görünen diş. Porselenden yapılır.'], ['Ara parça', 'Vida ile kronu birbirine bağlar.'], ['Vida', 'Kemiğin içinde kök görevi görür.']],
+      soz: 'Bir implantı kâğıttaki karalamadan anlamak zor. Elinizde çevirip bakmak kolay.', sozNot: 'Hekiminiz anlatır, siz evde yakınlarınızla birlikte yeniden bakarsınız.',
+      kesfetBaslik: 'İmplantı parça parça keşfedin',
+      nasil: 'Muayeneden sonra tedaviniz cebinizde', nasilGorsel: 'Hekim, tabletteki implant modelini hastasına gösteriyor',
+      nasilAdim: [['Muayenede konuşuyoruz', 'Hekiminiz ağzınızı inceler, seçenekleri anlatır ve planınızı hazırlar.'], ['Bağlantınız geliyor', 'Aynı gün telefonunuza yalnızca size ait bir sayfa gelir. Uygulama indirmezsiniz.'], ['Evde bakıp karar veriyorsunuz', 'Anlamadığınız parçaya dokunur, sorunuzu yazarsınız. Hekiminiz yanıtlar.']],
+      hekimler: 'Planınızı çizen iki hekim', hekimMetin: 'Muayenede gördüğünüz hekim, planı hazırlayan ve sorunuzu yanıtlayan kişidir.',
+      hekim: [['Selin Aras', 'Protez. Kronun biçimi ve rengi onda.', 'Selin Aras, koyu yeşil önlüğüyle'], ['Murat Ilgaz', 'Cerrahi. Vidayı yerleştiren hekim.', 'Murat Ilgaz, koyu yeşil önlüğüyle']],
+      gelBaslik: 'Gelemiyor musunuz? Yeni saatiniz hazır.', gelMetin: 'Aramanıza gerek yok. Randevunuza dokunun, size uyan boş saatleri hemen gösterelim. Eski saatiniz sıradaki hastaya açılır.',
+      bolumler: [['giris', 'Giriş'], ['kesfet', 'İmplantı keşfet'], ['nasil', 'Nasıl çalışır'], ['hekimler', 'Hekimler'], ['gelemiyorum', 'Gelemiyorum']],
+    },
+    gel: { etiket: 'Sıradaki randevunuz', konu: 'Vidanın yerleştirilmesi, Murat Ilgaz', tarih: '12 Ocak Salı, 14.30', dugme: 'Gelemiyorum', oneri: 'Size uyan üç boş saat', saatler: [['Çar 10.00', '13 Ocak Çarşamba, 10.00'], ['Per 16.30', '14 Ocak Perşembe, 16.30'], ['Cum 09.15', '15 Ocak Cuma, 09.15']], onayla: 'Yeni saati onayla', tamam: 'Randevunuz değişti.', geriAl: 'Geri al', secin: 'Aşağıdan yeni bir saat seçin.', pencere: 'Randevunuzu değiştirin' },
+    tedavi: {
+      title: 'Tedavini Gör | Mine örnek implant planı', desc: 'Örnek bir implant planını üç boyutlu gezin: dört adımı izleyin, modeli çevirip yakınlaştırın, anlamadığınız parçayı hekime sorun.',
+      baslik: 'Ayşe Hanım, bu sizin tedaviniz', alt: 'Örnek plan: alt çene, sağ altı numaralı diş, tek implant. Hazırlayan Murat Ilgaz.', kaldi: (n) => `Kaldığınız yer: ${n}. adım`,
+      sorBaslik: 'Bu parçayı sorun', soru: 'Sorunuz', gonder: 'Hekime gönder', sorMobil: 'Bu parçayı hekime sor', sorNot: 'Sorunuz parçanın üstüne iğnelenir. Yanıt gelince telefonunuza haber veririz.', sorBos: 'Önce sorunuzu yazın.', sorTamam: (p) => `Sorunuz iğnelendi: ${p}. Bu bir örnek sayfa olduğu için hekime iletilmedi.`, igne: 'Sorunuz burada',
+      takvim: 'Dört ziyaret, tek takvim',
+      ziyaret: [['Muayene', '22 Aralık Salı', 'Röntgen çekildi, planınız hazırlandı.'], ['Vida', '12 Ocak Salı, 14.30', 'Yaklaşık 45 dakika. Aynı gün eve dönersiniz.'], ['Ara parça', '13 Nisan Salı, 11.30', 'Yaklaşık 20 dakika. Ölçü de bu gün alınır.'], ['Kron', '27 Nisan Salı, 10.00', 'Son diş takılır, ısırışınız kontrol edilir.']],
+      sss: 'En çok sorulanlar',
+      sorular: [['aciyacak-mi', 'Acıyacak mı?', 'İşlem sırasında bölge uyuşuktur, baskı hissedersiniz ama acı duymanız beklenmez. Sonraki birkaç gün için hekiminiz ağrı kesici önerir.'], ['ne-kadar', 'Ne kadar sürecek?', 'Vidanın yerleştirilmesi yaklaşık 45 dakikadır. Kemiğin vidaya tutunması için üç ay beklenir, sonra iki kısa ziyaret daha vardır. Bu plan ocakta başlar, nisanda biter.'], ['ne-yiyebilirim', 'İşlemden sonra ne yiyebilirim?', 'İlk gün ılık ve yumuşak şeyler rahat eder: çorba, yoğurt, püre. Birkaç gün diğer tarafla çiğneyin. Size özel listeyi hekiminiz verir.'], ['degistir', 'Randevumu değiştirebilir miyim?', 'Evet. “Gelemiyorum” düğmesine dokunun, size üç boş saat gösterelim. Aramanıza gerek kalmaz.']],
+    },
+    randevu: {
+      title: 'Randevu ve iletişim | Mine diş kliniği', desc: 'Mine diş kliniğinden implant muayenesi için gün ve saat seçin. Kaleiçi, Antalya. Telefon: 0242 000 00 00.',
+      baslik: 'Size uyan saati seçin', alt: 'Bir dakika sürer. Onayı telefonunuza göndeririz.', ad: 'Ad soyad', tel: 'Telefon', telOrnek: '05__ ___ __ __', konu: 'Konu', konular: ['İmplant için ilk muayene', 'Devam eden tedavi', 'Kontrol', 'Başka bir soru'],
+      cekince: 'Sizi en çok ne tedirgin ediyor? (isteğe bağlı)', cekinceler: ['İğne', 'Ses', 'Acı', 'Süre'], cekinceNot: 'Hekiminiz muayeneye bunu bilerek girer.', gun: 'Gün, Ocak 2027', gunler: [['Pzt 4', '4 Ocak Pazartesi'], ['Sal 5', '5 Ocak Salı'], ['Çar 6', '6 Ocak Çarşamba'], ['Per 7', '7 Ocak Perşembe'], ['Cum 8', '8 Ocak Cuma']], saat: 'Saat', saatler: ['09.15', '10.00', '11.30', '14.30', '16.30'],
+      onay: 'Bilgilerimin randevu için kullanılmasını kabul ediyorum.', gonder: 'Randevuyu gönder', temizle: 'Temizle',
+      hata: { ad: 'Adınızı ve soyadınızı yazın.', tel: 'Telefon numarası eksik görünüyor. Örnek: 0532 000 00 00', onay: 'Devam etmek için onay kutusunu işaretleyin.', ozet: 'Eksik kalan alanlar var.' },
+      tamamBaslik: 'İsteğiniz hazır', tamam: (ad, g, s) => `${ad}, ${g} saat ${s} için isteğinizi aldık.`, tamamNot: 'Mine kurgusal bir klinik olduğu için bilgileriniz hiçbir yere gönderilmedi.', yeni: 'Yeni randevu', ornek: 'Örnek planı incele',
+      yer: 'Kaleiçi’nde, taş bir evde', gorsel: 'Mine kliniğinin taş duvarlı, koyu yeşil bankolu karşılama alanı', adres: 'Örnek Sokak 12, Kaleiçi, Antalya', calisma: 'Haftaiçi 09.00-18.00', harita: 'Kliniğin Kaleiçi’ndeki yerini gösteren çizim harita',
+      bant: 'Randevunuz var ama gelemiyor musunuz?', bantMetin: 'Üç boş saat önerelim, tek dokunuşla değiştirin.',
+    },
+    yok: { title: 'Sayfa bulunamadı | Mine', desc: 'Aradığınız sayfa bulunamadı.', kod: '404', baslik: 'Burada bir boşluk var.', metin: 'Aradığınız sayfa yerinde yok. Eksik dişi tamamlayabiliyoruz, eksik sayfa için en iyisi ana sayfaya dönmek.', don: 'Ana sayfaya dön', gorsel: 'Çene kesiti: iki dişin arasında boş bir yer' },
+    alt: { baslik: 'Tedavinizi önce görün.', metin: 'Muayeneye gelin, planınız aynı gün telefonunuzda olsun.', sayfalar: 'Sayfalar', klinik: 'Klinik', klinikSatir: ['Örnek Sokak 12', 'Kaleiçi, Antalya', 'Haftaiçi 09.00-18.00'], iletisim: 'İletişim', not: 'Mine kurgusal bir kliniktir. Öğrenci projesi olarak tasarlanmıştır.' },
+  },
+
+  en: {
+    dilAdi: 'English', digerDil: 'Türkçe', atla: 'Skip to content',
+    menu: { ana: 'Home', tedavi: 'Your Treatment', randevu: 'Visit', randevuUzun: 'Appointment and contact', al: 'Book a visit', ac: 'Open menu', kapat: 'Close', adimlar: 'Show treatment steps', site: 'Site menu', bolumler: 'Page sections', dil: 'Language', gorunum: 'Appearance', acik: 'Light', koyu: 'Dark', temaKoyu: 'Switch to dark theme', temaAcik: 'Switch to light theme', logo: 'Mine, home page' },
+    panel: { baslik: 'Your Treatment', metin: 'Walk through a sample patient’s plan in four steps.', dugme: 'Open plan' },
+    ara: { kutu: 'What’s on your mind?', etiket: 'Search the site', yakin: 'Closest answers', sik: 'Common topics', yok: 'We could not find a close answer. You can ask us by phone: 0242 000 00 00', ipucu: 'Use everyday words: “how long”, “can’t make it”, “what can I eat”.', temizle: 'Close search', sayi: (n) => `${n} answers found` },
+    adimlar: [
+      { ad: 'Gap', kisa: 'Bone and gum remain where the tooth was.', bilgi: 'The site has healed.', uzun: 'After a tooth is removed, bone and gum remain. The implant goes into this gap without touching the teeth next to it.', not: 'Your X-ray was taken at the check-up and there is enough bone. This step is done.', tarih: 'Done', soru: 'Do I have enough bone?' },
+      { ad: 'Screw', kisa: 'Goes into the bone, rests three months.', bilgi: 'Titanium. About 10 mm long.', uzun: 'Made of titanium. It takes the place of the tooth root inside the bone. The area is numbed while it is placed.', not: 'There are three months between the screw and the connector. The bone grips the screw while you carry on as normal.', tarih: 'Tue 12 January', soru: 'Will the screw show from outside?' },
+      { ad: 'Connector', kisa: 'Fits on top of the screw.', bilgi: 'Joins the screw and the crown.', uzun: 'A small connection that fits on top of the screw. It sits just above the gum and carries the crown.', not: 'We take your impression on the same day. The crown is shaped to match the teeth beside it.', tarih: 'Tue 13 April', soru: 'Does fitting this part hurt?' },
+      { ad: 'Crown', kisa: 'The final tooth goes on and you are done.', bilgi: 'Porcelain. Shade matched to its neighbour.', uzun: 'This is the tooth you see, made of porcelain. Its shade and shape are matched to the tooth beside it.', not: 'We check your bite and the treatment ends. You come back for a short check after six months.', tarih: 'Tue 27 April', soru: 'Does the crown change colour over time?' },
+    ],
+    sahne: { ipucu: 'Drag to turn', ipucuMobil: 'Turn it, pinch to zoom', yakin: 'Zoom in', uzak: 'Zoom out', ayir: 'Take it apart', birlestir: 'Put together', ayirKisa: 'Split', birKisa: 'Join', ayrikAd: 'Three parts', ayrikBilgi: 'Crown, connector and screw, one by one.', surgu: 'Treatment step', adimlar: 'Treatment steps', etiket: 'Three-dimensional implant model. Turn with the arrow keys, zoom with plus and minus, reset with zero.', gorsel: ['Jaw section: the tooth is missing', 'Jaw section: titanium screw placed in the bone', 'Jaw section: connector on top of the screw', 'Jaw section: crown fitted, treatment complete'] },
+    ana: {
+      title: 'Mine | See your implant before you decide', desc: 'At Mine dental clinic you turn your implant in 3D on your phone, look at each part, write your question to the dentist and manage your visits.',
+      baslik: ['See your', 'treatment first,', 'then decide.'],
+      metin: 'After your check-up we send you a private link. You turn your implant on your phone at home and look at it part by part.', metinMobil: 'After your check-up, turn your implant on your phone, part by part.',
+      kesfet: 'Explore the implant', plan: 'Open sample plan', gorsel: 'Three-part dental implant: porcelain crown, bronze connector and titanium screw',
+      parcalar: [['Crown', 'The tooth you see. Made of porcelain.'], ['Connector', 'Joins the screw and the crown.'], ['Screw', 'Acts as the root inside the bone.']],
+      soz: 'An implant is hard to grasp from a sketch on paper. Turning it in your hand is easy.', sozNot: 'Your dentist explains it, then you look again at home with the people close to you.',
+      kesfetBaslik: 'Explore the implant part by part',
+      nasil: 'After the check-up, your treatment is in your pocket', nasilGorsel: 'A dentist shows an implant model on a tablet to her patient',
+      nasilAdim: [['We talk at the check-up', 'Your dentist examines your mouth, explains the options and prepares your plan.'], ['Your link arrives', 'The same day a page that is only yours comes to your phone. There is no app to install.'], ['You look at home and decide', 'Tap the part you do not understand and write your question. Your dentist answers.']],
+      hekimler: 'The two dentists behind your plan', hekimMetin: 'The dentist you see at the check-up is the one who prepares the plan and answers your question.',
+      hekim: [['Selin Aras', 'Prosthetics. Shapes and shades the crown.', 'Selin Aras in dark green scrubs'], ['Murat Ilgaz', 'Surgery. Places the screw.', 'Murat Ilgaz in dark green scrubs']],
+      gelBaslik: 'Can’t make it? Your new time is ready.', gelMetin: 'No need to call. Tap your appointment and we show free times that suit you. Your old slot opens for the next patient.',
+      bolumler: [['giris', 'Intro'], ['kesfet', 'Explore'], ['nasil', 'How it works'], ['hekimler', 'Dentists'], ['gelemiyorum', 'Can’t make it']],
+    },
+    gel: { etiket: 'Your next appointment', konu: 'Placing the screw, Murat Ilgaz', tarih: 'Tue 12 January, 14:30', dugme: 'I can’t make it', oneri: 'Three free times for you', saatler: [['Wed 10:00', 'Wed 13 January, 10:00'], ['Thu 16:30', 'Thu 14 January, 16:30'], ['Fri 09:15', 'Fri 15 January, 09:15']], onayla: 'Confirm new time', tamam: 'Your appointment has moved.', geriAl: 'Undo', secin: 'Pick a new time below.', pencere: 'Change your appointment' },
+    tedavi: {
+      title: 'Your Treatment | Sample implant plan at Mine', desc: 'Walk through a sample implant plan in 3D: follow four steps, turn and zoom the model, and ask the dentist about any part.',
+      baslik: 'Ayşe, this is your treatment', alt: 'Sample plan: lower jaw, right first molar, single implant. Prepared by Murat Ilgaz.', kaldi: (n) => `You left off at step ${n}`,
+      sorBaslik: 'Ask about this part', soru: 'Your question', gonder: 'Send to dentist', sorMobil: 'Ask the dentist about this', sorNot: 'Your question is pinned to the part. We let you know by phone when the answer is in.', sorBos: 'Write your question first.', sorTamam: (p) => `Your question is pinned: ${p}. This is a sample page, so it was not sent to a dentist.`, igne: 'Your question',
+      takvim: 'Four visits, one calendar',
+      ziyaret: [['Check-up', 'Tue 22 December', 'X-ray taken, plan prepared.'], ['Screw', 'Tue 12 January, 14:30', 'About 45 minutes. You go home the same day.'], ['Connector', 'Tue 13 April, 11:30', 'About 20 minutes. We also take the impression.'], ['Crown', 'Tue 27 April, 10:00', 'The final tooth goes on and we check your bite.']],
+      sss: 'Common questions',
+      sorular: [['aciyacak-mi', 'Will it hurt?', 'The area is numb during the procedure. You feel pressure, but pain is not expected. Your dentist suggests pain relief for the next few days.'], ['ne-kadar', 'How long will it take?', 'Placing the screw takes about 45 minutes. The bone needs three months to grip it, then there are two short visits. This plan starts in January and ends in April.'], ['ne-yiyebilirim', 'What can I eat afterwards?', 'Warm, soft food is easiest on the first day: soup, yoghurt, mash. Chew on the other side for a few days. Your dentist gives you your own list.'], ['degistir', 'Can I change my appointment?', 'Yes. Tap “I can’t make it” and we show three free times. There is no need to call.']],
+    },
+    randevu: {
+      title: 'Appointment and contact | Mine dental clinic', desc: 'Pick a day and time for an implant check-up at Mine dental clinic in Kaleiçi, Antalya. Phone: 0242 000 00 00.',
+      baslik: 'Pick a time that suits you', alt: 'It takes a minute. We send the confirmation to your phone.', ad: 'Full name', tel: 'Phone', telOrnek: '05__ ___ __ __', konu: 'Subject', konular: ['First implant check-up', 'Ongoing treatment', 'Routine check', 'Another question'],
+      cekince: 'What worries you most? (optional)', cekinceler: ['Needle', 'Noise', 'Pain', 'Time'], cekinceNot: 'Your dentist knows this before you meet.', gun: 'Day, January 2027', gunler: [['Mon 4', 'Monday 4 January'], ['Tue 5', 'Tuesday 5 January'], ['Wed 6', 'Wednesday 6 January'], ['Thu 7', 'Thursday 7 January'], ['Fri 8', 'Friday 8 January']], saat: 'Time', saatler: ['09:15', '10:00', '11:30', '14:30', '16:30'],
+      onay: 'I agree to my details being used for this appointment.', gonder: 'Send request', temizle: 'Clear',
+      hata: { ad: 'Write your first and last name.', tel: 'The phone number looks incomplete. Example: 0532 000 00 00', onay: 'Tick the box to continue.', ozet: 'Some fields are missing.' },
+      tamamBaslik: 'Your request is ready', tamam: (ad, g, s) => `${ad}, we have your request for ${g} at ${s}.`, tamamNot: 'Mine is a fictional clinic, so your details were not sent anywhere.', yeni: 'New appointment', ornek: 'See the sample plan',
+      yer: 'In a stone house in Kaleiçi', gorsel: 'Reception of Mine clinic with stone walls and a dark green desk', adres: 'Örnek Sokak 12, Kaleiçi, Antalya', calisma: 'Weekdays 09:00-18:00', harita: 'Drawn map showing the clinic in Kaleiçi',
+      bant: 'Have an appointment but can’t make it?', bantMetin: 'We suggest three free times, you change it with one tap.',
+    },
+    yok: { title: 'Page not found | Mine', desc: 'The page you are looking for was not found.', kod: '404', baslik: 'There is a gap here.', metin: 'The page you are looking for is missing. We can replace a missing tooth, but for a missing page it is best to go home.', don: 'Back to home', gorsel: 'Jaw section: an empty space between two teeth' },
+    alt: { baslik: 'See your treatment first.', metin: 'Come to the check-up and have your plan on your phone the same day.', sayfalar: 'Pages', klinik: 'Clinic', klinikSatir: ['Örnek Sokak 12', 'Kaleiçi, Antalya', 'Weekdays 09:00-18:00'], iletisim: 'Contact', not: 'Mine is a fictional clinic, designed as a student project.' },
+  },
+};

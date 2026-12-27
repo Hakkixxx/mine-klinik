@@ -1,0 +1,10 @@
+---
+// AVIF, olmazsa WebP; ekrana uygun boy secilir, gorunene kadar yuklenmez
+import { varlik } from '../veri/metin.js';
+const { ad, boylar, en, boy, alt, sizes, oncelikli = false, class: sinif, ...kalan } = Astro.props;
+const kume = (tur) => boylar.map((b) => `${varlik(`/img/${ad}-${b}.${tur}`)} ${b}w`).join(', ');
+---
+<picture class={sinif} {...kalan}>
+  <source type="image/avif" srcset={kume('avif')} sizes={sizes} />
+  <img src={varlik(`/img/${ad}-${boylar.at(-1)}.webp`)} srcset={kume('webp')} sizes={sizes} width={en} height={boy} alt={alt} loading={oncelikli ? 'eager' : 'lazy'} fetchpriority={oncelikli ? 'high' : 'auto'} decoding="async" />
+</picture>

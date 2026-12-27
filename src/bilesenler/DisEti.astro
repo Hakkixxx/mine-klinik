@@ -1,0 +1,21 @@
+---
+// Markanin tekrar eden kenari: dis eti cizgisi. Genis ekranda 6, telefonda 3 dalga.
+const dalga = (n) => {
+  const u = 1440 / n;
+  let d = 'M0 54V10.8';
+  for (let i = 0; i < n; i++) d += `C${i * u + u * 0.2} 55 ${i * u + u * 0.8} 55 ${(i + 1) * u} 10.8`;
+  return d + 'V54Z';
+};
+---
+<svg class="diseti genis" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true"><path d={dalga(6)}></path></svg>
+<svg class="diseti dar" viewBox="0 0 1440 54" preserveAspectRatio="none" aria-hidden="true"><path d={dalga(3)}></path></svg>
+
+<style>
+  .diseti { position: absolute; left: 0; bottom: -1px; width: 100%; height: 27px; fill: var(--zemin); }
+  .genis { display: none; }
+  @media (min-width: 768px) {
+    .diseti { height: 54px; }
+    .genis { display: block; }
+    .dar { display: none; }
+  }
+</style>
