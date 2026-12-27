@@ -3,14 +3,14 @@
 import { metin, varlik } from '../veri/metin.js';
 import Ikon from './Ikon.astro';
 import Resim from './Resim.astro';
-const { dil, oncelikli = false, baslangic = 1, sizes = '(min-width: 1100px) 690px, 100vw' } = Astro.props;
+const { dil, oncelikli = false, baslangic = 1, sizes = '(min-width: 1100px) 690px, calc(100vw - 40px)' } = Astro.props;
 const s = metin[dil].sahne;
 ---
 <div class="sahne" data-kap data-model={varlik('/model/kron.glb')} data-baslangic={baslangic} tabindex="0" role="application" aria-label={s.etiket}>
   <div class="golge" aria-hidden="true"></div>
   <div class="posterler" data-poster>
     {s.gorsel.map((alt, i) => (
-      <Resim ad={`cene-${i + 1}`} boylar={[320, 700, 1244]} en={1244} boy={896} sizes={sizes} alt={alt} oncelikli={oncelikli && i === baslangic} data-gorsel={i} data-acik={i === baslangic ? '' : undefined} />
+      <Resim ad={`cene-${i + 1}`} boylar={[320, 700, 1244]} en={1244} boy={896} sizes={sizes} alt={alt} oncelikli={oncelikli && i === baslangic} data-gorsel={i} data-acik={i === baslangic ? '' : undefined} hidden={i !== baslangic} />
     ))}
   </div>
   <span class="igne" data-igne hidden>{metin[dil].tedavi.igne}</span>

@@ -10,12 +10,16 @@ const ORTA = new THREE.Vector3(0, 1.5, -2);
 const ILK = { yaw: 0.32, egim: 0.2, zum: 1, x: 0, y: 0 };
 const PARCA = ['cene', 'vida', 'ara', 'kron'];
 
+// uzun isi parcalara bol: arada tarayici dokunmaya ve kaydirmaya yanit verebilsin
+const nefes = () => (globalThis.scheduler?.yield ? scheduler.yield() : new Promise((r) => setTimeout(r)));
+
 export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
   const cizici = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
   cizici.setPixelRatio(Math.min(devicePixelRatio, 2));
   cizici.setClearColor(0, 0);
   cizici.toneMapping = THREE.ACESFilmicToneMapping;
-  const sahne = new THREE.Scene(); sahne.environment = studyo(cizici);
+  await nefes();
+  const sahne = new THREE.Scene(); sahne.environment = studyo(cizici); await nefes();
   const isik = new THREE.DirectionalLight('#fff1de', 1.5); isik.position.set(-8, 12, 9); sahne.add(isik);
   const kamera = new THREE.PerspectiveCamera(22, 1, 10, 400);
 
@@ -23,10 +27,11 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
   icerik.position.copy(ORTA).negate(); mil.add(icerik); mil.position.copy(ORTA); sahne.add(mil);
   const kronAl = await kronYukle(kap.dataset.model);
   const komsu = mat.porselen.clone();
-  const cene = ceneYap();
+  const cene = ceneYap(); await nefes();
   for (const yon of [-1, 1]) { const k = kronAl(komsu); k.position.set(yon * 11.6, 1.2, 0); k.rotation.y = yon < 0 ? 2.6 : 0.4; k.scale.setScalar(0.98); cene.add(k); }
-  const vida = vidaYap(mat), ara = araParcaYap(mat), kron = kronAl(mat.porselen);
-  icerik.add(cene, vida, ara, kron);
+  const vida = vidaYap(mat); await nefes();
+  const ara = araParcaYap(mat), kron = kronAl(mat.porselen);
+  icerik.add(cene, vida, ara, kron); await nefes();
   const malzeme = { vida: mat.titanyum, ara: mat.altin, kron: mat.porselen };
   for (const m of Object.values(malzeme)) m.emissive = new THREE.Color('#c08a4a'), (m.emissiveIntensity = 0);
 
@@ -140,6 +145,7 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
   return {
     ilerle(t, hemen) { h.t = t; if (hemen) d.t = t; iste(); },
     ayir(v) { h.ayrik = v ? 1 : 0; Object.assign(h, v ? { zum: boy > 650 ? 0.92 : 0.78, x: 0, y: kayY + boy * (boy > 650 ? -0.02 : 0.02) } : { zum: 1, x: 0, y: 0 }); iste(); }, // ayrilinca hepsi sigsin
+    cevir(x, y) { if (x || y) { h.yaw += x * 0.0075; h.egim += y * 0.006; uygula(); } },
     yakinlas(k) { h.zum *= k; uygula(); },
     parlat(i) { const ad = PARCA[i]; if (!malzeme[ad] || sade) return; for (const m of Object.values(malzeme)) m.emissiveIntensity = 0; parla = ad; parlaGuc = 1; iste(); },
     igne(i) { igneli = i === null ? null : PARCA[i]; iste(); },

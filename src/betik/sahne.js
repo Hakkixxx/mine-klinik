@@ -1,5 +1,6 @@
 // Sahnenin cevresi: adim listesi, surgu, parca bilgisi, kaldigi yeri hatirlama.
-// 3D motoru (three.js) yalnizca sahne ekrana yaklasinca indirilir.
+// 3D motoru (three.js) sahne ekrana yaklasinca ve ziyaretci ilk kez dokununca, kaydirinca
+// ya da fareyi oynatinca indirilir. O ana kadar ayni acidan cekilmis gorsel durur.
 import { az, oku, yaz } from './ortak.js';
 
 document.querySelectorAll('[data-sahne]').forEach(kur);
@@ -23,7 +24,7 @@ function kur(kok) {
   function surguYaz(t) { surgu.value = t; surgu.style.setProperty('--p', `${(t / 3) * 100}%`); surgu.setAttribute('aria-valuetext', metin.adimlar[Math.round(t)].ad); }
   function isaretle(i) {
     adimlar.forEach((b, n) => (n === i ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
-    poster.querySelectorAll('[data-gorsel]').forEach((p, n) => p.toggleAttribute('data-acik', n === i));
+    poster.querySelectorAll('[data-gorsel]').forEach((p, n) => { p.toggleAttribute('data-acik', n === i); if (n === i) p.hidden = false; });
   }
   function sec(i, { kaydet = true, hemen = false } = {}) {
     adim = i; if (ayrik) ayir(false);
@@ -45,9 +46,19 @@ function kur(kok) {
     if (y) { e.preventDefault(); sec(Math.min(3, Math.max(0, adim + y))); }
   });
   ayirDugme.addEventListener('click', () => ayir(!ayrik));
-  kok.querySelector('[data-yakin]').addEventListener('click', () => motor?.yakinlas(1.3));
-  kok.querySelector('[data-uzak]').addEventListener('click', () => motor?.yakinlas(1 / 1.3));
+  kok.querySelector('[data-yakin]').addEventListener('click', () => yakinlas(1.3));
+  kok.querySelector('[data-uzak]').addEventListener('click', () => yakinlas(1 / 1.3));
   addEventListener('mine:adim', (e) => sec(e.detail));
+
+  // motor inerken yapilan hareket kaybolmasin: biriktir, hazir olunca uygula
+  const biriken = { x: 0, y: 0, zum: 1 }; let onceki = null;
+  const yakinlas = (k) => (motor ? motor.yakinlas(k) : (biriken.zum *= k));
+  const biriktir = (e) => {
+    if (e.type === 'pointerdown') { onceki = [e.clientX, e.clientY]; return; }
+    if (!onceki || !e.buttons) { onceki = null; return; }
+    biriken.x += e.clientX - onceki[0]; biriken.y += e.clientY - onceki[1]; onceki = [e.clientX, e.clientY];
+  };
+  kap.addEventListener('pointerdown', biriktir); kap.addEventListener('pointermove', biriktir);
 
   sec(adim, { kaydet: false });
 
@@ -55,14 +66,15 @@ function kur(kok) {
     try {
       const { motorKur } = await import('./sahne3d.js');
       motor = await motorKur(kap, poster, { adim, sade: az(), parcaSecildi: (i) => { parcaYaz(i); motor.parlat(i); } });
-      motor.ilerle(adim); motor.ayir(ayrik); kok.motor = motor;
+      kap.removeEventListener('pointerdown', biriktir); kap.removeEventListener('pointermove', biriktir);
+      motor.ilerle(adim); motor.ayir(ayrik); motor.cevir(biriken.x, biriken.y); if (biriken.zum !== 1) motor.yakinlas(biriken.zum); kok.motor = motor;
       kok.dispatchEvent(new CustomEvent('motor-hazir'));
     } catch (e) { kap.classList.add('duz'); console.warn('3D acilamadi, gorseller kullaniliyor.', e); }
   }
-  const izle = new IntersectionObserver(([e]) => {
-    if (!e.isIntersecting) return; izle.disconnect();
-    const basla = () => (window.requestIdleCallback ?? setTimeout)(baslat, { timeout: 1500 });
-    document.readyState === 'complete' ? basla() : addEventListener('load', basla, { once: true });
-  }, { rootMargin: '300px' });
-  izle.observe(kap);
+  const yakin = new Promise((tamam) => {
+    const izle = new IntersectionObserver(([e]) => { if (e.isIntersecting) { izle.disconnect(); tamam(); } }, { rootMargin: '300px' });
+    izle.observe(kap);
+  });
+  const ilgi = new Promise((tamam) => ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'scroll'].forEach((o) => addEventListener(o, tamam, { once: true, passive: true })));
+  Promise.all([yakin, ilgi]).then(() => { poster.querySelectorAll('[hidden]').forEach((g) => (g.hidden = false)); baslat(); });
 }
