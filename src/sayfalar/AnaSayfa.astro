@@ -101,7 +101,7 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   .giris-ic { position: relative; min-height: 668px; padding-top: 116px; align-content: start; }
   .giris h1 span { display: block; animation: yazi-gel 0.8s var(--yumusak) backwards; animation-delay: calc(var(--i) * 90ms); }
   @keyframes yazi-gel { from { translate: 0 0.35em; } }
-  .giris-metin { width: min(166px, calc(100% - 178px)); margin-top: 28px; font-size: var(--govde); line-height: var(--govde-satir); color: var(--koyuda-soluk); }
+  .giris-metin { width: min(166px + max(0px, (100vw - 390px) * 0.6), 100% - 178px); margin-top: 28px; font-size: var(--govde); line-height: var(--govde-satir); color: var(--koyuda-soluk); }
   .implant { position: absolute; right: -10px; top: 252px; width: 184px; touch-action: pan-y; user-select: none; -webkit-user-select: none; animation: salin 7s ease-in-out infinite alternate; }
   .implant :global(picture) { display: block; }
   .implant :global(img) { width: 100%; transition: opacity 0.2s 0.35s; -webkit-user-drag: none; }
@@ -116,8 +116,8 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   .parcalar .not, .parcalar .p1 { display: none; }
   .parcalar li::after { content: ''; width: var(--w); height: 1.5px; background: var(--bronz); transform-origin: left; scale: calc(1 - var(--birles, 0)) 1; animation: cizgi 0.9s 0.5s var(--yumusak) backwards; }
   @keyframes cizgi { from { scale: 0 1; } }
-  .p2 { --y: 437px; --w: 118px; }
-  .p3 { --y: 518px; --w: 152px; }
+  .p2 { --y: 437px; --w: calc(100vw - 272px); }
+  .p3 { --y: 518px; --w: calc(100vw - 238px); }
   .eylemler { display: grid; gap: 10px; padding-block: 24px 30px; }
 
   /* ---------- soz ---------- */
@@ -166,11 +166,11 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
   .gel-yazi p { margin-top: 26px; }
 
   @media (min-width: 768px) {
-    .giris-ic { min-height: 760px; }
-    .giris-metin { width: 340px; }
-    .implant { right: 0; top: 128px; width: 270px; }
-    .p2 { --y: 406px; --w: clamp(360px, 60vw - 60px, 640px); }
-    .p3 { --y: 525px; --w: clamp(390px, 60vw - 32px, 660px); }
+    .giris-ic { --in: clamp(0px, (100vw - 880px) * 0.15, 32px); min-height: calc(760px + var(--in)); }
+    .giris-metin { width: 400px; }
+    .implant { right: 0; top: calc(128px + var(--in)); width: 270px; }
+    .p2 { --y: calc(406px + var(--in)); --w: calc(100vw - 420px); }
+    .p3 { --y: calc(525px + var(--in)); --w: calc(100vw - 392px); }
     .eylemler { grid-template-columns: 1fr 1fr; gap: 24px; }
     .hekim { grid-column: span 6; }
     .h2 { margin-top: 70px; }
