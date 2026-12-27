@@ -88,6 +88,7 @@ function kemikDokusu() {
 }
 
 // Cene kesiti: kemik ve dis eti. Kesit duzlemi z=0, implant ekseni x=0.
+// Kesitin onunde kalan yari ayri bir gruptur (userData.on): onden bakinca gizlidir, yana donunce belirir.
 export function ceneYap() {
   const X = 17.5, D = 9.5, N = 96, grup = new THREE.Group(); grup.name = 'cene';
   const etUst = (x) => { const u = Math.abs(x); return 1.75 + 1.55 * Math.exp(-(((u - 5.9) / 1.35) ** 2)) - 0.15 * yumusat(12, 17, u); };
@@ -97,11 +98,20 @@ export function ceneYap() {
   const katman = (ust, alt) => { const s = new THREE.Shape(); s.moveTo(-X, kemikUst(-X)); xs.forEach((x) => s.lineTo(x, ust(x))); geri.forEach((x) => s.lineTo(x, alt(x))); return s; };
   const kemik = new THREE.Shape(); kemik.moveTo(-X, kemikUst(-X)); xs.forEach((x) => kemik.lineTo(x, kemikUst(x)));
   kemik.lineTo(X, -14.4); kemik.quadraticCurveTo(X, -16, X - 1.8, -16); kemik.lineTo(-X + 1.8, -16); kemik.quadraticCurveTo(-X, -16, -X, -14.4);
-  const parca = (sekil, malzeme, ek = {}) => { const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sekil, { ...ayar, ...ek }), malzeme); m.position.z = -D - 0.35; grup.add(m); };
+  const on = new THREE.Group(), F = 7; on.visible = false; grup.userData.on = on;
+  const parca = (sekil, malzeme, ek = {}, saydam = 0.5) => {
+    const m = new THREE.Mesh(new THREE.ExtrudeGeometry(sekil, { ...ayar, ...ek }), malzeme); m.position.z = -D - 0.35; grup.add(m);
+    // ic duvar dolu, dis yuzey saydam: blok hacimli durur, icindeki vida yine secilir
+    const g = new THREE.ExtrudeGeometry(sekil, { ...ayar, ...ek, depth: F });
+    for (const [yuz, guc, sira] of [[THREE.BackSide, 0.94, 0], [THREE.FrontSide, saydam, 10]]) {
+      const c = (malzeme[1] ?? malzeme).clone(); c.transparent = true; c.side = yuz; c.depthWrite = yuz === THREE.FrontSide; c.userData.saydam = guc;
+      const o = new THREE.Mesh(g, c); o.position.z = -0.35; o.renderOrder = sira + on.children.length; o.raycast = () => {}; on.add(o); // tiklama icindeki parcaya gecer
+    }
+  };
   parca(kemik, [new THREE.MeshStandardMaterial({ map: kemikDokusu(), roughness: 0.85 }), new THREE.MeshStandardMaterial({ color: '#ead9bb', roughness: 0.7 })]);
-  parca(katman(etUst, kemikUst), new THREE.MeshPhysicalMaterial({ color: '#d58878', roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35 }), { bevelSize: 0.42, bevelThickness: 0.7, bevelSegments: 6 });
+  parca(katman(etUst, kemikUst), new THREE.MeshPhysicalMaterial({ color: '#d58878', roughness: 0.42, clearcoat: 0.35, clearcoatRoughness: 0.35 }), { bevelSize: 0.42, bevelThickness: 0.7, bevelSegments: 6 }, 0.72);
   parca(katman(kemikUst, (x) => kemikUst(x) - 1), new THREE.MeshStandardMaterial({ color: '#f3e7cf', roughness: 0.6 }), { bevelSize: 0.36, bevelThickness: 0.42 });
-  return grup;
+  grup.add(on); return grup;
 }
 
 // Yumusak kutu isiklardan kurulan studyo ortami

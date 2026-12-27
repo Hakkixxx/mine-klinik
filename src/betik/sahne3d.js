@@ -45,6 +45,8 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
     ara.position.y = (1 - p[1]) * 8 + d.ayrik * 4.6; ara.rotation.y = (1 - p[1]) * -1.6;
     kron.position.y = 1.35 + (1 - p[2]) * 8 + d.ayrik * 9.6;
     [vida, ara, kron].forEach((o, i) => { o.visible = p[i] > 0.015; o.scale.setScalar(0.7 + 0.3 * yumusat(0, 0.25, p[i])); });
+    on.visible = onGuc > 0.01;
+    for (const o of on.children) o.material.opacity = onGuc * o.material.userData.saydam * (o.material.side === THREE.BackSide ? 1 : 1 - 0.45 * yakin());
     const { olcek, x, y } = sigdir();
     mil.rotation.y = d.yaw;
     kamera.position.set(ORTA.x, ORTA.y + Math.sin(d.egim) * UZAKLIK, ORTA.z + Math.cos(d.egim) * UZAKLIK);
@@ -56,27 +58,31 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
   // Modelin dis noktalari bir kez secilir; her karede ekrandaki sinirlari bulunup gerekirse biraz kucultulur.
   // Acilis durusunda hicbir sey degismez, model tasarimdaki yerinde kalir.
   mil.updateMatrixWorld(true);
-  const uclar = [cene, kron].map((grup) => {
+  const on = cene.userData.on; const kronY = kron.position.y; let onGuc = 0, onAcik = false;
+  const yakin = () => yumusat(1.15, 1.9, d.zum); // yakindan bakan vidayi gormek ister: on yari daha gec belirir ve daha saydam olur
+  const uclar = [[cene, on], [kron], [on]].map(([grup, haric]) => {
     const yon = Array.from({ length: 60 }, (_, i) => { const y = 1 - (2 * i + 1) / 60, r = Math.sqrt(1 - y * y), a = i * 2.39996; return { x: Math.cos(a) * r, y, z: Math.sin(a) * r, uzak: -1e9, n: null }; });
     const v = new THREE.Vector3(), ters = icerik.matrixWorld.clone().invert(), m = new THREE.Matrix4();
     grup.traverse((o) => {
-      if (!o.isMesh) return; const p = o.geometry.attributes.position; m.multiplyMatrices(ters, o.matrixWorld);
+      if (!o.isMesh || o.parent === haric || o.material.side === THREE.BackSide) return; const p = o.geometry.attributes.position; m.multiplyMatrices(ters, o.matrixWorld);
       for (let i = 0; i < p.count; i += 2) { v.fromBufferAttribute(p, i).applyMatrix4(m); for (const y of yon) { const u = v.x * y.x + v.y * y.y + v.z * y.z; if (u > y.uzak) { y.uzak = u; y.n = v.clone(); } } }
     });
     return yon.map((y) => y.n.sub(ORTA));
   });
   await nefes();
-  function sinirlar(yaw, egim, zum, kayma) {
+  function sinirlar(yaw, egim, zum, kayma, onu = 0) {
     const cy = Math.cos(yaw), sy = Math.sin(yaw), ce = Math.cos(egim), se = Math.sin(egim), b = [1e9, -1e9, 1e9, -1e9];
     const isle = (n, ek) => {
       const X = n.x * cy + n.z * sy, Z = n.z * cy - n.x * sy, Y = n.y + ek, k = (odak * zum) / (UZAKLIK - Y * se - Z * ce), px = X * k, py = -(Y * ce - Z * se) * k;
       if (px < b[0]) b[0] = px; if (px > b[1]) b[1] = px; if (py < b[2]) b[2] = py; if (py > b[3]) b[3] = py;
     };
-    uclar[0].forEach((n) => isle(n, 0)); if (d.ayrik > 0.01) uclar[1].forEach((n) => isle(n, 9.6 * d.ayrik));
+    uclar[0].forEach((n) => isle(n, 0));
+    if (onu > 0.01) { const c = [...b]; uclar[2].forEach((n) => isle(n, 0)); for (let i = 0; i < 4; i++) b[i] = c[i] + (b[i] - c[i]) * onu; }
+    if (d.ayrik > 0.01) uclar[1].forEach((n) => isle(n, 1.35 - kronY + 9.6 * d.ayrik));
     b[0] += en / 2 - kayX; b[1] += en / 2 - kayX; b[2] += boy / 2 - kayY + kayma; b[3] += boy / 2 - kayY + kayma; return b;
   }
   function sigdir() {
-    const zum = 1 + (ayrikDurus.zum - 1) * d.ayrik, kayma = ayrikDurus.y * d.ayrik, ilk = sinirlar(ILK.yaw, ILK.egim, zum, kayma), b = sinirlar(d.yaw, d.egim, zum, kayma);
+    const zum = 1 + (ayrikDurus.zum - 1) * d.ayrik, kayma = ayrikDurus.y * d.ayrik, ilk = sinirlar(ILK.yaw, ILK.egim, zum, kayma), b = sinirlar(d.yaw, d.egim, zum, kayma, onGuc);
     const A = [Math.min(8, ilk[0]), Math.max(en - 8, ilk[1]), Math.min(ustPay, ilk[2]), Math.max(boy - altPay, ilk[3])]; // izin verilen alan
     const olcek = Math.min(1, (A[1] - A[0]) / (b[1] - b[0]), (A[3] - A[2]) / (b[3] - b[2])), mx = en / 2 - kayX, my = boy / 2 - kayY + kayma;
     const c = [mx + (b[0] - mx) * olcek, mx + (b[1] - mx) * olcek, my + (b[2] - my) * olcek, my + (b[3] - my) * olcek];
@@ -123,6 +129,9 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
       if (sade || Math.abs(fark) < 0.0008) d[a] = h[a];
       else { d[a] += fark * (1 - Math.exp(-hiz * dt)); suruyor = true; }
     }
+    // yandan ya da ustten bakilinca cenenin on yarisi belirir; iki esik ayri oldugu icin sinirda titremez
+    const gec = 0.34 * yakin(); onAcik = Math.cos(d.yaw) < (onAcik ? 0.72 : 0.66) - gec || Math.cos(d.egim) < (onAcik ? 0.8 : 0.72) - gec;
+    const onFark = onAcik - onGuc; if (sade || Math.abs(onFark) < 0.004) onGuc = +onAcik; else { onGuc += onFark * (1 - Math.exp(-8 * dt)); suruyor = true; }
     if (parlaGuc > 0) { parlaGuc = Math.max(0, parlaGuc - dt * 1.3); malzeme[parla].emissiveIntensity = Math.sin(parlaGuc * Math.PI) * 0.55; suruyor = true; }
     yerlestir(); cizici.render(sahne, kamera); igneYerlestir();
     if (suruyor) iste();
