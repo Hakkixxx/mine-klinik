@@ -1,7 +1,7 @@
 // Sahnenin cevresi: adim listesi, surgu, parca bilgisi, kaldigi yeri hatirlama.
 // 3D motoru (three.js) sahne ekrana yaklasinca ve ziyaretci ilk kez dokununca, kaydirinca
 // ya da fareyi oynatinca indirilir. O ana kadar ayni acidan cekilmis gorsel durur.
-import { az, oku, yaz } from './ortak.js';
+import { az, ilgi, oku, yakin, yaz } from './ortak.js';
 
 document.querySelectorAll('[data-sahne]').forEach(kur);
 
@@ -62,19 +62,56 @@ function kur(kok) {
 
   sec(adim, { kaydet: false });
 
+  // ---------- ana sayfada implant, sayfa kaydikca kurulur ----------
+  // Vida doner, ara parca oturur, kron takilir; geri kaydirinca sokulur. Ziyaretci bir dugmeye,
+  // surguye ya da modele dokundugu anda denetim ona gecer ve bir daha geri alinmaz.
+  let kuran = null;
+  if (kok.dataset.sahne === 'ana' && !az() && istenen < 0) kaydirmaylaKur();
+  function kaydirmaylaKur() {
+    const canli = kok.querySelector('[aria-live]'), aralik = [[0.1, 0.38], [0.42, 0.66], [0.7, 0.96]];
+    let onceki = -9, atladi = false, hedef = 0, kare = 0, son = 0, dur;
+    const yol = () => { // 0: bolum ekrana giriyor, 1: bolum yerine oturdu
+      const pay = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+      return 1 - (kok.getBoundingClientRect().top - pay - 8) / Math.min(innerHeight * 0.55, 480);
+    };
+    const isle = (t) => {
+      const once = kuran.t; kuran.t = t; surguYaz(t); motor?.ilerle(t, true);
+      const i = Math.round(t); if (i !== adim) { adim = i; isaretle(i); parcaYaz(i); }
+      for (const n of [1, 2, 3]) if (once < n - 0.04 && t >= n - 0.04) motor?.parlat(n); // oturan parca bir an parlar
+    };
+    const ciz = (simdi) => {
+      kare = 0; if (!kuran) return;
+      const fark = hedef - kuran.t; if (Math.abs(fark) < 0.004) return isle(hedef);
+      isle(kuran.t + fark * (1 - Math.exp(-6 * Math.min(0.05, (simdi - son) / 1000 || 0.016)))); son = simdi; kare = requestAnimationFrame(ciz);
+    };
+    const git = (t) => { hedef = t; if (!kare) { son = performance.now(); kare = requestAnimationFrame(ciz); } };
+    const kaydi = () => {
+      const q = yol(), sicrama = q - onceki > 0.8 && onceki > -9; onceki = q;
+      if (q < 0) atladi = false; else if (sicrama && !kuran) atladi = true; // dogrudan buraya gelindiyse oldugu gibi kalir
+      if (!kuran) { if (atladi || q < -0.35 || q > 0.6) return; kuran = { t: 0 }; canli.setAttribute('aria-live', 'off'); isle(0); isaretle(0); }
+      git(aralik.reduce((t, [a, b]) => t + Math.min(1, Math.max(0, (q - a) / (b - a))), 0));
+      clearTimeout(dur); dur = setTimeout(() => kuran && git(Math.round(hedef)), 200); // durunca parca havada kalmaz
+    };
+    const devral = () => {
+      removeEventListener('scroll', kaydi); clearTimeout(dur); cancelAnimationFrame(kare); canli.setAttribute('aria-live', 'polite');
+      if (!kuran) return; const i = Math.round(hedef); kuran = null; sec(i, { kaydet: false });
+    };
+    addEventListener('scroll', kaydi, { passive: true }); onceki = yol();
+    kok.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'touch' && e.target.closest('button, input, [data-kap]')) devral(); }, true); // parmak sayfayi kaydiriyor da olabilir
+    surgu.addEventListener('input', () => devral(), true);
+    kap.addEventListener('pointerup', () => devral()); // parmakla cevirme; sayfa kaydirmada bu olay gelmez
+    kok.addEventListener('click', (e) => { if (e.target.closest('button')) devral(); }, true);
+    kok.addEventListener('focusin', () => devral()); addEventListener('mine:adim', devral, true);
+  }
+
   async function baslat() {
     try {
       const { motorKur } = await import('./sahne3d.js');
       motor = await motorKur(kap, poster, { adim, sade: az(), parcaSecildi: (i) => { parcaYaz(i); motor.parlat(i); } });
       kap.removeEventListener('pointerdown', biriktir); kap.removeEventListener('pointermove', biriktir);
-      motor.ilerle(adim); motor.ayir(ayrik); motor.cevir(biriken.x, biriken.y); if (biriken.zum !== 1) motor.yakinlas(biriken.zum); kok.motor = motor;
+      kuran ? motor.ilerle(kuran.t, true) : motor.ilerle(adim); motor.ayir(ayrik); motor.cevir(biriken.x, biriken.y); if (biriken.zum !== 1) motor.yakinlas(biriken.zum); kok.motor = motor;
       kok.dispatchEvent(new CustomEvent('motor-hazir'));
     } catch (e) { kap.classList.add('duz'); console.warn('3D acilamadi, gorseller kullaniliyor.', e); }
   }
-  const yakin = new Promise((tamam) => {
-    const izle = new IntersectionObserver(([e]) => { if (e.isIntersecting) { izle.disconnect(); tamam(); } }, { rootMargin: '300px' });
-    izle.observe(kap);
-  });
-  const ilgi = new Promise((tamam) => ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'scroll'].forEach((o) => addEventListener(o, tamam, { once: true, passive: true })));
-  Promise.all([yakin, ilgi]).then(() => { poster.querySelectorAll('[hidden]').forEach((g) => (g.hidden = false)); baslat(); });
+  Promise.all([yakin(kap, '300px'), ilgi()]).then(() => { poster.querySelectorAll('[hidden]').forEach((g) => (g.hidden = false)); baslat(); });
 }
