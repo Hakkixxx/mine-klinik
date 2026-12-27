@@ -198,7 +198,7 @@ const sema = [{ '@type': 'WebSite', name: 'Mine', url: new URL(adres('ana', dil)
     .p2 { --y: 448px; --w: 162px; }
     .p3 { --y: 650px; --w: 198px; }
     .eylemler { position: absolute; inset: 648px 0 auto; display: flex; padding: 0; }
-    .e1 { width: 216px; padding: 0; }
+    .e1 { width: clamp(216px, 216px + (100vw - 1100px) * 0.5, var(--ana-dugme)); padding: 0; }
     .e2 { width: 204px; padding: 0; }
 
     .soz { padding-block: 100px 86px; }

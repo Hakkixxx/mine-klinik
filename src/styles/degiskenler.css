@@ -46,6 +46,7 @@
   --kucuk: 15px;
   --kucuk-satir: 22px;
   --dugme: 17px;
+  --ana-dugme: 350px;         /* birincil dugmenin genisligi (stil_rehberi.psd: 350 x 56) */
 
   /* bosluk ve kose */
   --b1: 8px;
