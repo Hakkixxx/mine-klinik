@@ -99,13 +99,13 @@ const sema = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sorular.map((
   .sahne-kap :global(.sahne) { position: absolute; inset: 0; border-radius: 0; }
   .sahne-kap :global(.posterler) { place-items: center; padding-top: 28px; }
   .sahne-kap :global(.posterler img) { width: 310px; }
-  .sahne-kap :global(.ipucu) { position: absolute; left: 20px; top: 6px; min-height: 46px; max-width: calc(100% - 132px); color: var(--koyuda-soluk); }
-  .sahne-kap :global(.araclar) { position: absolute; right: 12px; top: 6px; z-index: 3; }
+  .sahne-kap :global(.ipucu) { position: absolute; left: 20px; top: 5px; min-height: var(--kare); max-width: calc(100% - 132px); color: var(--koyuda-soluk); }
+  .sahne-kap :global(.araclar) { position: absolute; right: 10px; top: 5px; z-index: 3; }
   .sahne-kap :global(.araclar .kare-dugme) { background: var(--arac-zemini); }
   .surgu-kap { display: none; }
-  .ayir { position: absolute; right: 0; top: 242px; width: 46px; justify-content: center; }
+  .ayir { position: absolute; right: 0; top: 243px; width: var(--kare); justify-content: center; }
   .ayir span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .ayir { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 13px; background: var(--arac-zemini); color: var(--koyuda-metin); border: 1.5px solid currentColor; border-radius: var(--kose); font-weight: 500; font-size: var(--dugme); line-height: var(--dugme-satir); transition: background-color 0.2s, color 0.2s; }
+  .ayir { display: flex; align-items: center; gap: 8px; height: var(--kare); padding: 0 13px; background: var(--arac-zemini); color: var(--koyuda-metin); border: 1.5px solid currentColor; border-radius: var(--kose); font-weight: 500; font-size: var(--dugme); line-height: var(--dugme-satir); transition: background-color 0.2s, color 0.2s; }
   .ayir:hover, .ayir[aria-pressed='true'] { background: var(--koyuda-metin); color: var(--yesil); }
 
   .adimlar { display: flex; gap: 8px; margin-top: 16px; }

@@ -84,7 +84,7 @@ h4, .h4 { font: 400 var(--h4) / var(--h4-satir) var(--serif); }
 .dugme-ikincil:disabled { background: transparent; border-color: var(--pasif); }
 
 .kare-dugme {
-  display: inline-grid; place-items: center; width: 46px; height: 46px; padding: 0;
+  display: inline-grid; place-items: center; width: var(--kare); height: var(--kare); padding: 0;
   background: transparent; color: var(--baslik); border: 1.5px solid currentColor; border-radius: var(--kose);
   transition: background-color 0.2s, color 0.2s;
 }

@@ -63,6 +63,7 @@
   --logo-satir: 36px;
   --menu-yazi: 32px;          /* telefon menusu, mobil H2 */
   --menu-satir: 38px;
+  --kare: 48px;               /* yalnizca simge tasiyan dugme: telefonda 48, masaustunde 46 */
   --ana-dugme: 350px;         /* birincil dugmenin genisligi (stil_rehberi.psd: 350 x 56) */
 
   /* bosluk ve kose */
@@ -88,6 +89,9 @@
 
 @media (min-width: 768px) {
   :root { --kenar-payi: 40px; }
+}
+@media (min-width: 1100px) {
+  :root { --kare: 46px; }
 }
 
 /* koyu tema: yalnizca degerler degisir, bilesenler ayni kalir */

@@ -43,7 +43,8 @@ const s = metin[dil].sahne;
   .ipucu { display: flex; align-items: center; gap: 8px; pointer-events: none; }
   .fare { display: none; }
   @media (hover: hover) and (pointer: fine) { .fare { display: inline; } .parmak { display: none; } }
-  .araclar { display: flex; gap: 8px; }
+  .araclar { display: flex; gap: 6px; }
+  @media (min-width: 1100px) { .araclar { gap: 8px; } }
   .igne { position: absolute; left: 0; top: 0; z-index: 2; padding: 4px 12px; background: var(--ikincil); color: var(--beyaz); border-radius: var(--kose); font-size: var(--kucuk); line-height: var(--dugme-satir); font-weight: 600; white-space: nowrap; pointer-events: none; transform-origin: -32px 50%; }
   .igne:global(.bekler) { visibility: hidden; }
   .igne:global(.kondu) { animation: kon 0.6s var(--yumusak); }
