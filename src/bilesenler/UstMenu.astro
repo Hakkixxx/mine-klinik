@@ -120,18 +120,21 @@ const diller = ['tr', 'en'].map((d) => ({ d, href: d === dil ? undefined : diger
     .panel-ac :global(svg) { transition: rotate 0.3s var(--yumusak); }
     .panel-ac[aria-expanded='true'] :global(svg) { rotate: 180deg; }
 
-    .ara-kutu { display: flex; align-items: center; gap: 10px; width: 212px; height: 46px; padding: 0 14px 0 13px; background: none; border: 1.5px solid var(--kenar); border-radius: var(--kose); font-size: 15px; line-height: 22px; text-align: left; transition: border-color 0.2s; }
+    .ara-kutu { display: flex; align-items: center; gap: 10px; flex: none; width: 46px; height: 46px; padding: 0 12px; background: none; border: 1.5px solid var(--kenar); border-radius: var(--kose); font-size: 15px; line-height: 22px; text-align: left; transition: border-color 0.2s; }
     .ara-kutu span { color: var(--metin-soluk); white-space: nowrap; }
+    .ara-kutu :global(svg) { flex: none; }
+    @media (max-width: 1279px) { .ara-kutu span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+    @media (min-width: 1280px) { .ara-kutu { width: 212px; padding: 0 14px 0 13px; } }
     .ara-kutu:hover { border-color: currentColor; }
     .koyu-ustunde .ara-kutu { border-color: #8fa39b; }
     .koyu-ustunde .ara-kutu span { color: #c9d3cc; }
-    .kare-dugme.genis { display: inline-grid; margin-left: 12px; border-color: var(--kenar); }
+    .kare-dugme.genis { display: inline-grid; flex: none; margin-left: 12px; border-color: var(--kenar); }
     .koyu-ustunde .kare-dugme.genis { border-color: #8fa39b; }
-    .diller { display: flex; margin: 0 clamp(12px, 2.5vw, 36px) 0 14px; }
-    .diller > * { display: grid; place-items: center; min-width: 36px; height: 46px; font-size: 17px; font-weight: 500; text-decoration: none; }
+    .diller { display: flex; margin: 0 clamp(8px, 1.95vw, 28px) 0 6px; }
+    .diller > * { display: grid; place-items: center; min-width: 44px; height: 46px; font-size: 17px; font-weight: 500; text-decoration: none; }
     .diller [aria-current] { font-weight: 600; text-decoration: underline 2px; text-underline-offset: 6px; }
     .diller a:hover { text-decoration: underline; text-underline-offset: 6px; }
-    .ust-dugme { display: inline-flex; width: 180px; min-height: 54px; padding: 0 12px; }
+    .ust-dugme { flex: none; display: inline-flex; width: 180px; min-height: 54px; padding: 0 12px; }
 
     .serit { height: 76px; }
     .serit-nav { margin-left: 72px; }

@@ -139,7 +139,7 @@ export async function motorKur(kap, poster, { adim, sade, parcaSecildi }) {
 
   return {
     ilerle(t, hemen) { h.t = t; if (hemen) d.t = t; iste(); },
-    ayir(v) { h.ayrik = v ? 1 : 0; Object.assign(h, v ? { zum: 0.8, x: 0, y: boy * 0.1 } : { zum: 1, x: 0, y: 0 }); iste(); }, // ayrilinca hepsi sigsin
+    ayir(v) { h.ayrik = v ? 1 : 0; Object.assign(h, v ? { zum: boy > 650 ? 0.92 : 0.78, x: 0, y: kayY + boy * (boy > 650 ? -0.02 : 0.02) } : { zum: 1, x: 0, y: 0 }); iste(); }, // ayrilinca hepsi sigsin
     yakinlas(k) { h.zum *= k; uygula(); },
     parlat(i) { const ad = PARCA[i]; if (!malzeme[ad] || sade) return; for (const m of Object.values(malzeme)) m.emissiveIntensity = 0; parla = ad; parlaGuc = 1; iste(); },
     igne(i) { igneli = i === null ? null : PARCA[i]; iste(); },

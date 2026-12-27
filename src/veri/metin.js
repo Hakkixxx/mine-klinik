@@ -64,7 +64,7 @@ export const metin = {
 
   en: {
     dilAdi: 'English', digerDil: 'Türkçe', atla: 'Skip to content',
-    menu: { ana: 'Home', tedavi: 'Your Treatment', randevu: 'Visit', randevuUzun: 'Appointment and contact', al: 'Book a visit', ac: 'Open menu', kapat: 'Close', adimlar: 'Show treatment steps', site: 'Site menu', bolumler: 'Page sections', dil: 'Language', gorunum: 'Appearance', acik: 'Light', koyu: 'Dark', temaKoyu: 'Switch to dark theme', temaAcik: 'Switch to light theme', logo: 'Mine, home page' },
+    menu: { ana: 'Home', tedavi: 'Your Treatment', randevu: 'Visit', randevuUzun: 'Visit and contact', al: 'Book a visit', ac: 'Open menu', kapat: 'Close', adimlar: 'Show treatment steps', site: 'Site menu', bolumler: 'Page sections', dil: 'Language', gorunum: 'Appearance', acik: 'Light', koyu: 'Dark', temaKoyu: 'Switch to dark theme', temaAcik: 'Switch to light theme', logo: 'Mine, home page' },
     panel: { baslik: 'Your Treatment', metin: 'Walk through a sample patient’s plan in four steps.', dugme: 'Open plan' },
     ara: { kutu: 'What’s on your mind?', etiket: 'Search the site', yakin: 'Closest answers', sik: 'Common topics', yok: 'We could not find a close answer. You can ask us by phone: 0242 000 00 00', ipucu: 'Use everyday words: “how long”, “can’t make it”, “what can I eat”.', temizle: 'Close search', sayi: (n) => `${n} answers found` },
     adimlar: [
@@ -81,7 +81,7 @@ export const metin = {
       kesfet: 'Explore the implant', plan: 'Open sample plan', gorsel: 'Three-part dental implant: porcelain crown, bronze connector and titanium screw',
       parcalar: [['Crown', 'The tooth you see. Made of porcelain.'], ['Connector', 'Joins the screw and the crown.'], ['Screw', 'Acts as the root inside the bone.']],
       soz: 'An implant is hard to grasp from a sketch on paper. Turning it in your hand is easy.', sozNot: 'Your dentist explains it, then you look again at home with the people close to you.',
-      kesfetBaslik: 'Explore the implant part by part',
+      kesfetBaslik: 'Explore the implant',
       nasil: 'After the check-up, your treatment is in your pocket', nasilGorsel: 'A dentist shows an implant model on a tablet to her patient',
       nasilAdim: [['We talk at the check-up', 'Your dentist examines your mouth, explains the options and prepares your plan.'], ['Your link arrives', 'The same day a page that is only yours comes to your phone. There is no app to install.'], ['You look at home and decide', 'Tap the part you do not understand and write your question. Your dentist answers.']],
       hekimler: 'The two dentists behind your plan', hekimMetin: 'The dentist you see at the check-up is the one who prepares the plan and answers your question.',
