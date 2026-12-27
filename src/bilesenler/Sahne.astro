@@ -44,7 +44,10 @@ const s = metin[dil].sahne;
   .fare { display: none; }
   @media (hover: hover) and (pointer: fine) { .fare { display: inline; } .parmak { display: none; } }
   .araclar { display: flex; gap: 8px; }
-  .igne { position: absolute; left: 0; top: 0; z-index: 2; padding: 4px 12px; background: var(--ikincil); color: #fff; border-radius: var(--kose); font-size: var(--kucuk); line-height: 24px; font-weight: 600; white-space: nowrap; pointer-events: none; }
+  .igne { position: absolute; left: 0; top: 0; z-index: 2; padding: 4px 12px; background: var(--ikincil); color: #fff; border-radius: var(--kose); font-size: var(--kucuk); line-height: 24px; font-weight: 600; white-space: nowrap; pointer-events: none; transform-origin: -32px 50%; }
+  .igne:global(.bekler) { visibility: hidden; }
+  .igne:global(.kondu) { animation: kon 0.6s var(--yumusak); }
+  @keyframes kon { from { scale: 0.3; } 45% { scale: 1.12; } 70% { scale: 0.97; } }
   .igne::before { content: ''; position: absolute; left: -26px; top: 50%; width: 26px; height: 2px; background: var(--bronz); }
   .igne::after { content: ''; position: absolute; left: -32px; top: calc(50% - 5px); width: 12px; height: 12px; border-radius: 50%; background: var(--bronz); }
 </style>

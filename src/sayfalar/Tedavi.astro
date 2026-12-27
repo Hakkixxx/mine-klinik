@@ -60,7 +60,7 @@ const sema = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sorular.map((
       <h2 id="takvim-baslik">{t.takvim}</h2>
       <ol class="izgara">
         {t.ziyaret.map(([ad, tarih, not], i) => (
-          <li class:list={{ gecti: i === 0, sirada: i === 1 }}>
+          <li class:list={{ gecti: i === 0, sirada: i === 1 }} style={`--i:${i}`}>
             <h3>{ad}</h3>
             <p class="kalin" data-randevu-tarihi={i === 1 ? '' : undefined}>{tarih}</p>
             <p>{not}</p>
@@ -207,5 +207,33 @@ const sema = [{ '@type': 'FAQPage', inLanguage: dil, mainEntity: t.sorular.map((
     .liste { grid-column: 6 / span 7; }
     summary { min-height: 86px; }
     details p { margin-top: -12px; padding-bottom: 54px; }
+  }
+
+  /* secili adimin kayan zemini */
+  .adimlar:global(.kayar) li { border-radius: var(--kose); background: var(--alan); transition: background-color 0.25s; }
+  .adimlar:global(.kayar) button, .adimlar:global(.kayar) button:hover { background: none; }
+  @media (min-width: 1100px) {
+    .adimlar:global(.kayar) li { background: var(--yuzey); }
+    .adimlar:global(.kayar) li:hover { background: color-mix(in srgb, var(--yuzey) 60%, var(--cizgi)); }
+  }
+
+  /* takvim cizgisi kaydirdikca ilerler, duraklar sirayla belirir */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .takvim li::before { animation: durak linear both; animation-timeline: var(--zaman); animation-range: entry calc(20% + var(--i) * 60%) cover calc(16% + var(--i) * 5%); }
+      .takvim li::after { transform-origin: top; animation: in linear both; animation-timeline: var(--zaman); animation-range: cover 14% cover 44%; }
+      @media (min-width: 1100px) { .takvim li::after { transform-origin: left; animation-name: uza; animation-range: cover calc(8% + var(--i) * 6%) cover calc(18% + var(--i) * 6%); } }
+    }
+  }
+  @keyframes durak { from { scale: 0; } 70% { scale: 1.25; } }
+  @keyframes in { from { scale: 1 0; } }
+  @keyframes uza { from { scale: 0 1; } }
+
+  /* hekime giden soru: formdan kalkip parcanin ustune konar */
+  :global(.ucan-not) {
+    position: fixed; left: 0; top: 0; z-index: 25; padding: 12px 16px; overflow: hidden; pointer-events: none;
+    background: color-mix(in srgb, var(--ikincil) calc(var(--e) * 100%), var(--alan)); color: color-mix(in srgb, #fff calc(var(--e) * 100%), var(--metin));
+    border: 1.5px solid color-mix(in srgb, var(--ikincil) calc(var(--e) * 100%), var(--kenar)); border-radius: var(--kose); box-shadow: 0 18px 40px rgb(21 43 38 / 0.28);
+    font-size: 16px; line-height: 24px; white-space: nowrap; text-overflow: ellipsis;
   }
 </style>
