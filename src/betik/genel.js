@@ -105,3 +105,19 @@ if (kartlar.length) randevuGoster(false);
 // ---------- baglantiyla gelinen soru acik gelsin ----------
 const soruAc = () => { const h = location.hash && document.getElementById(location.hash.slice(1)); if (h?.tagName === 'DETAILS') h.open = true; };
 addEventListener('hashchange', soruAc); soruAc();
+
+// yazdirirken acik tema kullanilir ve sorularin hepsi acilir; sonra her sey eski haline doner
+let yazdirmaOncesi;
+addEventListener('beforeprint', () => {
+  const kok = document.documentElement;
+  const sorular = [...document.querySelectorAll('details')].map((d) => [d, d.open, d.getAttribute('name')]);
+  yazdirmaOncesi = { tema: kok.dataset.tema, sorular };
+  kok.dataset.tema = 'acik';
+  sorular.forEach(([d]) => { d.removeAttribute('name'); d.open = true; });
+});
+addEventListener('afterprint', () => {
+  if (!yazdirmaOncesi) return;
+  document.documentElement.dataset.tema = yazdirmaOncesi.tema;
+  yazdirmaOncesi.sorular.forEach(([d, acik, ad]) => { d.open = acik; if (ad) d.setAttribute('name', ad); });
+  yazdirmaOncesi = null;
+});

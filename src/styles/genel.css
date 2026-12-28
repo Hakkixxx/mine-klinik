@@ -173,3 +173,10 @@ h4, .h4 { font: 400 var(--h4) / var(--h4-satir) var(--serif); }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
   @view-transition { navigation: none; }
 }
+
+/* ---------- yazdirma: kagitta yalnizca okunacak icerik kalir ---------- */
+@media print {
+  *, *::before, *::after { animation: none !important; transition: none !important; box-shadow: none !important; }
+  header.ust, footer, dialog, .atla { display: none !important; }
+  h2, h3 { break-after: avoid; }
+}
