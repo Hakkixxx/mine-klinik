@@ -62,6 +62,7 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [klinik, sayfaSemas
     <AltBilgi dil={dil} digerAdres={digerAdres} />
     <MobilMenu dil={dil} sayfa={sayfa} digerAdres={digerAdres} />
     <AramaPaneli dil={dil} />
+    <noscript><p class="betiksiz kucuk">{m.betiksiz}</p></noscript>
     {(sayfa === 'tedavi' || sayfa === 'randevu') && <RandevuPenceresi dil={dil} />}
     <script>
       import '../betik/genel.js';

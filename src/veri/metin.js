@@ -13,6 +13,7 @@ export const varlik = (yol) => taban + yol;
 export const metin = {
   tr: {
     dilAdi: 'Türkçe', digerDil: 'English', atla: 'İçeriğe geç',
+    betiksiz: 'JavaScript kapalı. Yazıları okuyabilirsiniz; 3D model, arama ve formlar için JavaScript’i açın.',
     menu: { ana: 'Ana sayfa', tedavi: 'Tedavini Gör', randevu: 'Randevu', randevuUzun: 'Randevu ve iletişim', al: 'Randevu al', ac: 'Menüyü aç', kapat: 'Kapat', adimlar: 'Tedavi adımlarını göster', site: 'Site menüsü', bolumler: 'Sayfa bölümleri', dil: 'Dil', gorunum: 'Görünüm', acik: 'Açık', koyu: 'Koyu', temaKoyu: 'Koyu temaya geç', temaAcik: 'Açık temaya geç', logo: 'Mine, ana sayfa' },
     panel: { baslik: 'Tedavini Gör', metin: 'Örnek bir hastanın planını dört adımda gezin.', dugme: 'Planı aç' },
     ara: { kutu: 'Neyi merak ettiniz?', etiket: 'Sitede ara', yakin: ['En yakın yanıt', 'En yakın iki yanıt', 'En yakın üç yanıt'], sik: 'Sık aranan konular', yok: 'Buna yakın bir yanıt bulamadık. Bize telefonla sorabilirsiniz: 0242 000 00 00', ipucu: 'Günlük sözlerle yazın: “ne kadar sürer”, “gelemiyorum”, “ne yiyebilirim”.', temizle: 'Aramayı kapat', sayi: (n) => `${n} yanıt bulundu` },
@@ -64,6 +65,7 @@ export const metin = {
 
   en: {
     dilAdi: 'English', digerDil: 'Türkçe', atla: 'Skip to content',
+    betiksiz: 'JavaScript is off. You can read the text; turn it on for the 3D model, search and forms.',
     menu: { ana: 'Home', tedavi: 'Your Treatment', randevu: 'Visit', randevuUzun: 'Visit and contact', al: 'Book a visit', ac: 'Open menu', kapat: 'Close', adimlar: 'Show treatment steps', site: 'Site menu', bolumler: 'Page sections', dil: 'Language', gorunum: 'Appearance', acik: 'Light', koyu: 'Dark', temaKoyu: 'Switch to dark theme', temaAcik: 'Switch to light theme', logo: 'Mine, home page' },
     panel: { baslik: 'Your Treatment', metin: 'Walk through a sample patient’s plan in four steps.', dugme: 'Open plan' },
     ara: { kutu: 'What’s on your mind?', etiket: 'Search the site', yakin: ['Closest answer', 'Two closest answers', 'Three closest answers'], sik: 'Common topics', yok: 'We could not find a close answer. You can ask us by phone: 0242 000 00 00', ipucu: 'Use everyday words: “how long”, “can’t make it”, “what can I eat”.', temizle: 'Close search', sayi: (n) => `${n} answers found` },
