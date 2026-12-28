@@ -48,6 +48,8 @@ const jsonld = { '@context': 'https://schema.org', '@graph': [klinik, sayfaSemas
     <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_GB'} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={varlik('/favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={varlik('/apple-touch-icon.png')} />
+    <link rel="manifest" href={varlik('/site.webmanifest')} />
     <link rel="preload" href={varlik('/fonts/hedvig.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={varlik('/fonts/hanken.woff2')} as="font" type="font/woff2" crossorigin />
     <script is:inline>try{if(localStorage.getItem('mine-tema')==='koyu')document.documentElement.dataset.tema='koyu'}catch(e){}</script>
