@@ -69,7 +69,13 @@ src/pages/       adresler, site haritası, robots.txt ve llms.txt
 
 ## Tasarım
 
-Sayfalar, Grafik ve Animasyon dersinde hazırlanan tasarımlardan kodlandı: 1440 piksel genişlik, 12 kolon, 24 piksel ara boşluk. Site 360 pikselden 1920 piksele kadar denendi.
+Sayfalar, Grafik ve Animasyon dersinde hazırlanan tasarımlardan kodlandı: 1440 piksel genişlik, 12 kolon, 24 piksel ara boşluk. Site 360 pikselden 1920 piksele kadar (390 px telefon, 768 px tablet ve 1440 px masaüstü dâhil) yatay taşma olmadan çalışacak biçimde denendi.
+
+## Erişilebilirlik ve Arama Motorları
+
+- **Klavye ve hareket:** Tüm sayfalar yalnızca klavyeyle (`Tab`, `Enter`, `Esc`) gezilebilir; odak halkası görünürdür ve `prefers-reduced-motion` tercihine uyulur.
+- **Arama motoru ve yapay zekâ dosyaları:** Her sayfanın ayrı `title`, `meta description`, `hreflang` ve Open Graph (`og-tr.jpg`, `og-en.jpg`) etiketleri vardır; `sitemap.xml`, `robots.txt`, `llms.txt` ve Schema.org (`Dentist`, `WebPage`) yapılandırılmış verisi üretilir.
+- **Görseller:** AVIF ve WebP formatında, ekran genişliğine göre boyutlandırılmış ve `loading="lazy"` ile yüklenir.
 
 ## Kaynaklar
 
