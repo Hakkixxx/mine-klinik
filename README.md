@@ -73,7 +73,7 @@ Sayfalar, Grafik ve Animasyon dersinde hazırlanan tasarımlardan kodlandı: 144
 
 ## Erişilebilirlik ve Arama Motorları
 
-- **Klavye ve hareket:** Tüm sayfalar yalnızca klavyeyle (`Tab`, `Enter`, `Esc`) gezilebilir; odak halkası görünürdür ve `prefers-reduced-motion` tercihine uyulur.
+- **Klavye ve hareket:** Tüm sayfalar yalnızca klavyeyle (`Tab`, `Enter`, `Esc`) gezilebilir; odak halkası görünürdür ve `prefers-reduced-motion` tercihine uyulur. İşletim sisteminde veya tarayıcıda hareketi azaltma ayarı açıksa (ör. Windows *Animasyon efektleri* kapalıysa) açılıştaki 3D hareket, diş eti dalgası ve kaydırma animasyonları bilerek durdurulur; yerine sabit görsel gösterilir.
 - **Arama motoru ve yapay zekâ dosyaları:** Her sayfanın ayrı `title`, `meta description`, `hreflang` ve Open Graph (`og-tr.jpg`, `og-en.jpg`) etiketleri vardır; `sitemap.xml`, `robots.txt`, `llms.txt` ve Schema.org (`Dentist`, `WebPage`) yapılandırılmış verisi üretilir.
 - **Görseller:** AVIF ve WebP formatında, ekran genişliğine göre boyutlandırılmış ve `loading="lazy"` ile yüklenir.
 

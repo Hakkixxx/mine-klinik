@@ -14,7 +14,7 @@ document.querySelectorAll('.adimlar, .serit-nav ul').forEach((liste) => {
 if (!az()) {
   // ---------- acilistaki implant canlanir (once ziyaretcinin istedigi is: menu, dugme) ----------
   const implant = document.querySelector('[data-implant]');
-  if (implant && !navigator.connection?.saveData) Promise.all([yakin(implant, '0px'), ilgi()]).then(() => new Promise((t) => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(t, { timeout: 1500 }) : t()), 450))).then(() => import('./acilis3d.js')).then((m) => m.acilisKur(implant)).catch(() => { /* gorsel kalir */ });
+  if (implant && !navigator.connection?.saveData) Promise.all([yakin(implant, '0px'), ilgi()]).then(() => new Promise((t) => setTimeout(() => (window.requestIdleCallback ? requestIdleCallback(t, { timeout: 800 }) : t()), 150))).then(() => import('./acilis3d.js')).then((m) => m.acilisKur(implant)).catch((e) => console.warn('Acilis 3D yuklenemedi, gorsel kullaniliyor.', e));
 
   // ---------- dis eti kenari kaydirma hiziyla esner ----------
   const kenarlar = [...document.querySelectorAll('[data-dalga]')].map((p) => ({ p, n: +p.dataset.dalga, ilk: p.getAttribute('d') }));
